@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield } from "lucide-react";
 import { z } from "zod";
-import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
+import nomadPayLogo from "@assets/Frame_1171275056_1767537137073.png";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 

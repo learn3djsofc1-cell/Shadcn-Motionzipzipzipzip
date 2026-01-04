@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
+import nomadPayLogo from "@assets/Frame_1171275056_1767537137073.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [

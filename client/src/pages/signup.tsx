@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles } from "lucide-react";
 import { z } from "zod";
-import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
+import nomadPayLogo from "@assets/Frame_1171275056_1767537137073.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
