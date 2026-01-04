@@ -225,73 +225,82 @@ function Navigation() {
   );
 }
 
-function MovingLinesBackground() {
-  const horizontalLines = Array.from({ length: 12 }, (_, i) => i);
-  const verticalLines = Array.from({ length: 16 }, (_, i) => i);
+function AnimatedLine({ start, end, delay }: { start: [number, number, number]; end: [number, number, number]; delay: number }) {
+  const lineRef = useRef<THREE.Line>(null);
+  
+  useFrame(({ clock }) => {
+    if (lineRef.current) {
+      const t = (clock.getElapsedTime() + delay) % 8;
+      const opacity = Math.sin((t / 8) * Math.PI) * 0.4;
+      (lineRef.current.material as THREE.LineBasicMaterial).opacity = Math.max(0, opacity);
+    }
+  });
+
+  const points = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
-      {horizontalLines.map((i) => (
-        <motion.div
-          key={`h-${i}`}
-          className="absolute h-[1px] bg-white/10"
-          style={{
-            top: `${(i + 1) * (100 / 13)}%`,
-            left: 0,
-            right: 0,
-          }}
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ 
-            scaleX: [0, 1, 1, 0],
-            opacity: [0, 0.15, 0.15, 0],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            delay: i * 0.3,
-            ease: "easeInOut",
-          }}
-        />
+    <Line
+      ref={lineRef}
+      points={points}
+      color="#ffffff"
+      lineWidth={0.5}
+      transparent
+      opacity={0.2}
+    />
+  );
+}
+
+function MovingGridLines() {
+  const groupRef = useRef<THREE.Group>(null);
+  
+  useFrame(({ clock }) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.z = Math.sin(clock.getElapsedTime() * 0.1) * 0.02;
+    }
+  });
+
+  const horizontalLines = [];
+  const verticalLines = [];
+  
+  for (let i = -8; i <= 8; i++) {
+    horizontalLines.push({
+      start: [-12, i * 0.8, 0] as [number, number, number],
+      end: [12, i * 0.8, 0] as [number, number, number],
+      delay: Math.abs(i) * 0.3,
+    });
+  }
+  
+  for (let i = -15; i <= 15; i++) {
+    verticalLines.push({
+      start: [i * 0.8, -8, 0] as [number, number, number],
+      end: [i * 0.8, 8, 0] as [number, number, number],
+      delay: Math.abs(i) * 0.2,
+    });
+  }
+
+  return (
+    <group ref={groupRef}>
+      {horizontalLines.map((line, i) => (
+        <AnimatedLine key={`h-${i}`} {...line} />
       ))}
-      {verticalLines.map((i) => (
-        <motion.div
-          key={`v-${i}`}
-          className="absolute w-[1px] bg-white/10"
-          style={{
-            left: `${(i + 1) * (100 / 17)}%`,
-            top: 0,
-            bottom: 0,
-          }}
-          initial={{ scaleY: 0, opacity: 0 }}
-          animate={{ 
-            scaleY: [0, 1, 1, 0],
-            opacity: [0, 0.12, 0.12, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            delay: i * 0.25,
-            ease: "easeInOut",
-          }}
-        />
+      {verticalLines.map((line, i) => (
+        <AnimatedLine key={`v-${i}`} {...line} />
       ))}
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          background: `
-            linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%)
-          `,
-          backgroundSize: '200% 100%',
-        }}
-        animate={{
-          backgroundPosition: ['200% 0%', '-200% 0%'],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      />
+    </group>
+  );
+}
+
+function MovingLinesBackground() {
+  return (
+    <div className="absolute inset-0">
+      <WebGLErrorBoundary fallback={<div className="absolute inset-0 bg-[#8F37FF]" />}>
+        <Canvas
+          camera={{ position: [0, 0, 10], fov: 50 }}
+          style={{ background: "transparent" }}
+        >
+          <MovingGridLines />
+        </Canvas>
+      </WebGLErrorBoundary>
     </div>
   );
 }
