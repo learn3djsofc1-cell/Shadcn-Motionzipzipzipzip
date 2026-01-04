@@ -442,40 +442,40 @@ function FeaturesDetailSection() {
 
   const features = [
     {
-      icon: Fingerprint,
-      title: "Selective Disclosure",
-      description: "Prove only what's needed: 'over 18', 'country resident', or 'passed verification' without sharing full identity documents.",
-      color: "bg-[#7BC9A6]",
+      icon: Zap,
+      title: "Instant Issuance",
+      description: "Get your virtual card in under 60 seconds. Send crypto, receive card details instantly in an encrypted session.",
+      color: "bg-[#FF6B35]",
     },
     {
       icon: Shield,
-      title: "Zero-Knowledge Attestations",
-      description: "Optional ZK-based proofs where trusted attesters provide cryptographic evidence of compliance without revealing personal information.",
+      title: "Zero-Knowledge Proofs",
+      description: "ZK-based proofs verify your funds are locked on-chain without revealing wallet addresses or identity. Auditable and open source.",
       color: "bg-[#2D5A4A]",
     },
     {
-      icon: FileCheck,
-      title: "Verifiable Identity Tokens",
-      description: "Short-lived, revocable tokens confirm your status and limits without re-sharing documents. Privacy-aware verification.",
-      color: "bg-[#0066FF]",
-    },
-    {
       icon: Lock,
-      title: "Non-Custodial Flow",
-      description: "Funds remain in a smart contract escrow until card issuance. The platform never holds users' private keys.",
+      title: "Non-Custodial",
+      description: "Funds remain in smart contract escrow under your control until issuance. We never hold your private keys.",
       color: "bg-[#111]",
     },
     {
-      icon: Trash2,
-      title: "Disposable Proofs",
-      description: "We store no raw PII. Only minimal verification metadata and revocation status are kept.",
-      color: "bg-[#8B8B4B]",
+      icon: Fingerprint,
+      title: "Selective Disclosure",
+      description: "Prove only what's needed: 'over 18', 'country resident', or 'passed verification' without sharing full documents.",
+      color: "bg-[#7BC9A6]",
+    },
+    {
+      icon: CreditCard,
+      title: "Apple/Google Pay",
+      description: "Add your virtual card to mobile wallets instantly. Tokenized for broad merchant acceptance worldwide.",
+      color: "bg-[#0066FF]",
     },
     {
       icon: RefreshCw,
       title: "Fail-Safe Refunds",
-      description: "If issuance fails due to any check, automatic refund workflows trigger immediately.",
-      color: "bg-[#FF6B35]",
+      description: "If issuance fails due to any check, automatic refund workflows trigger immediately. Your funds are always safe.",
+      color: "bg-[#8B8B4B]",
     },
   ];
 
@@ -615,18 +615,18 @@ function StatsSection() {
 function PricingSection() {
   const tiers = [
     {
-      name: "Basic",
-      subtitle: "Perfect for trying out",
-      description: "No verification required. Get started instantly with low limits.",
-      singleCardLimit: "Up to $250",
-      monthlyCap: "$750",
+      name: "Free Privacy Card",
+      subtitle: "No KYC required",
+      description: "Single issuance, non-reloadable. Perfect for trying out NomadPay instantly.",
+      singleCardLimit: "Up to $500",
+      monthlyCap: "$500",
       fee: "0.75%",
-      feeExtra: "+ $0.50",
+      feeExtra: "+ $1",
       features: [
-        { text: "Single-card limit: Up to $250", included: true },
-        { text: "Monthly cap: $750", included: true },
-        { text: "No verification required", included: true },
-        { text: "7-day card validity", included: true },
+        { text: "Single-card limit: Up to $500", included: true },
+        { text: "No KYC required", included: true },
+        { text: "Non-reloadable card", included: true },
+        { text: "Short TTL (24h option)", included: true },
         { text: "Apple/Google Pay", included: true },
         { text: "Priority support", included: false },
       ],
@@ -634,17 +634,17 @@ function PricingSection() {
       badge: null,
     },
     {
-      name: "Standard",
-      subtitle: "Most popular choice",
-      description: "Selective disclosure for higher limits with privacy preserved.",
+      name: "Pro Card",
+      subtitle: "Light KYC",
+      description: "Higher limits with selective disclosure. Repeatable issuance with optional account.",
       singleCardLimit: "Up to $5,000",
       monthlyCap: "$25,000",
       fee: "0.40%",
-      feeExtra: "+ $0.30",
+      feeExtra: "+ $2",
       features: [
         { text: "Single-card limit: Up to $5,000", included: true },
-        { text: "Monthly cap: $25,000", included: true },
-        { text: "Selective disclosure only", included: true },
+        { text: "Light KYC (selective disclosure)", included: true },
+        { text: "Repeatable issuance", included: true },
         { text: "30-day card validity", included: true },
         { text: "Apple/Google Pay", included: true },
         { text: "Priority support", included: true },
@@ -653,18 +653,18 @@ function PricingSection() {
       badge: "Most Popular",
     },
     {
-      name: "Enterprise",
-      subtitle: "For high-volume users",
-      description: "Custom limits with multi-attestor verification for maximum trust.",
+      name: "Business",
+      subtitle: "Full KYC",
+      description: "High volume with full issuer onboarding. Reloadable virtual cards for enterprises.",
       singleCardLimit: "Custom",
       monthlyCap: "Custom",
       fee: "Volume",
       feeExtra: "pricing",
       features: [
-        { text: "Custom single-card limits", included: true },
-        { text: "Custom monthly cap", included: true },
-        { text: "Threshold attestations", included: true },
-        { text: "Flexible card validity", included: true },
+        { text: "Custom high limits", included: true },
+        { text: "Full KYC onboarding", included: true },
+        { text: "Reloadable virtual cards", included: true },
+        { text: "Bulk issuance API", included: true },
         { text: "Apple/Google Pay", included: true },
         { text: "Dedicated account manager", included: true },
       ],
@@ -789,7 +789,7 @@ function PricingSection() {
               <span className="font-semibold text-foreground">Example calculation:</span>
             </p>
             <p className="text-lg">
-              Create a $100 Basic card: $100 x 0.75% + $0.50 = <span className="font-bold text-[#2D5A4A]">$1.25 total</span>
+              Create a $100 Free Privacy Card: $100 x 0.75% + $1 = <span className="font-bold text-[#2D5A4A]">$1.75 total</span>
             </p>
           </div>
         </motion.div>
@@ -1076,20 +1076,24 @@ function PrivacySection() {
 function FAQSection() {
   const faqs = [
     {
-      question: "How does verification work?",
-      answer: "Basic tier requires no verification for low limits. For higher limits, we use selective disclosure. You prove only what's needed (e.g., 'over 18' or 'resident of country X') without sharing full documents. Verifiable Identity Tokens confirm your status without re-sharing data.",
+      question: "How fast can I get a card?",
+      answer: "Instant issuance in under 60 seconds. Choose your amount, send crypto to our smart contract, and receive your virtual card details in an encrypted session. Add to Apple/Google Pay immediately.",
     },
     {
-      question: "Will you keep my documents?",
-      answer: "No. Raw documents are never stored. Only minimal verification metadata and revocation status are kept by the compliance provider as required by law. We fuse privacy with compliance. You control your data.",
+      question: "Is NomadPay truly non-custodial?",
+      answer: "Yes. Funds remain locked in a smart contract escrow under your control until the moment of issuance. We never hold your private keys or take long-term custody. Automatic refunds trigger if issuance fails.",
     },
     {
-      question: "Does the platform hold my funds?",
-      answer: "No. Funds are locked in a smart contract escrow until issuance. The platform does not store users' private keys or custody funds long-term. Automatic refunds trigger if issuance cannot complete.",
+      question: "What are ZK proofs and how do they protect me?",
+      answer: "Zero-knowledge proofs let us verify that required funds were locked on-chain without revealing your wallet address or identity. Our ZK circuits are auditable and open source. You get cryptographic privacy guarantees.",
     },
     {
-      question: "How long are cards valid?",
-      answer: "Default validity is 7 days. A single-use option is also available for maximum privacy and minimal traceability.",
+      question: "What limits can I get without KYC?",
+      answer: "Free Privacy Cards up to $500 require no KYC. For higher limits ($500-$5,000), we use light KYC with selective disclosure - you prove only what's needed without sharing full documents.",
+    },
+    {
+      question: "Which cryptocurrencies are supported?",
+      answer: "SOL, ETH, USDC and multi-chain options. No wallet connect required for low-value flows, but wallet signature is supported for advanced UX.",
     },
   ];
 
@@ -1114,7 +1118,7 @@ function FAQSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <Accordion type="multiple" defaultValue={["item-0", "item-1", "item-2", "item-3"]} className="space-y-4">
+          <Accordion type="multiple" defaultValue={["item-0", "item-1", "item-2", "item-3", "item-4"]} className="space-y-4">
             {faqs.map((faq, index) => (
               <AccordionItem
                 key={index}
