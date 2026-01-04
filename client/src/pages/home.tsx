@@ -502,14 +502,20 @@ function HeroSection() {
 
             <motion.div
               variants={fadeInUp}
-              className="flex flex-col sm:flex-row items-start gap-4"
+              className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4"
             >
               <Link href="/signup">
-                <Button size="lg" className="text-base px-8 py-6 bg-white text-[#8F37FF] hover:bg-white/90 shadow-2xl shadow-white/20" data-testid="button-hero-cta">
+                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white text-[#8F37FF] hover:bg-white/90 shadow-2xl shadow-white/20" data-testid="button-hero-cta">
                   Create Your Card
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
+              <a href="/NomadPay.apk" download="NomadPay.apk">
+                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white/10 backdrop-blur-sm text-white border border-white/30 hover:bg-white/20 hover:border-white/50 transition-all" data-testid="button-download-app">
+                  <Smartphone className="w-5 h-5 mr-2" />
+                  Download App
+                </Button>
+              </a>
             </motion.div>
 
             <motion.div
