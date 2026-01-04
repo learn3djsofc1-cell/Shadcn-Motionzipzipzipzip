@@ -1,0 +1,55 @@
+Unique Privacy‑First KYC Bridge (New Marketing & Product Angle)
+
+Elevator Pitch Bridge the gap between privacy and compliance: ShadowSpend lets users spend crypto privately while satisfying real‑world KYC requirements only when absolutely necessary. We minimize data exposure using selective disclosure, cryptographic attestations, and short‑lived identity tokens so users keep control and merchants get trusted settlement.
+
+Core Unique Features
+
+Selective Disclosure KYC
+
+Users can prove only the attribute needed ("over 18", "country A resident", "passed KYC") without sharing full identity documents. Ideal for frictionless, privacy-preserving verification for mid-tier limits.
+
+Zero‑Knowledge (ZK) Attestations (Privacy Enhancers)
+
+Offer optional ZK-based proofs (conceptual) where users or trusted attesters can provide cryptographic evidence of compliance attributes without revealing underlying PII. This is an opt‑in enhancement for privacy‑minded users.
+
+Verifiable Identity Tokens (VIT)
+
+After KYC verification, users receive a short‑lived, revocable token (VIT) signed by the compliance provider. VITs are privacy‑aware: they confirm status and limits without re‑sharing documents.
+
+Threshold / Multi‑Attestor KYC
+
+For higher tiers, allow attestations from multiple trusted providers (e.g., on‑ramp partners, exchanges, or identity oracles). Only when a threshold of attestations is met does the system unlock higher limits.
+
+Disposable Proofs & Minimal Storage
+
+The platform stores no raw PII. Verification metadata and revocation lists are kept to the minimum required for compliance auditing.
+
+Transparent Limits & Fail‑Safe Refunds
+
+If issuance fails due to compliance checks, automatic refund workflows trigger and users are notified with clear next steps.
+
+How This Bridges the Gap (Short Explanation for Website)
+
+We don’t choose between privacy and compliance; we fuse them. By using selective claims, short‑lived tokens, and optional ZK attestations, ShadowSpend reduces the amount of personal data exchanged while still satisfying partner issuers and regulators for higher‑value flows.
+
+Marketing Hooks / Taglines (pick one)
+
+"Privacy when you want it. Compliance when you need it."
+
+"Spend crypto privately. Verify only what matters."
+
+"Short‑lived identity. Long‑term trust."
+
+Revised SEO Hero + Meta (Polished)
+
+Hero Headline option: "Private virtual cards for crypto — verify only what’s necessary"
+
+Meta title: "ShadowSpend — Private Virtual Crypto Cards with Privacy‑First KYC"
+
+Meta description: "Create disposable virtual cards from your crypto in minutes. ShadowSpend combines privacy-first verification and realistic compliance to let you spend crypto without oversharing personal data."
+
+Updated FAQ bullets (to add to FAQ section)
+
+"How does KYC work?" → Short answer: Standard flow requires little to KYC required for low limits. For higher limits, we use selective disclosure and verifiable tokens so you share minimal data. Refunds are automatic if verification cannot complete.
+
+"Will you keep my documents?" → Short answer: No. Raw documents are never stored; only minimal verification metadata and revocation status are kept by the compliance provider as required by law.

@@ -1,0 +1,131 @@
+# ShadowSpend  Website Copy (English)
+
+## Hero
+
+**Headline**
+Instant virtual cards for crypto  private by default.
+
+**Subheadline**
+Create a virtual card you can use at merchants worldwide in minutes. Keep control of your assets  non‑custodial, disposable, and compliant when needed.
+
+**Primary CTA**
+Create Your Card  Get Started
+
+**Secondary CTA**
+How It Works  Learn More
+
+---
+
+## Key Value Statements (small text under hero)
+
+* No KYC for low‑value cards.
+* Non‑custodial: your keys stay in your wallet until issuance.
+* Add to Apple/Google Pay and use instantly.
+
+---
+
+## Features
+
+### Instant Issuance
+
+Receive full card details (PAN, expiry, CVV) within minutes after on‑chain payment confirmation  perfect for online purchases, subscriptions, and quick checkouts.
+
+### Privacy by Default
+
+Guest mode for low‑limit cards requires minimal identity. For higher limits, a clear Verified KYC flow maintains compliance without surprises.
+
+### Non‑Custodial Flow
+
+Funds remain in a smart contract escrow until card issuance; the platform never holds users' private keys.
+
+### Disposable & Single‑Use Options
+
+Choose single‑use or short‑lived virtual cards to minimize risk and payment traceability.
+
+### Global Acceptance
+
+Works with licensed issuing partners so cards function at online merchants and in mobile wallets across 180+ countries.
+
+### Add‑to‑Wallet Support
+
+Add your card to Apple Pay or Google Pay for a seamless checkout experience.
+
+---
+
+## How It Works (5 quick steps)
+
+1. **Choose amount**  pick the card value and funding method (wallet / USDC).
+2. **Send payment**  complete the on‑chain transfer as instructed.
+3. **On‑chain confirmation**  smart contract locks funds and emits an issuance event.
+4. **Issuance**  the issuing partner mints a tokenized PAN and encrypted details are delivered to your session.
+5. **Spend**  use the card instantly online or add to your mobile wallet.
+
+---
+
+## Benefits (summary)
+
+* **Fast:** issuance target under 2 minutes.
+* **Secure:** end‑to‑end encryption for viewing card data.
+* **Practical:** spend crypto without selling on exchanges.
+* **Controlled:** transparent limits to prevent misuse.
+
+---
+
+## Pricing Table
+
+| Tier              |           Guest (No KYC) |          Verified (KYC) |                  Enterprise |
+| ----------------- | -----------------------: | ----------------------: | --------------------------: |
+| Single‑card limit |               Up to $250 |            Up to $5,000 |                      Custom |
+| Monthly cap       |                     $750 |                 $25,000 |                      Custom |
+| Fee per issuance  |            0.75% + $0.50 |           0.40% + $0.30 | Negotiable / Volume pricing |
+| Add‑to‑wallet     |                Supported |               Supported |                   Supported |
+| Refund / dispute  |  Standard processing fee | Standard processing fee |                  Custom SLA |
+| KYC required?     | No (within Guest limits) |                     Yes |                         Yes |
+
+**Example:** Create a $100 Guest card → fee: $100 × 0.75% + $0.50 = $1.75 total.
+
+**Note:** Issuing partner settlement fees may apply depending on fiat pair and volume. All fees are shown before you confirm payment.
+
+---
+
+## Final CTA
+
+Ready to try? Create your first virtual card now  fast, private, and instantly usable.
+
+**Primary CTA**: Create Your Card  Get Started
+**Secondary CTA**: Join Beta  Get Early Access
+
+---
+
+## Short FAQ (top 3 questions)
+
+**Is this really no‑KYC?**
+Guest mode requires little or no KYC for small cards (up to $250). For higher limits or repeated usage, Verified KYC is required to comply with regulations.
+
+**Does the platform hold my funds?**
+No. Funds are locked in a smart contract escrow until issuance. The platform does not store users' private keys or custody funds long‑term.
+
+**How long are cards valid?**
+Default validity is 7 days. A single‑use option is also available for maximum privacy.
+
+---
+
+## Microcopy / Footer
+
+* © 2025 ShadowSpend  Privacy‑first virtual cards.
+* Terms & Conditions | Privacy Policy | Support
+
+---
+
+If you'd like, I can:
+
+1. adjust the tone (more casual or more formal),
+2. generate a polished English Hero + Meta description for SEO,
+3. produce an English HTML/React + Tailwind landing page scaffold,
+4. create icon and image microcopy for each feature.
+
+Tell me which next step you'd like and I’ll do it.
+
+## Additional Request Added
+
+* generate a polished English Hero + Meta description for SEO
