@@ -1,0 +1,156 @@
+Project Concept — BlindfoldX (working name)
+
+Tagline: Instant. Private. Non-custodial crypto→card issuance.
+
+Below is a complete, production-ready concept in English: executive summary, product + UX, system architecture, security & privacy model, compliance considerations, monetization, MVP roadmap, tech stack suggestions, risks & mitigations, and suggested next steps.
+
+1) Executive summary
+
+BlindfoldX is a non-custodial service that lets users convert crypto into instantly-issued virtual payment cards (Mastercard/partner rails) without mandatory KYC for low/medium value cards. Using on-chain locking, instant fiat conversion via liquidity partners, and zero-knowledge (ZK) proofs for privacy guarantees, BlindfoldX aims to provide sovereign spending: users keep custody of keys until the moment of issuance, then obtain a tokenized virtual card for global spending in minutes.
+
+Primary value props:
+
+Instant issuance (<60s in ideal flow)
+
+High privacy (no personal data collection for standard limits) using ZK proofs and encrypted sessions
+
+Non-custodial: funds remain locked in user's control until issuance event
+
+Broad merchant acceptance (card rails + mobile wallet tokenization)
+
+2) Target users & use cases
+
+Who:
+
+Crypto holders who want to spend without selling on exchanges
+
+Privacy-conscious users who prefer minimal data exposure
+
+Freelancers and remote workers paid in crypto who need spendable fiat instantly
+
+Travelers and e-commerce shoppers
+
+Use cases:
+
+One-off or short-term virtual cards for online purchases
+
+Travel spending with immediate card creation for specific trips
+
+Merchant payments, subscription testing (non-reloadable cards)
+
+On-demand payroll payouts for gig workers (with compliance guardrails)
+
+3) Product & UX (user flow)
+
+Simple 5-step flow (web & eventual mobile):
+
+Choose amount & currency (range: $5–$10,000; default KYC-free cap e.g. $500).
+
+Select payment method (SOL, ETH, USDC, or multi-chain options). No wallet connect required for low value flow — but wallet signature flow is supported for advanced UX.
+
+Send payment to ephemeral address / smart contract. Smart contract locks funds and emits proof-ready event.
+
+ZK proof + fiat conversion: smart contract triggers liquidity partner to settle fiat equivalent; ZK circuit proves funds provenance/amount without revealing identity.
+
+Card delivered instantly in encrypted session (card number, expiry, CVV). Option to add to Apple/Google Pay.
+
+UX details:
+
+“Create Card” modal with preset amounts and privacy label (e.g., “No KYC up to $500”)
+
+Encrypted card reveal with single-view ephemeral display and option to copy or token-add to mobile wallet
+
+Transaction history showing on-chain tx hash and card usage (no PII stored)
+
+4) System architecture (high level)
+
+Modules:
+
+Client: Web + mobile (future). Handles wallet interactions, form UX, encrypted session.
+
+Gateway Smart Contracts: Accept funds, lock as escrow, generate issuance events, integrate with ZK proof verifier. Deployed cross-chain or per-chain bridges.
+
+ZK Service: Prover to create succinct proofs attesting to required properties (e.g., balance locked, source chain confirmation) without revealing identity. Verifier can run on-chain or in a trusted verification layer.
+
+Fiat Settlement Layer (Off-chain): Partners (liquidity providers, acquirers) that convert incoming crypto to fiat and provision card funding with BIN sponsor.
+
+Card Issuance Engine: Tokenizes and provisions virtual card via the issuer/processor API; produces card details and mobile wallet tokens.
+
+Encryption & Key Management: End-to-end encrypted sessions for card reveal; ephemeral card storage (if any) is encrypted client-side.
+
+Monitoring & Risk Engine: On-chain heuristics, velocity checks, AML scoring, device/fingerprint analysis — for soft-blocks and triggers for KYC escalation.
+
+Data flow (simplified):
+User → Smart Contract (lock) → ZK proof → Settlement Partner → Card Issuer → User (encrypted card)
+
+5) Security & privacy model
+
+Non-custodial design: funds remain controlled by user wallet and only become spendable by the issuance contract at issuance time. The platform never holds long-term custody.
+
+ZK proofs: used to attest to the fact that required funds were locked on chain and sourced appropriately without disclosing wallet addresses or identity. ZK circuits are auditable and open source.
+
+Ephemeral card reveal: card details shown only in a single encrypted session; not stored in plaintext on servers. Option to rotate/delete card server-side after issuance.
+
+Encryption: TLS + end-to-end encryption for card reveal; AES-256 for any temporary server storage.
+
+Key principles: minimal metadata retention, strict access logging, open audits for ZK protocols and smart contracts.
+
+6) Compliance & legal considerations (must-read)
+
+This product operates in a complex regulatory landscape. Key points and mitigations:
+
+AML / KYC risk: offering anonymous spendable cards is sensitive. Mitigations: strict per-card and per-user caps for KYC-free issuances (e.g., daily/monthly/transaction limits), on-chain risk scoring, sanctions lists filtering (address & tx heuristics), and automatic KYC escalation for suspicious patterns or high value.
+
+Jurisdiction gating: block issuance in jurisdictions where non-KYC card issuance is illegal. Pilot in crypto-friendly jurisdictions first.
+
+Issuer partnership: you must partner with a licensed BIN sponsor / issuing bank and a card network (Mastercard). Issuing partners will require KYC/AML controls — build this into the product so partners can enforce rules.
+
+Legal counsel: engage payments/regulatory counsel for target markets before launch. Consider geofencing and transaction monitoring to reduce exposure.
+
+Transparent TOS / Privacy: explicit limits, logging policy, and user responsibility language.
+
+Be upfront: claims like “100% private and KYC-free for all amounts” are legally risky — recommend “no personal data for standard capped cards” instead.
+
+7) Product variants & limits
+
+Free Privacy Card (no KYC) — low cap (e.g., $0–$500), single issuance, non-reloadable.
+
+Pro Card (light KYC) — higher cap (e.g., $500–$5,000), repeatable, optional account.
+
+Business / High Volume (full KYC) — full issuer onboarding for high limits and reloadable virtual cards.
+
+One-time disposable cards — single use, short TTL (e.g., 24h).
+
+8) Monetization & fees
+
+Spread / conversion fee: small margin on crypto→fiat conversion.
+
+Issuance fee: flat fee per card (e.g., $1–$3) depending on value and speed.
+
+Subscription tiers: optional monthly for power users with reduced fees and higher limits.
+
+Revenue share with issuing partner: for ongoing card processing fees.
+
+Value-adds: merchant integrations, payroll disbursement tooling, bulk issuance APIs.
+
+9) MVP roadmap (high level)
+
+Phase 0 — Research & compliance (0–2 months)
+
+Legal review, BIN sponsor outreach, pilot jurisdiction selection, prototype ZK circuit design.
+
+Phase 1 — Core MVP (2–5 months)
+
+Smart contract escrow + on-chain events for one chain (pick SOL or ETH based on team).
+
+Simple web UI for “Create Card”, encrypted card reveal, partner fiat settlement integration (sandbox).
+
+Low KYC cap (e.g., $100–$500) and basic risk checks.
+
+Phase 2 — Pilot & scale (5–9 months)
+
+Real issuer integration, mobile wallet tokenization, multi-chain support, ZK proof verifier audit, device risk signals, limited beta launch.
+
+Phase 3 — Production (9–15 months)
+
+Full issuer partnerships, higher limits with KYC flows, advanced monitoring, API for partners, global rollout.

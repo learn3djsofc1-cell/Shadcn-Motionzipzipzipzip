@@ -28,6 +28,7 @@ import {
   CircleDollarSign,
   KeyRound,
   ShieldCheck,
+  Smartphone,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -258,16 +259,16 @@ function HeroSection() {
             variants={fadeInUp}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6 text-white"
           >
-            Private virtual cards
+            Instant. Private.
             <br />
-            for crypto
+            Non-custodial.
           </motion.h1>
 
           <motion.p
             variants={fadeInUp}
             className="text-lg md:text-xl text-white/80 leading-relaxed mb-10 max-w-2xl mx-auto"
           >
-            Privacy when you want it. Compliance when you need it.
+            Convert crypto into instantly-issued virtual cards. No KYC for standard limits. Your keys, your funds, until issuance.
           </motion.p>
 
           <motion.div
@@ -313,10 +314,10 @@ function AboutSection() {
             className="lg:pt-8"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 leading-tight" data-testid="text-about-headline">
-              NomadPay is a privacy-first virtual card platform purpose-built for crypto users.
+              NomadPay is a non-custodial crypto→card service with ZK privacy guarantees.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Create disposable virtual cards from your crypto in minutes. We combine privacy-first verification and selective disclosure to let you spend crypto without oversharing personal data.
+              Using on-chain locking, instant fiat conversion via liquidity partners, and zero-knowledge proofs, NomadPay provides sovereign spending: you keep custody of keys until issuance, then obtain a tokenized virtual card for global spending in under 60 seconds.
             </p>
             
             <SmallIconRow />
@@ -335,12 +336,12 @@ function FeatureGrid() {
   });
 
   const blocks = [
-    { size: "col-span-2 row-span-2", bg: "bg-[#7BC9A6]", content: <Fingerprint className="w-12 h-12 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#8B8B4B]", content: <Shield className="w-8 h-8 text-white" /> },
+    { size: "col-span-2 row-span-2", bg: "bg-[#FF6B35]", content: <Zap className="w-12 h-12 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#2D5A4A]", content: <Shield className="w-8 h-8 text-white" /> },
     { size: "col-span-1", bg: "bg-[#111]", content: <Lock className="w-8 h-8 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#111]", content: <FileCheck className="w-8 h-8 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#0066FF]", content: <CreditCard className="w-8 h-8 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#7BC9A6]", content: <Fingerprint className="w-8 h-8 text-white" /> },
     { size: "col-span-1", bg: "bg-[#8B8B4B]", content: <RefreshCw className="w-8 h-8 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#2D5A4A]", content: <Trash2 className="w-8 h-8 text-white" /> },
   ];
 
   return (
@@ -403,11 +404,11 @@ function SmallIconRow() {
   });
 
   const icons = [
-    { bg: "bg-[#2D5A4A]", icon: <Fingerprint className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#FF6B35]", icon: <Zap className="w-6 h-6 text-white" /> },
     { bg: "bg-[#2D5A4A]", icon: <Shield className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#7BC9A6]", icon: <Lock className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#0066FF]", icon: <FileCheck className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#111]", icon: <CreditCard className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#111]", icon: <Lock className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#7BC9A6]", icon: <Fingerprint className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#0066FF]", icon: <CreditCard className="w-6 h-6 text-white" /> },
   ];
 
   return (
@@ -555,9 +556,9 @@ function FeatureCard({
 
 function StatsSection() {
   const stats = [
-    { icon: Repeat, value: "1000+", label: "Transactions per second" },
-    { icon: Timer, value: "<1s", label: "Block times" },
+    { icon: Zap, value: "<60s", label: "Card issuance time" },
     { icon: GlobeIcon, value: "180+", label: "Countries supported" },
+    { icon: Shield, value: "$500", label: "No-KYC limit" },
   ];
 
   return (
@@ -565,8 +566,46 @@ function StatsSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           <div>
-            <p className="text-sm text-muted-foreground mb-4">Designed for crypto</p>
-            <div className="grid grid-cols-3 gap-8">
+            <p className="text-sm text-muted-foreground mb-4">How It Works</p>
+            <h3 className="text-2xl md:text-3xl font-bold mb-6">Simple 5-step flow</h3>
+            <div className="space-y-4 mb-8">
+              <div className="flex gap-4 items-start">
+                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                <div>
+                  <p className="font-medium">Choose amount & currency</p>
+                  <p className="text-sm text-muted-foreground">$5–$10,000 range. No KYC up to $500.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                <div>
+                  <p className="font-medium">Select payment method</p>
+                  <p className="text-sm text-muted-foreground">SOL, ETH, USDC or multi-chain options.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                <div>
+                  <p className="font-medium">Send to smart contract</p>
+                  <p className="text-sm text-muted-foreground">Funds locked in escrow, proof-ready event emitted.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                <div>
+                  <p className="font-medium">ZK proof + fiat conversion</p>
+                  <p className="text-sm text-muted-foreground">Liquidity partner settles fiat without revealing identity.</p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <div className="w-8 h-8 bg-[#7BC9A6] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">5</div>
+                <div>
+                  <p className="font-medium">Card delivered instantly</p>
+                  <p className="text-sm text-muted-foreground">Encrypted session with option to add to Apple/Google Pay.</p>
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-6">
               {stats.map((stat, index) => (
                 <motion.div
                   key={index}
@@ -576,10 +615,10 @@ function StatsSection() {
                   transition={{ delay: index * 0.1 }}
                   data-testid={`stat-${index}`}
                 >
-                  <div className="w-10 h-10 border border-border flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 border border-border flex items-center justify-center mb-3">
                     <stat.icon className="w-5 h-5 text-foreground" strokeWidth={2.5} />
                   </div>
-                  <div className="text-3xl md:text-4xl font-bold mb-1" data-testid={`text-stat-value-${index}`}>
+                  <div className="text-2xl md:text-3xl font-bold mb-1" data-testid={`text-stat-value-${index}`}>
                     {stat.value}
                   </div>
                   <div className="text-sm text-muted-foreground" data-testid={`text-stat-label-${index}`}>
@@ -597,12 +636,15 @@ function StatsSection() {
             className="relative"
           >
             <div className="grid grid-cols-3 gap-1 h-full min-h-[300px]">
-              <div className="bg-[#F5F5F5] col-span-2 row-span-2 flex items-center justify-center">
-                <span className="text-6xl md:text-7xl font-bold text-[#2D5A4A]">0$</span>
+              <div className="bg-[#F5F5F5] col-span-2 row-span-2 flex flex-col items-center justify-center p-4">
+                <span className="text-5xl md:text-6xl font-bold text-[#2D5A4A]">&lt;60s</span>
+                <span className="text-sm text-muted-foreground mt-2">Instant issuance</span>
               </div>
-              <div className="bg-[#2D5A4A] row-span-3"></div>
+              <div className="bg-[#2D5A4A] row-span-3 flex items-center justify-center">
+                <Zap className="w-8 h-8 text-white" />
+              </div>
               <div className="bg-[#2D5A4A] col-span-2 flex items-center justify-center py-6">
-                <span className="text-white text-lg">USD transfer fees</span>
+                <span className="text-white text-lg">Non-custodial flow</span>
               </div>
             </div>
           </motion.div>
@@ -942,36 +984,36 @@ function PrivacySection() {
 
   const privacyFeatures = [
     {
-      id: "selective-disclosure",
-      name: "Selective Disclosure",
-      description: "Prove only what's needed without exposing your full identity.",
+      id: "instant-issuance",
+      name: "Instant Issuance (<60s)",
+      description: "Card delivered in under 60 seconds. Choose amount, send crypto to smart contract, receive encrypted card details instantly. Add to Apple/Google Pay immediately.",
       icons: [
-        { icon: Fingerprint, color: "#2D5A4A", bg: "#E8F5E9" },
-        { icon: Shield, color: "#0066FF", bg: "#E3F2FD" },
-        { icon: Lock, color: "#FF6B35", bg: "#FFF3E0" },
-        { icon: KeyRound, color: "#8B8B4B", bg: "#F9FBE7" },
+        { icon: Zap, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: CreditCard, color: "#0066FF", bg: "#E3F2FD" },
+        { icon: Timer, color: "#2D5A4A", bg: "#E8F5E9" },
+        { icon: Smartphone, color: "#8B8B4B", bg: "#F9FBE7" },
       ],
     },
     {
       id: "zero-knowledge",
       name: "Zero-Knowledge Proofs",
-      description: "Verify without revealing - cryptographic privacy at its finest.",
+      description: "ZK circuits prove your funds are locked on-chain without revealing wallet addresses or identity. Our ZK protocols are auditable and open source for full transparency.",
       icons: [
         { icon: ShieldCheck, color: "#2D5A4A", bg: "#E8F5E9" },
         { icon: Lock, color: "#7BC9A6", bg: "#E0F2F1" },
-        { icon: Zap, color: "#FF6B35", bg: "#FFF3E0" },
-        { icon: CreditCard, color: "#0066FF", bg: "#E3F2FD" },
+        { icon: Shield, color: "#FF6B35", bg: "#FFF3E0" },
+        { icon: FileCheck, color: "#0066FF", bg: "#E3F2FD" },
       ],
     },
     {
       id: "non-custodial",
-      name: "Non-Custodial",
-      description: "Your keys, your crypto. We never hold your funds.",
+      name: "Non-Custodial Smart Contract",
+      description: "Funds locked in smart contract escrow until issuance. We never hold your private keys. Automatic refunds trigger if issuance fails. Your keys, your funds, always.",
       icons: [
         { icon: Wallet, color: "#2D5A4A", bg: "#E8F5E9" },
         { icon: KeyRound, color: "#0066FF", bg: "#E3F2FD" },
-        { icon: CircleDollarSign, color: "#8B8B4B", bg: "#F9FBE7" },
-        { icon: Shield, color: "#7BC9A6", bg: "#E0F2F1" },
+        { icon: RefreshCw, color: "#8B8B4B", bg: "#F9FBE7" },
+        { icon: Lock, color: "#7BC9A6", bg: "#E0F2F1" },
       ],
     },
   ];
@@ -987,13 +1029,13 @@ function PrivacySection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-sm text-muted-foreground mb-4">Privacy First</p>
+            <p className="text-sm text-muted-foreground mb-4">Core Technology</p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Privacy Without<br />
-              <span className="text-[#2D5A4A]">Compromise.</span>
+              Sovereign<br />
+              <span className="text-[#2D5A4A]">Spending.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-md">
-              Our privacy-preserving technology lets you transact globally while keeping your data under your control. Click a feature to learn more.
+              Keep custody of keys until issuance, then obtain a tokenized virtual card for global spending in minutes. Click to explore how it works.
             </p>
             
             <div className="space-y-3 mb-8">
@@ -1200,15 +1242,15 @@ function CTASection() {
             viewport={{ once: true }}
             className="text-white"
           >
-            <p className="text-sm text-white/70 mb-4">Where Money Moves</p>
+            <p className="text-sm text-white/70 mb-4">Sovereign Spending</p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-              Sign up for early access
+              Get early access to NomadPay
             </h2>
             <p className="text-white/80 mb-2">
-              Get regular updates and in-depth research on privacy-first crypto spending.
+              Be first to experience instant, non-custodial crypto-to-card issuance with ZK privacy.
             </p>
             <p className="text-white font-medium mb-6">
-              Never spammed, never shared, just the info you need to stay ahead.
+              No spam. No data sharing. Just updates on launch and product news.
             </p>
 
             <Form {...form}>
@@ -1252,9 +1294,9 @@ function CTASection() {
 
 function Footer() {
   const footerLinks = {
-    Products: ["Virtual Cards", "API Access", "Documentation"],
+    Products: ["Free Privacy Card", "Pro Card", "Business API", "Documentation"],
     About: ["Company", "Careers", "Brand Kit"],
-    Learn: ["Learn Center", "Blog", "FAQs"],
+    Learn: ["How It Works", "ZK Proofs", "Blog", "FAQs"],
     Legal: ["Privacy Policy", "Terms of Use", "Cookie Settings"],
   };
 
@@ -1264,8 +1306,8 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-12">
           <div className="md:col-span-4">
             <h3 className="text-2xl md:text-3xl font-medium tracking-tight mb-4">
-              Designed for<br />
-              privacy
+              Instant. Private.<br />
+              Non-custodial.
             </h3>
             <div className="flex items-center gap-2 text-sm">
               <div className="w-2 h-2 rounded-full bg-green-500"></div>
