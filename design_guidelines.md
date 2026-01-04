@@ -13,22 +13,22 @@
 
 ## Color Palette
 
-**Primary Colors:**
+**Simplified 2-Color Palette:**
 - Background: Pure white (#FFFFFF)
-- Foreground: Near-black (#111111)
-- Primary accent: Deep teal/forest (#2D5A4A)
+- Primary accent: Vibrant purple (#8F37FF)
 - Primary foreground: White (#FFFFFF)
+- Foreground: Near-black (#111111)
 
-**Accent Colors (for color blocks):**
-- Teal: #2D5A4A (primary accent)
-- Mint: #7BC9A6 (light green)
-- Olive: #8B8B4B (gold/olive)
-- Orange: #FF6B35
-- Blue: #0066FF
-- Cream: #F5F5DC
+**Purple Opacity Variations:**
+- Purple 100%: #8F37FF (buttons, CTAs, hero background)
+- Purple 90%: rgba(143, 55, 255, 0.9)
+- Purple 80%: rgba(143, 55, 255, 0.8)
+- Purple 70%: rgba(143, 55, 255, 0.7)
+- Purple 10%: rgba(143, 55, 255, 0.1) (light accent backgrounds)
+- Purple 5%: rgba(143, 55, 255, 0.05) (very light backgrounds)
 
 **Neutrals:**
-- Light gray: #F5F5F5 (card backgrounds, sections)
+- White: #FFFFFF (all section backgrounds)
 - Border: #E5E5E5
 - Muted text: #666666
 
@@ -37,7 +37,7 @@
 ## Typography
 
 **Font Stack:**
-- Primary: Inter (clean sans-serif)
+- Primary: Chakra Petch (tech-forward sans-serif)
 - Fallback: system-ui, -apple-system, sans-serif
 
 **Hierarchy:**
@@ -96,7 +96,7 @@
 - Optional icons above numbers
 
 **Newsletter/CTA:**
-- Teal (#2D5A4A) background section
+- Purple (#8F37FF) background section
 - White text
 - Simple email input + button
 - Full-width section

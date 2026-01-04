@@ -11,7 +11,7 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### UI/UX Decisions
-The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and TanStack React Query for state management. Styling is handled by Tailwind CSS with shadcn/ui for components, and Framer Motion for animations. Forms use React Hook Form with Zod validation. The typography uses Inter font for a modern aesthetic. The theme is a Plasma-inspired light mode with a white background and a deep teal (#2D5A4A) accent, complemented by colorful feature blocks. The dashboard features a sidebar navigation, with dedicated pages for Overview, Cards (with 3D visualization), Transactions (filterable table), Top Up (multi-crypto support), and Settings.
+The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and TanStack React Query for state management. Styling is handled by Tailwind CSS with shadcn/ui for components, and Framer Motion for animations. Forms use React Hook Form with Zod validation. The typography uses Chakra Petch font for a tech-forward aesthetic. The theme uses a simplified 2-color palette: white (#FFFFFF) backgrounds and vibrant purple (#8F37FF) as the primary accent with opacity variations (90%, 80%, 70%, 60%, 50%, 10%, 5%) for visual depth. The dashboard features a sidebar navigation, with dedicated pages for Overview, Cards (with 3D visualization), Transactions (filterable table), Top Up (multi-crypto support), and Settings.
 
 ### Technical Implementations
 - **Frontend**: React 18, TypeScript, Wouter, TanStack React Query, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod.

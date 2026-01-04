@@ -131,7 +131,7 @@ function Navigation() {
               <Button 
                 size="sm" 
                 className={isScrolled 
-                  ? "bg-[#2D5A4A] text-white hover:bg-[#2D5A4A]/90" 
+                  ? "bg-[#8F37FF] text-white hover:bg-[#8F37FF]/90" 
                   : "bg-white text-black hover:bg-white/90"
                 } 
                 data-testid="button-get-started"
@@ -178,7 +178,7 @@ function Navigation() {
               }`} onClick={() => setIsMenuOpen(false)} data-testid="link-faq-mobile">FAQ</a>
               <div className="flex flex-col gap-2 mt-2">
                 <Link href="/signup">
-                  <Button className={`w-full ${isScrolled ? "bg-[#2D5A4A] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Get Started</Button>
+                  <Button className={`w-full ${isScrolled ? "bg-[#8F37FF] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Get Started</Button>
                 </Link>
                 <Link href="/login">
                   <Button variant="outline" className="w-full" data-testid="button-login-mobile">Login</Button>
@@ -245,7 +245,7 @@ function BlinkingGrid() {
 
 function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-[#0a0a0a] overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center bg-[#8F37FF] overflow-hidden">
       <BlinkingGrid />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/40" />
 
@@ -336,12 +336,12 @@ function FeatureGrid() {
   });
 
   const blocks = [
-    { size: "col-span-2 row-span-2", bg: "bg-[#FF6B35]", content: <Zap className="w-12 h-12 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#2D5A4A]", content: <Shield className="w-8 h-8 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#111]", content: <Lock className="w-8 h-8 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#0066FF]", content: <CreditCard className="w-8 h-8 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#7BC9A6]", content: <Fingerprint className="w-8 h-8 text-white" /> },
-    { size: "col-span-1", bg: "bg-[#8B8B4B]", content: <RefreshCw className="w-8 h-8 text-white" /> },
+    { size: "col-span-2 row-span-2", bg: "bg-[#8F37FF]", content: <Zap className="w-12 h-12 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#8F37FF]/80", content: <Shield className="w-8 h-8 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#8F37FF]/60", content: <Lock className="w-8 h-8 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#8F37FF]/70", content: <CreditCard className="w-8 h-8 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#8F37FF]/50", content: <Fingerprint className="w-8 h-8 text-white" /> },
+    { size: "col-span-1", bg: "bg-[#8F37FF]/40", content: <RefreshCw className="w-8 h-8 text-white" /> },
   ];
 
   return (
@@ -404,11 +404,11 @@ function SmallIconRow() {
   });
 
   const icons = [
-    { bg: "bg-[#FF6B35]", icon: <Zap className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#2D5A4A]", icon: <Shield className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#111]", icon: <Lock className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#7BC9A6]", icon: <Fingerprint className="w-6 h-6 text-white" /> },
-    { bg: "bg-[#0066FF]", icon: <CreditCard className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#8F37FF]", icon: <Zap className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#8F37FF]/80", icon: <Shield className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#8F37FF]/60", icon: <Lock className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#8F37FF]/70", icon: <Fingerprint className="w-6 h-6 text-white" /> },
+    { bg: "bg-[#8F37FF]/50", icon: <CreditCard className="w-6 h-6 text-white" /> },
   ];
 
   return (
@@ -446,42 +446,42 @@ function FeaturesDetailSection() {
       icon: Zap,
       title: "Instant Issuance",
       description: "Get your virtual card in under 60 seconds. Send crypto, receive card details instantly in an encrypted session.",
-      color: "bg-[#FF6B35]",
+      color: "bg-[#8F37FF]",
     },
     {
       icon: Shield,
       title: "Zero-Knowledge Proofs",
       description: "ZK-based proofs verify your funds are locked on-chain without revealing wallet addresses or identity. Auditable and open source.",
-      color: "bg-[#2D5A4A]",
+      color: "bg-[#8F37FF]/90",
     },
     {
       icon: Lock,
       title: "Non-Custodial",
       description: "Funds remain in smart contract escrow under your control until issuance. We never hold your private keys.",
-      color: "bg-[#111]",
+      color: "bg-[#8F37FF]/80",
     },
     {
       icon: Fingerprint,
       title: "Selective Disclosure",
       description: "Prove only what's needed: 'over 18', 'country resident', or 'passed verification' without sharing full documents.",
-      color: "bg-[#7BC9A6]",
+      color: "bg-[#8F37FF]/70",
     },
     {
       icon: CreditCard,
       title: "Apple/Google Pay",
       description: "Add your virtual card to mobile wallets instantly. Tokenized for broad merchant acceptance worldwide.",
-      color: "bg-[#0066FF]",
+      color: "bg-[#8F37FF]/60",
     },
     {
       icon: RefreshCw,
       title: "Fail-Safe Refunds",
       description: "If issuance fails due to any check, automatic refund workflows trigger immediately. Your funds are always safe.",
-      color: "bg-[#8B8B4B]",
+      color: "bg-[#8F37FF]/50",
     },
   ];
 
   return (
-    <section className="py-20 md:py-32 bg-[#F5F5F5]">
+    <section className="py-20 md:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -570,35 +570,35 @@ function StatsSection() {
             <h3 className="text-2xl md:text-3xl font-bold mb-6">Simple 5-step flow</h3>
             <div className="space-y-4 mb-8">
               <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                <div className="w-8 h-8 bg-[#8F37FF] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
                 <div>
                   <p className="font-medium">Choose amount & currency</p>
                   <p className="text-sm text-muted-foreground">$5–$10,000 range. No KYC up to $500.</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                <div className="w-8 h-8 bg-[#8F37FF] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
                 <div>
                   <p className="font-medium">Select payment method</p>
                   <p className="text-sm text-muted-foreground">SOL, ETH, USDC or multi-chain options.</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                <div className="w-8 h-8 bg-[#8F37FF] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
                 <div>
                   <p className="font-medium">Send to smart contract</p>
                   <p className="text-sm text-muted-foreground">Funds locked in escrow, proof-ready event emitted.</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 bg-[#2D5A4A] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                <div className="w-8 h-8 bg-[#8F37FF] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
                 <div>
                   <p className="font-medium">ZK proof + fiat conversion</p>
                   <p className="text-sm text-muted-foreground">Liquidity partner settles fiat without revealing identity.</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <div className="w-8 h-8 bg-[#7BC9A6] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">5</div>
+                <div className="w-8 h-8 bg-[#8F37FF]/80 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">5</div>
                 <div>
                   <p className="font-medium">Card delivered instantly</p>
                   <p className="text-sm text-muted-foreground">Encrypted session with option to add to Apple/Google Pay.</p>
@@ -636,15 +636,15 @@ function StatsSection() {
             className="relative"
           >
             <div className="grid grid-cols-3 gap-1 h-full min-h-[300px]">
-              <div className="bg-[#F5F5F5] col-span-2 row-span-2 flex flex-col items-center justify-center p-4">
-                <span className="text-5xl md:text-6xl font-bold text-[#2D5A4A]">&lt;60s</span>
+              <div className="bg-[#8F37FF]/10 col-span-2 row-span-2 flex flex-col items-center justify-center p-4 rounded-lg">
+                <span className="text-5xl md:text-6xl font-bold text-[#8F37FF]">&lt;60s</span>
                 <span className="text-sm text-muted-foreground mt-2">Instant issuance</span>
               </div>
-              <div className="bg-[#2D5A4A] row-span-3 flex items-center justify-center">
+              <div className="bg-[#8F37FF] row-span-3 flex items-center justify-center rounded-lg">
                 <Zap className="w-8 h-8 text-white" />
               </div>
-              <div className="bg-[#2D5A4A] col-span-2 flex items-center justify-center py-6">
-                <span className="text-white text-lg">Non-custodial flow</span>
+              <div className="bg-[#8F37FF] col-span-2 flex items-center justify-center py-6 rounded-lg">
+                <span className="text-white text-lg font-medium">Non-custodial flow</span>
               </div>
             </div>
           </motion.div>
@@ -716,7 +716,7 @@ function PricingSection() {
   ];
 
   return (
-    <section id="pricing" className="py-20 md:py-32 bg-[#F5F5F5]">
+    <section id="pricing" className="py-20 md:py-32 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -741,12 +741,12 @@ function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className={`relative p-8 rounded-md ${tier.highlighted ? "bg-[#2D5A4A] text-white ring-2 ring-[#2D5A4A] ring-offset-4" : "bg-white"}`}
+              className={`relative p-8 rounded-xl border ${tier.highlighted ? "bg-[#8F37FF] text-white ring-2 ring-[#8F37FF] ring-offset-4" : "bg-white border-gray-200"}`}
               data-testid={`card-pricing-${tier.name.toLowerCase()}`}
             >
               {tier.badge && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-[#FF6B35] text-white text-xs font-semibold px-4 py-1 rounded-full">
+                  <span className="bg-[#8F37FF] text-white text-xs font-semibold px-4 py-1 rounded-full">
                     {tier.badge}
                   </span>
                 </div>
@@ -783,11 +783,11 @@ function PricingSection() {
                   <div key={featureIndex} className="flex items-start gap-3">
                     <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
                       feature.included 
-                        ? tier.highlighted ? "bg-white/20" : "bg-[#2D5A4A]/10"
+                        ? tier.highlighted ? "bg-white/20" : "bg-[#8F37FF]/10"
                         : "bg-gray-200"
                     }`}>
                       {feature.included ? (
-                        <svg className={`w-3 h-3 ${tier.highlighted ? "text-white" : "text-[#2D5A4A]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                        <svg className={`w-3 h-3 ${tier.highlighted ? "text-white" : "text-[#8F37FF]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                       ) : (
@@ -809,7 +809,7 @@ function PricingSection() {
 
               <Button 
                 size="lg"
-                className={`w-full ${tier.highlighted ? "bg-white text-[#2D5A4A] hover:bg-white/90" : "bg-[#2D5A4A] text-white hover:bg-[#2D5A4A]/90"}`}
+                className={`w-full ${tier.highlighted ? "bg-white text-[#8F37FF] hover:bg-white/90" : "bg-[#8F37FF] text-white hover:bg-[#8F37FF]/90"}`}
                 data-testid={`button-pricing-${tier.name.toLowerCase()}`}
               >
                 Get Started
@@ -831,7 +831,7 @@ function PricingSection() {
               <span className="font-semibold text-foreground">Example calculation:</span>
             </p>
             <p className="text-lg">
-              Create a $100 Free Privacy Card: $100 x 0.75% + $1 = <span className="font-bold text-[#2D5A4A]">$1.75 total</span>
+              Create a $100 Free Privacy Card: $100 x 0.75% + $1 = <span className="font-bold text-[#8F37FF]">$1.75 total</span>
             </p>
           </div>
         </motion.div>
@@ -922,11 +922,11 @@ function RotatingGlobe() {
   ]);
 
   const markerPositions = [
-    { lat: 50, lon: -5, color: "#2D5A4A" },
-    { lat: 40, lon: 70, color: "#2D5A4A" },
-    { lat: 30, lon: 120, color: "#2D5A4A" },
-    { lat: 60, lon: 140, color: "#2D5A4A" },
-    { lat: -30, lon: -50, color: "#2D5A4A" },
+    { lat: 50, lon: -5, color: "#8F37FF" },
+    { lat: 40, lon: 70, color: "#8F37FF" },
+    { lat: 30, lon: 120, color: "#8F37FF" },
+    { lat: 60, lon: 140, color: "#8F37FF" },
+    { lat: -30, lon: -50, color: "#8F37FF" },
   ];
 
   return (
@@ -988,10 +988,10 @@ function PrivacySection() {
       name: "Instant Issuance (<60s)",
       description: "Card delivered in under 60 seconds. Choose amount, send crypto to smart contract, receive encrypted card details instantly. Add to Apple/Google Pay immediately.",
       icons: [
-        { icon: Zap, color: "#FF6B35", bg: "#FFF3E0" },
-        { icon: CreditCard, color: "#0066FF", bg: "#E3F2FD" },
-        { icon: Timer, color: "#2D5A4A", bg: "#E8F5E9" },
-        { icon: Smartphone, color: "#8B8B4B", bg: "#F9FBE7" },
+        { icon: Zap, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: CreditCard, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Timer, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Smartphone, color: "#8F37FF", bg: "#F3E8FF" },
       ],
     },
     {
@@ -999,10 +999,10 @@ function PrivacySection() {
       name: "Zero-Knowledge Proofs",
       description: "ZK circuits prove your funds are locked on-chain without revealing wallet addresses or identity. Our ZK protocols are auditable and open source for full transparency.",
       icons: [
-        { icon: ShieldCheck, color: "#2D5A4A", bg: "#E8F5E9" },
-        { icon: Lock, color: "#7BC9A6", bg: "#E0F2F1" },
-        { icon: Shield, color: "#FF6B35", bg: "#FFF3E0" },
-        { icon: FileCheck, color: "#0066FF", bg: "#E3F2FD" },
+        { icon: ShieldCheck, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Lock, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Shield, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: FileCheck, color: "#8F37FF", bg: "#F3E8FF" },
       ],
     },
     {
@@ -1010,10 +1010,10 @@ function PrivacySection() {
       name: "Non-Custodial Smart Contract",
       description: "Funds locked in smart contract escrow until issuance. We never hold your private keys. Automatic refunds trigger if issuance fails. Your keys, your funds, always.",
       icons: [
-        { icon: Wallet, color: "#2D5A4A", bg: "#E8F5E9" },
-        { icon: KeyRound, color: "#0066FF", bg: "#E3F2FD" },
-        { icon: RefreshCw, color: "#8B8B4B", bg: "#F9FBE7" },
-        { icon: Lock, color: "#7BC9A6", bg: "#E0F2F1" },
+        { icon: Wallet, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: KeyRound, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: RefreshCw, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Lock, color: "#8F37FF", bg: "#F3E8FF" },
       ],
     },
   ];
@@ -1032,7 +1032,7 @@ function PrivacySection() {
             <p className="text-sm text-muted-foreground mb-4">Core Technology</p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
               Sovereign<br />
-              <span className="text-[#2D5A4A]">Spending.</span>
+              <span className="text-[#8F37FF]">Spending.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-md">
               Keep custody of keys until issuance, then obtain a tokenized virtual card for global spending in minutes. Click to explore how it works.
@@ -1044,8 +1044,8 @@ function PrivacySection() {
                   key={feature.id}
                   className={`w-full text-left p-4 rounded-md border transition-all duration-200 ${
                     activeFeature === feature.id
-                      ? "bg-[#2D5A4A] text-white border-[#2D5A4A]"
-                      : "bg-white border-border hover:border-[#2D5A4A]/50"
+                      ? "bg-[#8F37FF] text-white border-[#8F37FF]"
+                      : "bg-white border-border hover:border-[#8F37FF]/50"
                   }`}
                   onClick={() => setActiveFeature(activeFeature === feature.id ? null : feature.id)}
                   data-testid={`button-feature-${feature.id}`}
@@ -1223,16 +1223,16 @@ function CTASection() {
   }
 
   return (
-    <section className="py-20 md:py-32 bg-[#2D5A4A]">
+    <section className="py-20 md:py-32 bg-[#8F37FF]">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="hidden lg:block">
             <div className="grid grid-cols-4 gap-1 h-64">
-              <div className="bg-[#7BC9A6] col-span-2 row-span-2"></div>
-              <div className="bg-[#8B8B4B]"></div>
-              <div className="bg-[#2D5A4A] border border-white/20"></div>
-              <div className="bg-[#FF6B35]"></div>
-              <div className="bg-[#0066FF]"></div>
+              <div className="bg-white/20 col-span-2 row-span-2 rounded-lg"></div>
+              <div className="bg-white/30 rounded-lg"></div>
+              <div className="bg-white/10 border border-white/20 rounded-lg"></div>
+              <div className="bg-white/40 rounded-lg"></div>
+              <div className="bg-white/15 rounded-lg"></div>
             </div>
           </div>
 
@@ -1273,7 +1273,7 @@ function CTASection() {
                 />
                 <Button 
                   type="submit" 
-                  className="h-12 px-8 bg-white text-[#2D5A4A] hover:bg-white/90"
+                  className="h-12 px-8 bg-white text-[#8F37FF] hover:bg-white/90"
                   disabled={subscribeMutation.isPending}
                   data-testid="button-newsletter-submit"
                 >
@@ -1340,7 +1340,7 @@ function Footer() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-          <div className="bg-[#F5F5F5] rounded-md p-6 flex items-center justify-between">
+          <div className="bg-[#8F37FF]/5 rounded-xl p-6 flex items-center justify-between border border-[#8F37FF]/10">
             <div className="flex items-center gap-3">
               <img 
                 src={nomadPayLogo} 
@@ -1349,14 +1349,14 @@ function Footer() {
               />
               <span className="font-medium">NomadPay</span>
             </div>
-            <div className="w-24 h-16 bg-gradient-to-r from-[#2D5A4A] to-[#1a3a2e] rounded-md flex items-center justify-center">
+            <div className="w-24 h-16 bg-gradient-to-r from-[#8F37FF] to-[#6B21A8] rounded-lg flex items-center justify-center">
               <CreditCard className="w-8 h-8 text-white/80" />
             </div>
           </div>
           
           <a 
             href="#" 
-            className="bg-[#F5F5F5] rounded-md p-6 flex items-center justify-between group hover:bg-[#EBEBEB] transition-colors"
+            className="bg-[#8F37FF]/5 rounded-xl p-6 flex items-center justify-between group hover:bg-[#8F37FF]/10 transition-colors border border-[#8F37FF]/10"
             data-testid="link-join-community"
           >
             <span className="font-medium">Join the community</span>
@@ -1364,7 +1364,7 @@ function Footer() {
           </a>
         </div>
 
-        <div className="bg-[#F5F5F5] rounded-md p-4 mb-6">
+        <div className="bg-[#8F37FF]/5 rounded-xl p-4 mb-6 border border-[#8F37FF]/10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-foreground">CA:</span>
@@ -1376,7 +1376,7 @@ function Footer() {
               onClick={() => {
                 navigator.clipboard.writeText("FhyX8bALTPyfkp1Ti3FQXA6VxggRE223yWY6P2KwtbBp");
               }}
-              className="text-xs bg-[#2D5A4A] text-white px-3 py-1.5 rounded hover:bg-[#1a3a2e] transition-colors"
+              className="text-xs bg-[#8F37FF] text-white px-3 py-1.5 rounded-lg hover:bg-[#7C2FE0] transition-colors"
             >
               Copy CA
             </button>
