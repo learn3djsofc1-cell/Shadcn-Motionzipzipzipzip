@@ -40,7 +40,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Sphere, Line } from "@react-three/drei";
+import { Line } from "@react-three/drei";
 import * as THREE from "three";
 
 function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fallback: ReactNode; [key: string]: any }) {
@@ -67,13 +67,100 @@ function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fal
   return <Canvas {...props}>{children}</Canvas>;
 }
 
-function GlobeFallback() {
+function TechAnimation() {
   return (
-    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8F37FF]/5 to-[#8F37FF]/10 rounded-xl">
-      <div className="text-center">
-        <GlobeIcon className="w-24 h-24 text-[#8F37FF]/30 mx-auto mb-4" />
-        <p className="text-muted-foreground text-sm">Global Coverage</p>
-      </div>
+    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#8F37FF]/5 via-white to-[#8F37FF]/10">
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#8F37FF]/20 to-[#8F37FF]/5 backdrop-blur-sm border border-[#8F37FF]/20"
+            style={{
+              left: `${15 + (i % 3) * 30}%`,
+              top: `${20 + Math.floor(i / 3) * 35}%`,
+            }}
+            animate={{
+              y: [0, -15, 0],
+              rotate: [0, 5, 0],
+              scale: [1, 1.05, 1],
+            }}
+            transition={{
+              duration: 4 + i * 0.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.3,
+            }}
+          >
+            <div className="w-full h-full flex items-center justify-center">
+              {i === 0 && <Shield className="w-8 h-8 text-[#8F37FF]" />}
+              {i === 1 && <Lock className="w-8 h-8 text-[#8F37FF]" />}
+              {i === 2 && <Zap className="w-8 h-8 text-[#8F37FF]" />}
+              {i === 3 && <CreditCard className="w-8 h-8 text-[#8F37FF]" />}
+              {i === 4 && <KeyRound className="w-8 h-8 text-[#8F37FF]" />}
+              {i === 5 && <Wallet className="w-8 h-8 text-[#8F37FF]" />}
+            </div>
+          </motion.div>
+        ))}
+
+        <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
+          <motion.line
+            x1="25%" y1="35%" x2="55%" y2="35%"
+            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
+          />
+          <motion.line
+            x1="55%" y1="35%" x2="85%" y2="35%"
+            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 2, delay: 0.5, repeat: Infinity, repeatType: "reverse" }}
+          />
+          <motion.line
+            x1="25%" y1="70%" x2="55%" y2="70%"
+            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 2, delay: 1, repeat: Infinity, repeatType: "reverse" }}
+          />
+          <motion.line
+            x1="55%" y1="70%" x2="85%" y2="70%"
+            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 2, delay: 1.5, repeat: Infinity, repeatType: "reverse" }}
+          />
+          <motion.line
+            x1="40%" y1="35%" x2="40%" y2="70%"
+            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 2, delay: 0.7, repeat: Infinity, repeatType: "reverse" }}
+          />
+          <motion.line
+            x1="70%" y1="35%" x2="70%" y2="70%"
+            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.3 }}
+            transition={{ duration: 2, delay: 1.2, repeat: Infinity, repeatType: "reverse" }}
+          />
+        </svg>
+
+        <motion.div
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#8F37FF]/20"
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+          <span className="text-sm font-medium text-[#8F37FF]">ZK Proof Verified</span>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
@@ -229,26 +316,16 @@ function Navigation() {
 }
 
 function AnimatedLine({ start, end, delay }: { start: [number, number, number]; end: [number, number, number]; delay: number }) {
-  const lineRef = useRef<THREE.Line>(null);
-  
-  useFrame(({ clock }) => {
-    if (lineRef.current) {
-      const t = (clock.getElapsedTime() + delay) % 8;
-      const opacity = Math.sin((t / 8) * Math.PI) * 0.4;
-      (lineRef.current.material as THREE.LineBasicMaterial).opacity = Math.max(0, opacity);
-    }
-  });
-
   const points = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
+  const baseOpacity = 0.15 + Math.sin(delay) * 0.1;
 
   return (
     <Line
-      ref={lineRef}
       points={points}
       color="#ffffff"
       lineWidth={0.5}
       transparent
-      opacity={0.2}
+      opacity={baseOpacity}
     />
   );
 }
@@ -410,9 +487,6 @@ function HeroSection() {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <Button variant="ghost" size="lg" className="text-base px-8 py-6 text-white hover:bg-white/10" data-testid="button-hero-secondary">
-                Watch Demo
-              </Button>
             </motion.div>
 
             <motion.div
@@ -952,145 +1026,6 @@ function PricingSection() {
   );
 }
 
-function RotatingGlobe() {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame(() => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += 0.001;
-    }
-  });
-
-  const latLongToVector3 = (lat: number, lon: number, radius: number) => {
-    const phi = (90 - lat) * (Math.PI / 180);
-    const theta = (lon + 180) * (Math.PI / 180);
-    return new THREE.Vector3(
-      -radius * Math.sin(phi) * Math.cos(theta),
-      radius * Math.cos(phi),
-      radius * Math.sin(phi) * Math.sin(theta)
-    );
-  };
-
-  const generateLatitudeLines = () => {
-    const lines = [];
-    for (let lat = -75; lat <= 75; lat += 15) {
-      const points = [];
-      for (let lon = 0; lon <= 360; lon += 3) {
-        points.push(latLongToVector3(lat, lon, 1.001));
-      }
-      lines.push(points);
-    }
-    return lines;
-  };
-
-  const generateLongitudeLines = () => {
-    const lines = [];
-    for (let lon = 0; lon < 360; lon += 15) {
-      const points = [];
-      for (let lat = -90; lat <= 90; lat += 3) {
-        points.push(latLongToVector3(lat, lon, 1.001));
-      }
-      lines.push(points);
-    }
-    return lines;
-  };
-
-  const generateContinent = (coords: number[][]) => {
-    return coords.map(([lat, lon]) => latLongToVector3(lat, lon, 1.002));
-  };
-
-  const northAmerica = generateContinent([
-    [70, -170], [72, -140], [70, -100], [60, -95], [55, -80], [45, -75],
-    [40, -70], [30, -80], [25, -80], [20, -100], [15, -90], [20, -105],
-    [25, -110], [30, -115], [35, -120], [45, -125], [50, -130], [60, -140],
-    [65, -165], [70, -170]
-  ]);
-
-  const europe = generateContinent([
-    [70, -10], [72, 25], [70, 40], [60, 30], [55, 20], [50, 5],
-    [45, 0], [40, -10], [35, -10], [40, 5], [45, 10], [50, 15],
-    [55, 10], [60, 5], [65, 0], [70, -10]
-  ]);
-
-  const africa = generateContinent([
-    [35, -10], [30, 30], [10, 50], [-5, 40], [-35, 20], [-35, 15],
-    [-20, 10], [-5, 5], [5, -5], [15, -15], [25, -15], [35, -10]
-  ]);
-
-  const asia = generateContinent([
-    [70, 40], [75, 100], [70, 170], [50, 140], [35, 135], [20, 120],
-    [10, 105], [5, 95], [20, 75], [30, 70], [40, 50], [50, 40],
-    [60, 30], [70, 40]
-  ]);
-
-  const australia = generateContinent([
-    [-10, 140], [-15, 150], [-25, 153], [-35, 150], [-38, 145],
-    [-35, 135], [-30, 115], [-20, 115], [-12, 130], [-10, 140]
-  ]);
-
-  const southAmerica = generateContinent([
-    [10, -75], [5, -55], [-5, -35], [-20, -40], [-35, -55], [-55, -70],
-    [-50, -75], [-40, -73], [-30, -70], [-20, -70], [-5, -80], [5, -80], [10, -75]
-  ]);
-
-  const markerPositions = [
-    { lat: 50, lon: -5, color: "#8F37FF" },
-    { lat: 40, lon: 70, color: "#8F37FF" },
-    { lat: 30, lon: 120, color: "#8F37FF" },
-    { lat: 60, lon: 140, color: "#8F37FF" },
-    { lat: -30, lon: -50, color: "#8F37FF" },
-  ];
-
-  return (
-    <group ref={groupRef}>
-      <Sphere args={[1, 64, 64]}>
-        <meshBasicMaterial
-          color="#ffffff"
-          transparent
-          opacity={0.3}
-        />
-      </Sphere>
-
-      {generateLatitudeLines().map((points, i) => (
-        <Line
-          key={`lat-${i}`}
-          points={points}
-          color="#d0d0d0"
-          lineWidth={0.8}
-        />
-      ))}
-
-      {generateLongitudeLines().map((points, i) => (
-        <Line
-          key={`lon-${i}`}
-          points={points}
-          color="#d0d0d0"
-          lineWidth={0.8}
-        />
-      ))}
-
-      <Line points={northAmerica} color="#c8c8c8" lineWidth={1} />
-      <Line points={europe} color="#c8c8c8" lineWidth={1} />
-      <Line points={africa} color="#c8c8c8" lineWidth={1} />
-      <Line points={asia} color="#c8c8c8" lineWidth={1} />
-      <Line points={australia} color="#c8c8c8" lineWidth={1} />
-      <Line points={southAmerica} color="#c8c8c8" lineWidth={1} />
-
-      {markerPositions.map((marker, i) => {
-        const pos = latLongToVector3(marker.lat, marker.lon, 1.02);
-        return (
-          <group key={i} position={pos}>
-            <mesh>
-              <boxGeometry args={[0.06, 0.06, 0.01]} />
-              <meshBasicMaterial color={marker.color} />
-            </mesh>
-          </group>
-        );
-      })}
-    </group>
-  );
-}
-
 function PrivacySection() {
   const [activeFeature, setActiveFeature] = useState<string | null>(null);
 
@@ -1202,24 +1137,8 @@ function PrivacySection() {
             viewport={{ once: true }}
             className="relative h-[350px] md:h-[500px] flex items-center justify-center"
           >
-            <div className="w-full h-full" data-testid="globe-canvas">
-              <SafeCanvas
-                fallback={<GlobeFallback />}
-                camera={{ position: [0, 0, 3], fov: 45 }}
-                style={{ background: "transparent" }}
-              >
-                <ambientLight intensity={0.6} />
-                <directionalLight position={[5, 5, 5]} intensity={0.8} />
-                <directionalLight position={[-5, -5, -5]} intensity={0.3} />
-                <RotatingGlobe />
-                <OrbitControls
-                  enableZoom={false}
-                  enablePan={false}
-                  autoRotate={false}
-                  minPolarAngle={Math.PI / 3}
-                  maxPolarAngle={(2 * Math.PI) / 3}
-                />
-              </SafeCanvas>
+            <div className="w-full h-full" data-testid="tech-animation">
+              <TechAnimation />
             </div>
           </motion.div>
         </div>
