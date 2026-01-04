@@ -38,7 +38,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import heroImage from "@assets/stock_images/cityscape_aerial_vie_62a8b75c.jpg";
-import shadowSpendLogo from "@assets/Frame_1171275052_1767158590838.png";
+import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Sphere, Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -88,13 +88,13 @@ function Navigation() {
         <div className="flex items-center justify-between gap-4 h-16 md:h-20">
           <a href="#" className="flex items-center gap-2" data-testid="link-logo">
             <img 
-              src={shadowSpendLogo} 
-              alt="ShadowSpend" 
+              src={nomadPayLogo} 
+              alt="NomadPay" 
               className="w-8 h-8 rounded-full"
             />
             <span className={`text-lg font-semibold transition-colors ${
               isScrolled ? "text-foreground" : "text-white"
-            }`}>ShadowSpend</span>
+            }`}>NomadPay</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
@@ -313,7 +313,7 @@ function AboutSection() {
             className="lg:pt-8"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 leading-tight" data-testid="text-about-headline">
-              ShadowSpend is a privacy-first virtual card platform purpose-built for crypto users.
+              NomadPay is a privacy-first virtual card platform purpose-built for crypto users.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
               Create disposable virtual cards from your crypto in minutes. We combine privacy-first verification and selective disclosure to let you spend crypto without oversharing personal data.
@@ -1297,11 +1297,11 @@ function Footer() {
           <div className="bg-[#F5F5F5] rounded-md p-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src={shadowSpendLogo} 
-                alt="ShadowSpend" 
+                src={nomadPayLogo} 
+                alt="NomadPay" 
                 className="w-8 h-8 rounded-full"
               />
-              <span className="font-medium">ShadowSpend</span>
+              <span className="font-medium">NomadPay</span>
             </div>
             <div className="w-24 h-16 bg-gradient-to-r from-[#2D5A4A] to-[#1a3a2e] rounded-md flex items-center justify-center">
               <CreditCard className="w-8 h-8 text-white/80" />
@@ -1339,10 +1339,10 @@ function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-border">
           <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-            © 2026 ShadowSpend
+            © 2026 NomadPay
           </p>
           <a 
-            href="https://x.com/ShadowSpendX" 
+            href="https://x.com/NomadPayFinance" 
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-foreground transition-colors"

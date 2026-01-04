@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import shadowSpendLogo from "@assets/Frame_1171275052_1767158590838.png";
+import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -70,11 +70,11 @@ function DashboardSidebar() {
       <SidebarHeader className="p-4 border-b border-border">
         <Link href="/" className="flex items-center gap-2" data-testid="link-dashboard-logo">
           <img 
-            src={shadowSpendLogo} 
-            alt="ShadowSpend" 
+            src={nomadPayLogo} 
+            alt="NomadPay" 
             className="w-8 h-8 rounded-full"
           />
-          <span className="font-semibold text-foreground">ShadowSpend</span>
+          <span className="font-semibold text-foreground">NomadPay</span>
         </Link>
       </SidebarHeader>
 

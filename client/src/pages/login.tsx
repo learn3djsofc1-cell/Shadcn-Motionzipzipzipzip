@@ -13,7 +13,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { z } from "zod";
-import shadowSpendLogo from "@assets/Frame_1171275052_1767158590838.png";
+import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
@@ -54,8 +54,8 @@ export default function LoginPage() {
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
-            <img src={shadowSpendLogo} alt="ShadowSpend" className="w-10 h-10 rounded-full" />
-            <span className="text-xl font-bold">ShadowSpend</span>
+            <img src={nomadPayLogo} alt="NomadPay" className="w-10 h-10 rounded-full" />
+            <span className="text-xl font-bold">NomadPay</span>
           </Link>
           <h1 className="text-2xl font-bold mb-2" data-testid="text-login-title">Welcome Back</h1>
           <p className="text-muted-foreground">Enter your ZK ID to access your account</p>

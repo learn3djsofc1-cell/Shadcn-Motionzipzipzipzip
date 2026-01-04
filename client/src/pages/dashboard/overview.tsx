@@ -95,7 +95,7 @@ export default function DashboardOverview() {
                   <>
                     <div className="flex items-center gap-2 mb-2">
                       <Sparkles className="w-5 h-5 text-[#7BC9A6]" />
-                      <span className="text-[#7BC9A6] text-sm font-medium">Welcome to ShadowSpend</span>
+                      <span className="text-[#7BC9A6] text-sm font-medium">Welcome to NomadPay</span>
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold mb-2" data-testid="text-welcome-title">
                       Let's Get Started

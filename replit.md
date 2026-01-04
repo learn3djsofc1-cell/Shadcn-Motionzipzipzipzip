@@ -1,8 +1,8 @@
-# ShadowSpend
+# NomadPay
 
 ## Overview
 
-ShadowSpend is a crypto-to-virtual-card platform that enables users to create instant virtual cards funded by cryptocurrency. The application emphasizes privacy, non-custodial flows, and compliance options. Users can generate disposable virtual cards without KYC for low-value transactions, with optional verified identity for higher limits. Cards work with Apple/Google Pay and are accepted at merchants in 180+ countries.
+NomadPay is a crypto-to-virtual-card platform that enables users to create instant virtual cards funded by cryptocurrency. The application emphasizes privacy, non-custodial flows, and compliance options. Users can generate disposable virtual cards without KYC for low-value transactions, with optional verified identity for higher limits. Cards work with Apple/Google Pay and are accepted at merchants in 180+ countries.
 
 ## User Preferences
 
@@ -134,5 +134,5 @@ Preferred communication style: Simple, everyday language.
   - Toast now shows clean error message instead of raw JSON
   - Uses direct fetch() for proper error parsing
 - **Updated Social Links**:
-  - X/Twitter link in footer now points to https://x.com/ShadowSpendX
+  - X/Twitter link in footer now points to https://x.com/NomadPayFinance
   - Hero "Create Your Card" button links to /signup

@@ -1,4 +1,4 @@
-# ShadowSpend Design Guidelines
+# NomadPay Design Guidelines
 
 ## Design Approach
 **Reference-Based:** Inspired by Plasma's clean minimal aesthetic - light backgrounds, bold typography, colorful accent blocks, and generous whitespace. Modern, professional fintech feel.
