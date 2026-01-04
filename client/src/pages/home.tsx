@@ -536,6 +536,27 @@ function HeroSection() {
                 <div className="text-xs sm:text-sm text-white/50">Issuance Time</div>
               </div>
             </motion.div>
+
+            <motion.div
+              variants={fadeInUp}
+              className="mt-6 bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/20 max-w-md"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-xs text-white/60 font-medium flex-shrink-0">CA:</span>
+                  <code className="text-xs font-mono text-white/90 truncate">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
+                </div>
+                <button 
+                  onClick={() => {
+                    navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6');
+                  }}
+                  className="p-1.5 hover:bg-white/20 rounded-lg transition-colors flex-shrink-0"
+                  title="Copy CA"
+                >
+                  <Copy className="w-3.5 h-3.5 text-white/70 hover:text-white" />
+                </button>
+              </div>
+            </motion.div>
           </motion.div>
 
           <motion.div
