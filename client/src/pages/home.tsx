@@ -535,7 +535,7 @@ function HeroSection() {
             initial={{ opacity: 0, scale: 0.8, rotateY: -20 }}
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="hidden lg:flex items-center justify-center"
+            className="flex items-center justify-center mt-8 lg:mt-0"
           >
             <div className="relative">
               <motion.div
@@ -544,7 +544,7 @@ function HeroSection() {
                   rotateX: [0, 2, 0, -2, 0],
                 }}
                 transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="w-80 h-48 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-xl rounded-2xl border border-white/30 p-6 shadow-2xl"
+                className="w-64 sm:w-72 md:w-80 h-40 sm:h-44 md:h-48 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-xl rounded-2xl border border-white/30 p-4 sm:p-5 md:p-6 shadow-2xl"
                 style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
               >
                 <div className="flex justify-between items-start mb-8">
@@ -1252,151 +1252,6 @@ function FAQSection() {
   );
 }
 
-const newsletterSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
-});
-
-type NewsletterFormData = z.infer<typeof newsletterSchema>;
-
-function CTASection() {
-  const { toast } = useToast();
-  
-  const form = useForm<NewsletterFormData>({
-    resolver: zodResolver(newsletterSchema),
-    defaultValues: {
-      email: "",
-    },
-  });
-
-  const subscribeMutation = useMutation({
-    mutationFn: async (data: NewsletterFormData) => {
-      return apiRequest("POST", "/api/newsletter", data);
-    },
-    onSuccess: () => {
-      toast({
-        title: "Success!",
-        description: "You've been added to our early access list.",
-      });
-      form.reset();
-    },
-    onError: () => {
-      toast({
-        title: "Something went wrong",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  function onSubmit(data: NewsletterFormData) {
-    subscribeMutation.mutate(data);
-  }
-
-  return (
-    <section className="py-24 md:py-40 bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] relative overflow-hidden">
-      <div className="absolute inset-0 opacity-20">
-        <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 8], fov: 50 }} style={{ background: "transparent" }}>
-          <HeroParticles />
-        </SafeCanvas>
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="hidden lg:block"
-          >
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                { delay: 0, y: 0 },
-                { delay: 0.5, y: -10 },
-                { delay: 1, y: 5 },
-                { delay: 0.3, y: -5 },
-                { delay: 0.8, y: 10 },
-                { delay: 0.6, y: -8 },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  animate={{ y: [item.y, -item.y, item.y] }}
-                  transition={{ duration: 4 + i * 0.5, repeat: Infinity, ease: "easeInOut", delay: item.delay }}
-                  className={`aspect-square rounded-2xl ${
-                    i === 0 ? "col-span-2 row-span-2 bg-white/15" : 
-                    i % 2 === 0 ? "bg-white/10" : "bg-white/20"
-                  } backdrop-blur-sm border border-white/20 flex items-center justify-center`}
-                >
-                  {i === 0 && <CreditCard className="w-16 h-16 text-white/60" />}
-                  {i === 1 && <Zap className="w-8 h-8 text-white/60" />}
-                  {i === 2 && <Shield className="w-8 h-8 text-white/60" />}
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-white"
-          >
-            <span className="inline-block text-white/60 text-sm font-semibold uppercase tracking-wider mb-4">Join Waitlist</span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">
-              Get Early Access
-              <br />
-              <span className="text-white/60">to NomadPay</span>
-            </h2>
-            <p className="text-white/70 text-lg mb-8 max-w-md">
-              Be first to experience instant, non-custodial crypto-to-card issuance with ZK privacy.
-            </p>
-
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col sm:flex-row gap-3 mb-6">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem className="flex-1">
-                      <FormControl>
-                        <Input
-                          placeholder="Enter your email"
-                          className="h-14 bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-white rounded-xl text-base"
-                          data-testid="input-newsletter-email"
-                          {...field}
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-                <Button 
-                  type="submit" 
-                  className="h-14 px-8 bg-white text-[#8F37FF] hover:bg-white/90 rounded-xl font-semibold"
-                  disabled={subscribeMutation.isPending}
-                  data-testid="button-newsletter-submit"
-                >
-                  {subscribeMutation.isPending ? "Subscribing..." : "Get Access"}
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </form>
-            </Form>
-
-            <div className="flex items-center gap-6 text-sm text-white/50">
-              <div className="flex items-center gap-2">
-                <Shield className="w-4 h-4" />
-                <span>No spam</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4" />
-                <span>Privacy first</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Footer() {
   const footerLinks = {
     Products: ["Free Privacy Card", "Pro Card", "Business API", "Documentation"],
@@ -1484,7 +1339,7 @@ function Footer() {
           </div>
           
           <a 
-            href="https://x.com/NomadPayFinance" 
+            href="https://x.com/NomadPayFi" 
             target="_blank"
             rel="noopener noreferrer"
             className="bg-gray-50 rounded-2xl p-6 flex items-center justify-between group hover:bg-[#8F37FF]/5 transition-colors border border-gray-100"
@@ -1498,35 +1353,11 @@ function Footer() {
               </div>
               <div>
                 <span className="font-semibold block">Join the community</span>
-                <span className="text-sm text-muted-foreground">@NomadPayFinance</span>
+                <span className="text-sm text-muted-foreground">@NomadPayFi</span>
               </div>
             </div>
             <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-1 group-hover:text-[#8F37FF] transition-all" />
           </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-gradient-to-r from-[#8F37FF]/5 to-[#6B21A8]/5 rounded-2xl p-5 mb-8 border border-[#8F37FF]/10"
-        >
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="text-sm font-semibold text-[#8F37FF] bg-[#8F37FF]/10 px-3 py-1 rounded-lg">CA</span>
-              <code className="text-sm font-mono text-muted-foreground">
-                FhyX8bALTPyfkp1Ti3FQXA6VxggRE223yWY6P2KwtbBp
-              </code>
-            </div>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText("FhyX8bALTPyfkp1Ti3FQXA6VxggRE223yWY6P2KwtbBp");
-              }}
-              className="text-sm bg-[#8F37FF] text-white px-4 py-2 rounded-xl hover:bg-[#7C2FE0] transition-colors font-medium"
-            >
-              Copy Address
-            </button>
-          </div>
         </motion.div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-gray-100">
@@ -1556,7 +1387,6 @@ export default function Home() {
         <PrivacySection />
         <PricingSection />
         <FAQSection />
-        <CTASection />
       </main>
       <Footer />
     </div>
