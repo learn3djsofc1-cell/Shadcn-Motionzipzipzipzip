@@ -279,32 +279,55 @@ function Navigation() {
 
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className={`md:hidden pb-6 pt-4 rounded-md mt-2 ${
-              isScrolled ? "bg-white border border-border" : "bg-black/80 backdrop-blur-lg"
-            }`}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden absolute top-full left-0 right-0 mx-4 mt-2 p-4 rounded-xl bg-white shadow-xl border border-gray-100"
           >
-            <div className="flex flex-col gap-4 px-4">
-              <a href="#features" className={`text-sm transition-colors ${
-                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
-              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-features-mobile">Features</a>
-              <a href="#how-it-works" className={`text-sm transition-colors ${
-                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
-              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-how-it-works-mobile">How It Works</a>
-              <a href="#pricing" className={`text-sm transition-colors ${
-                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
-              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-pricing-mobile">Pricing</a>
-              <a href="#faq" className={`text-sm transition-colors ${
-                isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
-              }`} onClick={() => setIsMenuOpen(false)} data-testid="link-faq-mobile">FAQ</a>
-              <div className="flex flex-col gap-2 mt-2">
+            <div className="flex flex-col gap-1">
+              <a 
+                href="#features" 
+                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)} 
+                data-testid="link-features-mobile"
+              >
+                Features
+              </a>
+              <a 
+                href="#how-it-works" 
+                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)} 
+                data-testid="link-how-it-works-mobile"
+              >
+                How It Works
+              </a>
+              <a 
+                href="#pricing" 
+                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)} 
+                data-testid="link-pricing-mobile"
+              >
+                Pricing
+              </a>
+              <a 
+                href="#faq" 
+                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)} 
+                data-testid="link-faq-mobile"
+              >
+                FAQ
+              </a>
+              <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
                 <Link href="/signup">
-                  <Button className={`w-full ${isScrolled ? "bg-[#8F37FF] text-white" : "bg-white text-black"}`} data-testid="button-get-started-mobile">Get Started</Button>
+                  <Button className="w-full bg-[#8F37FF] text-white hover:bg-[#7C2FE0]" data-testid="button-get-started-mobile">
+                    Get Started
+                  </Button>
                 </Link>
                 <Link href="/login">
-                  <Button variant="outline" className="w-full" data-testid="button-login-mobile">Login</Button>
+                  <Button variant="outline" className="w-full border-gray-200 text-gray-700" data-testid="button-login-mobile">
+                    Login
+                  </Button>
                 </Link>
               </div>
             </div>
