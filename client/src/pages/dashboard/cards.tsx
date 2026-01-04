@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -22,12 +22,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   Plus,
   CreditCard,
   Eye,
@@ -35,9 +29,11 @@ import {
   Copy,
   Snowflake,
   Trash2,
-  MoreVertical,
   Wallet,
   Loader2,
+  MoreHorizontal,
+  CheckCircle2,
+  Info,
 } from "lucide-react";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
@@ -86,109 +82,84 @@ function VirtualCardDisplay({
   isLoadingBalance?: boolean;
 }) {
   const isMastercard = card.cardType === "mastercard";
-  const cardGradient = card.status === "frozen" 
-    ? "bg-gradient-to-br from-gray-400 to-gray-600"
-    : isMastercard 
-      ? "bg-gradient-to-br from-[#6B21A8] to-[#4C1D95]"
-      : "bg-gradient-to-br from-[#8F37FF] to-[#6B21A8]";
+  const isFrozen = card.status === "frozen";
   
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="relative"
+      className="group"
     >
-      <div className={`relative w-full aspect-[1.586/1] rounded-xl p-6 text-white overflow-hidden ${cardGradient}`}>
-        <div className="absolute top-4 right-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white/70 hover:text-white hover:bg-white/10" data-testid={`button-card-menu-${card.id}`} disabled={isUpdating}>
-                {isUpdating ? <Loader2 className="w-5 h-5 animate-spin" /> : <MoreVertical className="w-5 h-5" />}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={onToggleDetails} data-testid={`menu-toggle-details-${card.id}`}>
-                {showDetails ? <EyeOff className="w-4 h-4 mr-2" /> : <Eye className="w-4 h-4 mr-2" />}
-                {showDetails ? "Hide Details" : "Show Details"}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={onFreeze} data-testid={`menu-freeze-${card.id}`}>
-                <Snowflake className="w-4 h-4 mr-2" />
-                {card.status === "frozen" ? "Unfreeze Card" : "Freeze Card"}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={onDelete} className="text-red-600" data-testid={`menu-delete-${card.id}`}>
-                <Trash2 className="w-4 h-4 mr-2" />
-                Delete Card
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-
-        {card.status === "frozen" && (
-          <div className="absolute top-4 left-4">
-            <Badge className="bg-white/20 text-white">
+      <div className={`relative aspect-[1.6/1] rounded-2xl p-6 overflow-hidden ${
+        isFrozen 
+          ? "bg-gradient-to-br from-gray-400 to-gray-600"
+          : isMastercard 
+            ? "bg-gradient-to-br from-[#6B21A8] via-[#5B21B6] to-[#4C1D95]"
+            : "bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8]"
+      }`}>
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50" />
+        
+        {isFrozen && (
+          <div className="absolute top-4 left-4 z-10">
+            <Badge className="bg-white/20 text-white backdrop-blur-sm">
               <Snowflake className="w-3 h-3 mr-1" />
               Frozen
             </Badge>
           </div>
         )}
 
-        <div className="absolute bottom-6 left-6 right-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <Wallet className="w-6 h-6 text-white/50" />
-              <span className="text-xs text-white/60 font-medium">
-                {card.walletCurrency} Wallet
-              </span>
+        <div className="relative z-10 h-full flex flex-col justify-between">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-2 text-white/60 text-xs">
+              <Wallet className="w-4 h-4" />
+              <span>{card.walletCurrency} Wallet</span>
             </div>
             {isMastercard ? (
-              <SiMastercard className="w-12 h-12 text-white/80" />
+              <SiMastercard className="w-12 h-8 text-white/90" />
             ) : (
-              <SiVisa className="w-12 h-12 text-white/80" />
+              <SiVisa className="w-14 h-8 text-white/90" />
             )}
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div>
-              <p className="text-xs text-white/50 mb-1">Card Number</p>
+              <p className="text-white/50 text-xs mb-1">Card Number</p>
               <div className="flex items-center gap-2">
-                <p className="font-mono text-lg tracking-wider" data-testid={`text-card-number-${card.id}`}>
-                  {showDetails ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() : `•••• •••• •••• ${card.last4}`}
+                <p className="font-mono text-white text-lg tracking-widest">
+                  {showDetails 
+                    ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() 
+                    : `•••• •••• •••• ${card.last4}`
+                  }
                 </p>
                 {showDetails && (
-                  <Button 
-                    variant="ghost" 
-                    size="icon" 
-                    className="h-6 w-6 text-white/50 hover:text-white"
+                  <button
+                    className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
                     onClick={() => onCopy(card.fullNumber, "Card number")}
-                    data-testid={`button-copy-number-${card.id}`}
                   >
-                    <Copy className="w-3 h-3" />
-                  </Button>
+                    <Copy className="w-3 h-3 text-white" />
+                  </button>
                 )}
               </div>
             </div>
 
-            <div className="flex gap-6">
+            <div className="flex gap-8">
               <div>
-                <p className="text-xs text-white/50 mb-1">Expiry</p>
-                <p className="font-mono" data-testid={`text-card-expiry-${card.id}`}>{card.expiry}</p>
+                <p className="text-white/50 text-xs mb-1">Expiry</p>
+                <p className="font-mono text-white">{card.expiry}</p>
               </div>
               <div>
-                <p className="text-xs text-white/50 mb-1">CVV</p>
+                <p className="text-white/50 text-xs mb-1">CVV</p>
                 <div className="flex items-center gap-2">
-                  <p className="font-mono" data-testid={`text-card-cvv-${card.id}`}>
+                  <p className="font-mono text-white">
                     {showDetails ? card.cvv : "•••"}
                   </p>
                   {showDetails && (
-                    <Button 
-                      variant="ghost" 
-                      size="icon" 
-                      className="h-6 w-6 text-white/50 hover:text-white"
+                    <button
+                      className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
                       onClick={() => onCopy(card.cvv, "CVV")}
-                      data-testid={`button-copy-cvv-${card.id}`}
                     >
-                      <Copy className="w-3 h-3" />
-                    </Button>
+                      <Copy className="w-3 h-3 text-white" />
+                    </button>
                   )}
                 </div>
               </div>
@@ -199,36 +170,43 @@ function VirtualCardDisplay({
 
       <div className="mt-4 flex items-center justify-between">
         <div>
-          <p className="font-medium text-gray-900" data-testid={`text-card-name-${card.id}`}>
-            {card.name}
-            <span className="text-xs text-gray-500 ml-2">
-              ({isMastercard ? "Mastercard" : "Visa"})
-            </span>
-          </p>
-          <p className="text-sm text-gray-500" data-testid={`text-card-balance-${card.id}`}>
+          <p className="font-semibold text-gray-900">{card.name}</p>
+          <p className="text-sm text-gray-500">
             {isLoadingBalance ? (
-              <span className="inline-flex items-center gap-1">
-                <Loader2 className="w-3 h-3 animate-spin" />
-                Loading balance...
-              </span>
+              <Loader2 className="w-3 h-3 animate-spin inline" />
             ) : (
-              <>
-                <span className="font-semibold text-gray-900">${(walletBalance ?? 0).toFixed(2)}</span>
-                <span className="ml-1">from {card.walletCurrency} wallet</span>
-              </>
-            )}
+              <span className="font-medium text-gray-900">${(walletBalance ?? 0).toFixed(2)}</span>
+            )} available
           </p>
         </div>
-        <Button 
-          variant="ghost" 
-          size="sm"
-          onClick={onToggleDetails}
-          className="text-[#8F37FF] hover:text-[#8F37FF] hover:bg-[#8F37FF]/10"
-          data-testid={`button-toggle-card-${card.id}`}
-        >
-          {showDetails ? <EyeOff className="w-4 h-4 mr-2" /> : <Eye className="w-4 h-4 mr-2" />}
-          {showDetails ? "Hide" : "Show"}
-        </Button>
+        <div className="flex gap-2">
+          <Button 
+            variant="ghost" 
+            size="icon"
+            onClick={onToggleDetails}
+            className="h-9 w-9 rounded-xl hover:bg-[#8F37FF]/10 hover:text-[#8F37FF]"
+          >
+            {showDetails ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </Button>
+          <Button 
+            variant="ghost" 
+            size="icon"
+            onClick={onFreeze}
+            disabled={isUpdating}
+            className="h-9 w-9 rounded-xl hover:bg-blue-50 hover:text-blue-600"
+          >
+            <Snowflake className="w-4 h-4" />
+          </Button>
+          <Button 
+            variant="ghost" 
+            size="icon"
+            onClick={onDelete}
+            disabled={isUpdating}
+            className="h-9 w-9 rounded-xl hover:bg-red-50 hover:text-red-600"
+          >
+            <Trash2 className="w-4 h-4" />
+          </Button>
+        </div>
       </div>
     </motion.div>
   );
@@ -293,9 +271,7 @@ export default function CardsPage() {
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["/api/cards"] });
-      toast({ 
-        title: variables.status === "frozen" ? "Card frozen" : "Card unfrozen" 
-      });
+      toast({ title: variables.status === "frozen" ? "Card frozen" : "Card unfrozen" });
     },
     onError: () => {
       toast({ title: "Failed to update card", variant: "destructive" });
@@ -309,9 +285,7 @@ export default function CardsPage() {
         credentials: "include",
       });
       const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to delete card");
-      }
+      if (!response.ok) throw new Error(data.error || "Failed to delete card");
       return data;
     },
     onSuccess: () => {
@@ -338,16 +312,12 @@ export default function CardsPage() {
 
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    toast({ title: `${label} copied to clipboard` });
+    toast({ title: `${label} copied` });
   };
 
   const handleFreeze = (card: VirtualCard) => {
     const newStatus = card.status === "frozen" ? "active" : "frozen";
     updateStatusMutation.mutate({ id: card.id, status: newStatus });
-  };
-
-  const handleDelete = (cardId: string) => {
-    deleteCardMutation.mutate(cardId);
   };
 
   if (isLoading) {
@@ -359,79 +329,83 @@ export default function CardsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900" data-testid="text-cards-title">Virtual Cards</h2>
-          <p className="text-gray-500">Manage your virtual cards</p>
+          <h1 className="text-2xl font-bold text-gray-900">Virtual Cards</h1>
+          <p className="text-gray-500">Create and manage your virtual payment cards</p>
         </div>
         <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-[#8F37FF] hover:bg-[#7C2FE0]" data-testid="button-create-card" disabled={!canCreateMore}>
+            <Button 
+              className="bg-[#8F37FF] hover:bg-[#7C2FE0] rounded-xl h-11 px-5" 
+              disabled={!canCreateMore}
+            >
               <Plus className="w-4 h-4 mr-2" />
-              {canCreateMore ? "Create Card" : "Max Cards Reached"}
+              Create Card
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Create Virtual Card</DialogTitle>
               <DialogDescription>
-                Choose a card type linked to your crypto wallet. Each card type can only be created once.
+                Choose a card type linked to your crypto wallet.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="cardName">Card Name</Label>
+                <Label>Card Name</Label>
                 <Input
-                  id="cardName"
-                  placeholder="e.g., Shopping, Subscriptions"
+                  placeholder="e.g., Shopping, Travel"
                   value={newCardName}
                   onChange={(e) => setNewCardName(e.target.value)}
-                  className="focus:border-[#8F37FF] focus:ring-[#8F37FF]"
-                  data-testid="input-card-name"
+                  className="rounded-xl"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cardType">Card Type</Label>
-                <Select value={newCardType} onValueChange={(v) => setNewCardType(v as "visa" | "mastercard")}>
-                  <SelectTrigger data-testid="select-card-type">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="visa" disabled={hasVisa}>
-                      <div className="flex items-center gap-2">
-                        <SiVisa className="w-6 h-4" />
-                        <span>Visa - Linked to SOL Wallet</span>
-                        {hasVisa && <span className="text-xs text-gray-500">(Already created)</span>}
-                      </div>
-                    </SelectItem>
-                    <SelectItem value="mastercard" disabled={hasMastercard}>
-                      <div className="flex items-center gap-2">
-                        <SiMastercard className="w-6 h-4" />
-                        <span>Mastercard - Linked to ETH Wallet</span>
-                        {hasMastercard && <span className="text-xs text-gray-500">(Already created)</span>}
-                      </div>
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-                <p className="text-xs text-gray-500 mt-1">
-                  Your card balance will reflect your real-time {newCardType === "visa" ? "SOL" : "ETH"} wallet balance in USD.
-                </p>
+                <Label>Card Type</Label>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { type: "visa" as const, label: "Visa", wallet: "SOL", disabled: hasVisa, Icon: SiVisa },
+                    { type: "mastercard" as const, label: "Mastercard", wallet: "ETH", disabled: hasMastercard, Icon: SiMastercard },
+                  ].map(({ type, label, wallet, disabled, Icon }) => (
+                    <button
+                      key={type}
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => setNewCardType(type)}
+                      className={`relative p-4 rounded-xl border-2 transition-all ${
+                        newCardType === type && !disabled
+                          ? "border-[#8F37FF] bg-[#8F37FF]/5"
+                          : disabled
+                          ? "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                    >
+                      <Icon className="w-10 h-6 mb-2" />
+                      <p className="font-medium text-sm text-left">{label}</p>
+                      <p className="text-xs text-gray-500 text-left">{wallet} Wallet</p>
+                      {newCardType === type && !disabled && (
+                        <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#8F37FF]" />
+                      )}
+                      {disabled && (
+                        <Badge className="absolute top-2 right-2 text-xs bg-gray-100 text-gray-500">Created</Badge>
+                      )}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setCreateDialogOpen(false)} data-testid="button-cancel-create">
+              <Button variant="ghost" onClick={() => setCreateDialogOpen(false)} className="rounded-xl">
                 Cancel
               </Button>
               <Button 
-                className="bg-[#8F37FF] hover:bg-[#7C2FE0]" 
-                onClick={handleCreateCard} 
-                disabled={createCardMutation.isPending || (newCardType === "visa" && hasVisa) || (newCardType === "mastercard" && hasMastercard)}
-                data-testid="button-confirm-create"
+                className="bg-[#8F37FF] hover:bg-[#7C2FE0] rounded-xl" 
+                onClick={handleCreateCard}
+                disabled={createCardMutation.isPending}
               >
-                {createCardMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                ) : null}
+                {createCardMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 Create Card
               </Button>
             </DialogFooter>
@@ -439,26 +413,17 @@ export default function CardsPage() {
         </Dialog>
       </div>
 
-      <Card className="mb-6 border-[#8F37FF]/20 bg-[#8F37FF]/5">
-        <CardContent className="py-4">
+      <Card className="border-0 shadow-sm bg-[#8F37FF]/5 rounded-2xl">
+        <CardContent className="p-5">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#8F37FF]/10 flex items-center justify-center flex-shrink-0">
-              <CreditCard className="w-4 h-4 text-[#8F37FF]" />
+            <div className="w-10 h-10 rounded-xl bg-[#8F37FF]/10 flex items-center justify-center flex-shrink-0">
+              <Info className="w-5 h-5 text-[#8F37FF]" />
             </div>
             <div>
-              <p className="font-medium text-gray-900">How Virtual Cards Work</p>
+              <p className="font-semibold text-gray-900">How It Works</p>
               <p className="text-sm text-gray-600 mt-1">
-                <strong>Visa</strong> cards are topped up from your <strong>SOL</strong> wallet, 
-                and <strong>Mastercard</strong> cards are topped up from your <strong>ETH</strong> wallet. 
-                You can create one of each type (maximum 2 cards).
-              </p>
-              <p className="text-xs text-gray-500 mt-2 border-t border-[#8F37FF]/20 pt-2">
-                <strong>Top-up Limits:</strong> Basic: $250/card, $750/month | 
-                Standard: $5,000/card, $25,000/month | 
-                Enterprise: Custom
-              </p>
-              <p className="text-xs text-gray-500 mt-1">
-                <strong>Note:</strong> Cards can only be deleted after 7 days from creation.
+                <strong>Visa</strong> cards use your SOL wallet balance. <strong>Mastercard</strong> cards use your ETH wallet balance. 
+                You can create one of each (max 2 cards).
               </p>
             </div>
           </div>
@@ -466,17 +431,20 @@ export default function CardsPage() {
       </Card>
 
       {cards.length === 0 ? (
-        <Card className="bg-white border-gray-100">
+        <Card className="border-0 shadow-sm bg-white rounded-2xl">
           <CardContent className="py-16">
-            <div className="flex flex-col items-center justify-center text-center">
-              <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-6">
+            <div className="flex flex-col items-center justify-center text-center max-w-sm mx-auto">
+              <div className="w-20 h-20 rounded-2xl bg-gray-100 flex items-center justify-center mb-6">
                 <CreditCard className="w-10 h-10 text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-gray-900" data-testid="text-no-cards-title">No cards yet</h3>
-              <p className="text-gray-500 mb-6 max-w-sm">
-                Create your first virtual card linked to your crypto wallet
+              <h3 className="text-xl font-semibold mb-2 text-gray-900">No cards yet</h3>
+              <p className="text-gray-500 mb-6">
+                Create your first virtual card to start making payments anywhere cards are accepted.
               </p>
-              <Button className="bg-[#8F37FF] hover:bg-[#7C2FE0]" onClick={() => setCreateDialogOpen(true)} data-testid="button-create-first-card">
+              <Button 
+                className="bg-[#8F37FF] hover:bg-[#7C2FE0] rounded-xl h-11 px-6" 
+                onClick={() => setCreateDialogOpen(true)}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 Create Your First Card
               </Button>
@@ -484,20 +452,17 @@ export default function CardsPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AnimatePresence>
             {cards.map((card) => (
               <VirtualCardDisplay
                 key={card.id}
                 card={card}
                 showDetails={showDetails[card.id] || false}
-                onToggleDetails={() => setShowDetails({
-                  ...showDetails,
-                  [card.id]: !showDetails[card.id]
-                })}
+                onToggleDetails={() => setShowDetails({ ...showDetails, [card.id]: !showDetails[card.id] })}
                 onCopy={handleCopy}
                 onFreeze={() => handleFreeze(card)}
-                onDelete={() => handleDelete(card.id)}
+                onDelete={() => deleteCardMutation.mutate(card.id)}
                 isUpdating={updateStatusMutation.isPending || deleteCardMutation.isPending}
                 walletBalance={getWalletBalance(card.walletCurrency)}
                 isLoadingBalance={isLoadingBalance}
@@ -506,20 +471,20 @@ export default function CardsPage() {
           </AnimatePresence>
 
           {canCreateMore && (
-            <motion.div
+            <motion.button
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="aspect-[1.586/1] rounded-xl border-2 border-dashed border-[#8F37FF]/30 flex items-center justify-center cursor-pointer hover:border-[#8F37FF] hover:bg-[#8F37FF]/5 transition-colors"
               onClick={() => setCreateDialogOpen(true)}
-              data-testid="button-add-card-tile"
+              className="aspect-[1.6/1] rounded-2xl border-2 border-dashed border-[#8F37FF]/30 flex flex-col items-center justify-center cursor-pointer hover:border-[#8F37FF] hover:bg-[#8F37FF]/5 transition-all group"
             >
-              <div className="text-center">
-                <Plus className="w-8 h-8 text-[#8F37FF]/60 mx-auto mb-2" />
-                <p className="text-[#8F37FF]/60">
-                  Add {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"} Card
-                </p>
+              <div className="w-14 h-14 rounded-2xl bg-[#8F37FF]/10 flex items-center justify-center mb-3 group-hover:bg-[#8F37FF]/20 transition-colors">
+                <Plus className="w-7 h-7 text-[#8F37FF]" />
               </div>
-            </motion.div>
+              <p className="font-medium text-[#8F37FF]">Add New Card</p>
+              <p className="text-sm text-gray-400">
+                {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"}
+              </p>
+            </motion.button>
           )}
         </div>
       )}

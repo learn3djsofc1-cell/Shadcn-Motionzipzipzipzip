@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -18,14 +18,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
   Search,
   Download,
   ArrowUpRight,
@@ -33,6 +25,8 @@ import {
   ArrowLeftRight,
   CreditCard,
   Store,
+  Filter,
+  Calendar,
 } from "lucide-react";
 
 interface Transaction {
@@ -62,60 +56,65 @@ export default function TransactionsPage() {
   });
 
   const getTypeIcon = (type: string) => {
+    const iconClass = "w-5 h-5";
     switch (type) {
       case "payment":
-        return <ArrowUpRight className="w-4 h-4 text-red-500" />;
+        return <ArrowUpRight className={`${iconClass} text-red-500`} />;
       case "topup":
-        return <ArrowDownLeft className="w-4 h-4 text-green-500" />;
+        return <ArrowDownLeft className={`${iconClass} text-emerald-500`} />;
       case "refund":
-        return <ArrowDownLeft className="w-4 h-4 text-blue-500" />;
+        return <ArrowDownLeft className={`${iconClass} text-blue-500`} />;
       default:
-        return <ArrowLeftRight className="w-4 h-4" />;
+        return <ArrowLeftRight className={iconClass} />;
     }
   };
 
   const getStatusBadge = (status: string) => {
-    switch (status) {
-      case "completed":
-        return <Badge className="bg-green-100 text-green-700">Completed</Badge>;
-      case "pending":
-        return <Badge className="bg-yellow-100 text-yellow-700">Pending</Badge>;
-      case "failed":
-        return <Badge className="bg-red-100 text-red-700">Failed</Badge>;
-      default:
-        return <Badge>{status}</Badge>;
-    }
+    const styles = {
+      completed: "bg-emerald-100 text-emerald-700",
+      pending: "bg-amber-100 text-amber-700",
+      failed: "bg-red-100 text-red-700",
+    };
+    return (
+      <Badge className={styles[status as keyof typeof styles] || "bg-gray-100 text-gray-700"}>
+        {status.charAt(0).toUpperCase() + status.slice(1)}
+      </Badge>
+    );
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900" data-testid="text-transactions-title">Transactions</h2>
-          <p className="text-gray-500">View your transaction history</p>
+          <h1 className="text-2xl font-bold text-gray-900">Transactions</h1>
+          <p className="text-gray-500">View and manage your transaction history</p>
         </div>
-        <Button variant="outline" disabled={transactions.length === 0} className="border-[#8F37FF] text-[#8F37FF] hover:bg-[#8F37FF]/10" data-testid="button-export-transactions">
+        <Button 
+          variant="outline" 
+          disabled={transactions.length === 0} 
+          className="rounded-xl border-[#8F37FF] text-[#8F37FF] hover:bg-[#8F37FF]/10"
+        >
           <Download className="w-4 h-4 mr-2" />
           Export
         </Button>
       </div>
 
-      <Card className="bg-white border-gray-100">
-        <CardHeader className="pb-4">
-          <div className="flex flex-col md:flex-row gap-4">
+      <Card className="border-0 shadow-sm bg-white rounded-2xl">
+        <CardContent className="p-6">
+          <div className="flex flex-col lg:flex-row gap-4 mb-6">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
               <Input
                 placeholder="Search transactions..."
-                className="pl-10 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
+                className="pl-12 h-12 rounded-xl bg-gray-50 border-0 focus:ring-2 focus:ring-[#8F37FF]/20"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                data-testid="input-search-transactions"
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="w-[140px]" data-testid="select-type-filter">
+                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-gray-50 border-0">
+                  <Filter className="w-4 h-4 mr-2 text-gray-400" />
                   <SelectValue placeholder="Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -126,7 +125,7 @@ export default function TransactionsPage() {
                 </SelectContent>
               </Select>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-[140px]" data-testid="select-status-filter">
+                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-gray-50 border-0">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -138,104 +137,110 @@ export default function TransactionsPage() {
               </Select>
             </div>
           </div>
-        </CardHeader>
-        <CardContent>
+
           {transactions.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-6">
-                <ArrowLeftRight className="w-10 h-10 text-gray-400" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-col items-center justify-center py-20 text-center"
+            >
+              <div className="w-24 h-24 rounded-3xl bg-gray-100 flex items-center justify-center mb-6">
+                <ArrowLeftRight className="w-12 h-12 text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-gray-900" data-testid="text-no-transactions-title">No transactions yet</h3>
+              <h3 className="text-xl font-semibold mb-2 text-gray-900">No transactions yet</h3>
               <p className="text-gray-500 max-w-sm">
-                Once you start using your virtual cards, your transaction history will appear here
+                Once you start using your virtual cards, your transaction history will appear here.
               </p>
-            </div>
+            </motion.div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Merchant</TableHead>
-                    <TableHead>Card</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Amount</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredTransactions.map((tx) => (
-                    <TableRow 
-                      key={tx.id} 
-                      className="cursor-pointer hover:bg-gray-50"
-                      onClick={() => setSelectedTransaction(tx)}
-                      data-testid={`row-transaction-${tx.id}`}
-                    >
-                      <TableCell>{getTypeIcon(tx.type)}</TableCell>
-                      <TableCell className="font-medium">{tx.merchant}</TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <CreditCard className="w-4 h-4 text-gray-400" />
-                          <span>****{tx.cardLast4}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell>{tx.date}</TableCell>
-                      <TableCell>{getStatusBadge(tx.status)}</TableCell>
-                      <TableCell className="text-right font-medium">
-                        <span className={tx.type === "payment" ? "text-red-600" : "text-green-600"}>
-                          {tx.type === "payment" ? "-" : "+"}${Math.abs(tx.amount).toFixed(2)}
-                        </span>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+            <div className="space-y-3">
+              {filteredTransactions.map((tx, index) => (
+                <motion.div
+                  key={tx.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.05 }}
+                  onClick={() => setSelectedTransaction(tx)}
+                  className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                      tx.type === "payment" ? "bg-red-100" :
+                      tx.type === "topup" ? "bg-emerald-100" : "bg-blue-100"
+                    }`}>
+                      {getTypeIcon(tx.type)}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900">{tx.merchant}</p>
+                      <div className="flex items-center gap-2 text-sm text-gray-500">
+                        <CreditCard className="w-3 h-3" />
+                        <span>•••• {tx.cardLast4}</span>
+                        <span>•</span>
+                        <span>{tx.date}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right flex items-center gap-4">
+                    {getStatusBadge(tx.status)}
+                    <p className={`font-semibold text-lg ${
+                      tx.type === "payment" ? "text-red-600" : "text-emerald-600"
+                    }`}>
+                      {tx.type === "payment" ? "-" : "+"}${Math.abs(tx.amount).toFixed(2)}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           )}
         </CardContent>
       </Card>
 
       <Dialog open={!!selectedTransaction} onOpenChange={() => setSelectedTransaction(null)}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle>Transaction Details</DialogTitle>
           </DialogHeader>
           {selectedTransaction && (
-            <div className="space-y-4 py-4">
+            <div className="space-y-6 py-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
-                  <Store className="w-6 h-6 text-gray-500" />
+                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
+                  selectedTransaction.type === "payment" ? "bg-red-100" :
+                  selectedTransaction.type === "topup" ? "bg-emerald-100" : "bg-blue-100"
+                }`}>
+                  {getTypeIcon(selectedTransaction.type)}
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">{selectedTransaction.merchant}</p>
+                  <p className="font-semibold text-lg text-gray-900">{selectedTransaction.merchant}</p>
                   <p className="text-sm text-gray-500">{selectedTransaction.category}</p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t">
-                <div>
-                  <p className="text-sm text-gray-500">Amount</p>
-                  <p className="font-semibold text-lg text-gray-900">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-gray-50">
+                  <p className="text-sm text-gray-500 mb-1">Amount</p>
+                  <p className={`font-semibold text-xl ${
+                    selectedTransaction.type === "payment" ? "text-red-600" : "text-emerald-600"
+                  }`}>
                     {selectedTransaction.type === "payment" ? "-" : "+"}
-                    ${Math.abs(selectedTransaction.amount).toFixed(2)} {selectedTransaction.currency}
+                    ${Math.abs(selectedTransaction.amount).toFixed(2)}
                   </p>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-500">Status</p>
+                <div className="p-4 rounded-xl bg-gray-50">
+                  <p className="text-sm text-gray-500 mb-1">Status</p>
                   <div className="mt-1">{getStatusBadge(selectedTransaction.status)}</div>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-500">Date</p>
+                <div className="p-4 rounded-xl bg-gray-50">
+                  <p className="text-sm text-gray-500 mb-1">Date</p>
                   <p className="font-medium text-gray-900">{selectedTransaction.date}</p>
                 </div>
-                <div>
-                  <p className="text-sm text-gray-500">Card</p>
-                  <p className="font-medium text-gray-900">****{selectedTransaction.cardLast4}</p>
+                <div className="p-4 rounded-xl bg-gray-50">
+                  <p className="text-sm text-gray-500 mb-1">Card</p>
+                  <p className="font-medium text-gray-900">•••• {selectedTransaction.cardLast4}</p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t">
-                <p className="text-sm text-gray-500">Transaction ID</p>
+              <div className="p-4 rounded-xl bg-gray-50">
+                <p className="text-sm text-gray-500 mb-1">Transaction ID</p>
                 <p className="font-mono text-sm text-gray-900">{selectedTransaction.id}</p>
               </div>
             </div>
