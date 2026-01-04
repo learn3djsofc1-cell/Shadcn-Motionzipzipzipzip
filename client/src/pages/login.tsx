@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { loginSchema } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
-import { KeyRound, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield } from "lucide-react";
 import { z } from "zod";
 import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 
@@ -45,7 +44,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -55,14 +54,20 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
             <img src={nomadPayLogo} alt="NomadPay" className="w-10 h-10 rounded-full" />
-            <span className="text-xl font-bold">NomadPay</span>
+            <span className="text-xl font-bold text-white">NomadPay</span>
           </Link>
-          <h1 className="text-2xl font-bold mb-2" data-testid="text-login-title">Welcome Back</h1>
-          <p className="text-muted-foreground">Enter your ZK ID to access your account</p>
+          <h1 className="text-3xl font-bold mb-2 text-white" data-testid="text-login-title">Welcome Back</h1>
+          <p className="text-white/70">Enter your ZK ID to access your account</p>
         </div>
 
-        <Card>
+        <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
           <CardContent className="pt-6">
+            <div className="flex justify-center mb-6">
+              <div className="w-16 h-16 rounded-full bg-[#8F37FF]/10 flex items-center justify-center">
+                <Shield className="w-8 h-8 text-[#8F37FF]" />
+              </div>
+            </div>
+
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField
@@ -70,13 +75,13 @@ export default function LoginPage() {
                   name="zkId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>ZK ID</FormLabel>
+                      <FormLabel className="text-gray-700">ZK ID</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F37FF]/60" />
                           <Input 
                             placeholder="zk_xxxx..." 
-                            className="pl-10"
+                            className="pl-10 border-gray-200 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
                             data-testid="input-zkid"
                             {...field} 
                           />
@@ -92,20 +97,20 @@ export default function LoginPage() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel className="text-gray-700">Password</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F37FF]/60" />
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Enter your password" 
-                            className="pl-10 pr-10"
+                            className="pl-10 pr-10 border-gray-200 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
                             data-testid="input-password"
                             {...field} 
                           />
                           <button
                             type="button"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#8F37FF]"
                             onClick={() => setShowPassword(!showPassword)}
                             data-testid="button-toggle-password"
                           >
@@ -120,7 +125,7 @@ export default function LoginPage() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#2D5A4A]" 
+                  className="w-full bg-[#8F37FF] hover:bg-[#7C2FE0] text-white py-6" 
                   disabled={isLoggingIn}
                   data-testid="button-login"
                 >
@@ -131,9 +136,9 @@ export default function LoginPage() {
             </Form>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-500">
                 Don't have an account?{" "}
-                <Link href="/signup" className="text-[#2D5A4A] font-medium hover:underline" data-testid="link-signup">
+                <Link href="/signup" className="text-[#8F37FF] font-medium hover:underline" data-testid="link-signup">
                   Create one
                 </Link>
               </p>
@@ -141,8 +146,8 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-        <p className="text-center text-sm text-muted-foreground mt-6">
-          <Link href="/" className="hover:underline" data-testid="link-back-home">
+        <p className="text-center text-sm text-white/60 mt-6">
+          <Link href="/" className="hover:text-white hover:underline transition-colors" data-testid="link-back-home">
             Back to home
           </Link>
         </p>

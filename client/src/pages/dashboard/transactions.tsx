@@ -27,12 +27,10 @@ import {
 } from "@/components/ui/table";
 import {
   Search,
-  Filter,
   Download,
   ArrowUpRight,
   ArrowDownLeft,
   ArrowLeftRight,
-  Calendar,
   CreditCard,
   Store,
 } from "lucide-react";
@@ -93,23 +91,23 @@ export default function TransactionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold" data-testid="text-transactions-title">Transactions</h2>
-          <p className="text-muted-foreground">View your transaction history</p>
+          <h2 className="text-2xl font-bold text-gray-900" data-testid="text-transactions-title">Transactions</h2>
+          <p className="text-gray-500">View your transaction history</p>
         </div>
-        <Button variant="outline" disabled={transactions.length === 0} data-testid="button-export-transactions">
+        <Button variant="outline" disabled={transactions.length === 0} className="border-[#8F37FF] text-[#8F37FF] hover:bg-[#8F37FF]/10" data-testid="button-export-transactions">
           <Download className="w-4 h-4 mr-2" />
           Export
         </Button>
       </div>
 
-      <Card>
+      <Card className="bg-white border-gray-100">
         <CardHeader className="pb-4">
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <Input
                 placeholder="Search transactions..."
-                className="pl-10"
+                className="pl-10 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 data-testid="input-search-transactions"
@@ -144,11 +142,11 @@ export default function TransactionsPage() {
         <CardContent>
           {transactions.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
-                <ArrowLeftRight className="w-10 h-10 text-muted-foreground" />
+              <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-6">
+                <ArrowLeftRight className="w-10 h-10 text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold mb-2" data-testid="text-no-transactions-title">No transactions yet</h3>
-              <p className="text-muted-foreground max-w-sm">
+              <h3 className="text-xl font-semibold mb-2 text-gray-900" data-testid="text-no-transactions-title">No transactions yet</h3>
+              <p className="text-gray-500 max-w-sm">
                 Once you start using your virtual cards, your transaction history will appear here
               </p>
             </div>
@@ -169,7 +167,7 @@ export default function TransactionsPage() {
                   {filteredTransactions.map((tx) => (
                     <TableRow 
                       key={tx.id} 
-                      className="cursor-pointer hover:bg-muted/50"
+                      className="cursor-pointer hover:bg-gray-50"
                       onClick={() => setSelectedTransaction(tx)}
                       data-testid={`row-transaction-${tx.id}`}
                     >
@@ -177,7 +175,7 @@ export default function TransactionsPage() {
                       <TableCell className="font-medium">{tx.merchant}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <CreditCard className="w-4 h-4 text-muted-foreground" />
+                          <CreditCard className="w-4 h-4 text-gray-400" />
                           <span>****{tx.cardLast4}</span>
                         </div>
                       </TableCell>
@@ -205,40 +203,40 @@ export default function TransactionsPage() {
           {selectedTransaction && (
             <div className="space-y-4 py-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
-                  <Store className="w-6 h-6 text-muted-foreground" />
+                <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                  <Store className="w-6 h-6 text-gray-500" />
                 </div>
                 <div>
-                  <p className="font-semibold">{selectedTransaction.merchant}</p>
-                  <p className="text-sm text-muted-foreground">{selectedTransaction.category}</p>
+                  <p className="font-semibold text-gray-900">{selectedTransaction.merchant}</p>
+                  <p className="text-sm text-gray-500">{selectedTransaction.category}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4 pt-4 border-t">
                 <div>
-                  <p className="text-sm text-muted-foreground">Amount</p>
-                  <p className="font-semibold text-lg">
+                  <p className="text-sm text-gray-500">Amount</p>
+                  <p className="font-semibold text-lg text-gray-900">
                     {selectedTransaction.type === "payment" ? "-" : "+"}
                     ${Math.abs(selectedTransaction.amount).toFixed(2)} {selectedTransaction.currency}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Status</p>
+                  <p className="text-sm text-gray-500">Status</p>
                   <div className="mt-1">{getStatusBadge(selectedTransaction.status)}</div>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Date</p>
-                  <p className="font-medium">{selectedTransaction.date}</p>
+                  <p className="text-sm text-gray-500">Date</p>
+                  <p className="font-medium text-gray-900">{selectedTransaction.date}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Card</p>
-                  <p className="font-medium">****{selectedTransaction.cardLast4}</p>
+                  <p className="text-sm text-gray-500">Card</p>
+                  <p className="font-medium text-gray-900">****{selectedTransaction.cardLast4}</p>
                 </div>
               </div>
 
               <div className="pt-4 border-t">
-                <p className="text-sm text-muted-foreground">Transaction ID</p>
-                <p className="font-mono text-sm">{selectedTransaction.id}</p>
+                <p className="text-sm text-gray-500">Transaction ID</p>
+                <p className="font-mono text-sm text-gray-900">{selectedTransaction.id}</p>
               </div>
             </div>
           )}
