@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,7 +30,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
-import { useState, useEffect, useRef, Component, ErrorInfo, ReactNode } from "react";
+import { useState, useEffect, useRef, ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -38,32 +38,33 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import heroImage from "@assets/stock_images/cityscape_aerial_vie_62a8b75c.jpg";
 import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Sphere, Line } from "@react-three/drei";
 import * as THREE from "three";
 
-class WebGLErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: ReactNode; fallback: ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError(_: Error) {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.log('WebGL Error caught:', error.message);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
+function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fallback: ReactNode; [key: string]: any }) {
+  const [webGLSupported, setWebGLSupported] = useState<boolean | null>(null);
+  
+  useEffect(() => {
+    try {
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      setWebGLSupported(!!context);
+    } catch (e) {
+      setWebGLSupported(false);
     }
-    return this.props.children;
+  }, []);
+  
+  if (webGLSupported === null) {
+    return <>{fallback}</>;
   }
+  
+  if (!webGLSupported) {
+    return <>{fallback}</>;
+  }
+  
+  return <Canvas {...props}>{children}</Canvas>;
 }
 
 function GlobeFallback() {
@@ -96,6 +97,8 @@ function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const heroHeight = window.innerHeight * 0.8;
@@ -293,14 +296,13 @@ function MovingGridLines() {
 function MovingLinesBackground() {
   return (
     <div className="absolute inset-0">
-      <WebGLErrorBoundary fallback={<div className="absolute inset-0 bg-[#8F37FF]" />}>
-        <Canvas
-          camera={{ position: [0, 0, 10], fov: 50 }}
-          style={{ background: "transparent" }}
-        >
-          <MovingGridLines />
-        </Canvas>
-      </WebGLErrorBoundary>
+      <SafeCanvas
+        fallback={<div className="absolute inset-0 bg-[#8F37FF]" />}
+        camera={{ position: [0, 0, 10], fov: 50 }}
+        style={{ background: "transparent" }}
+      >
+        <MovingGridLines />
+      </SafeCanvas>
     </div>
   );
 }
@@ -358,14 +360,12 @@ function HeroSection() {
       <MovingLinesBackground />
       
       <div className="absolute inset-0">
-        <WebGLErrorBoundary fallback={<div />}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }} style={{ background: "transparent" }}>
-            <ambientLight intensity={0.5} />
-            <pointLight position={[10, 10, 10]} intensity={0.8} />
-            <FloatingCard3D />
-            <HeroParticles />
-          </Canvas>
-        </WebGLErrorBoundary>
+        <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 8], fov: 50 }} style={{ background: "transparent" }}>
+          <ambientLight intensity={0.5} />
+          <pointLight position={[10, 10, 10]} intensity={0.8} />
+          <FloatingCard3D />
+          <HeroParticles />
+        </SafeCanvas>
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
@@ -697,11 +697,9 @@ function StatsSection() {
   return (
     <section id="how-it-works" className="py-24 md:py-40 bg-[#8F37FF] relative overflow-hidden">
       <div className="absolute inset-0 opacity-10">
-        <WebGLErrorBoundary fallback={<div />}>
-          <Canvas camera={{ position: [0, 0, 10], fov: 50 }} style={{ background: "transparent" }}>
-            <MovingGridLines />
-          </Canvas>
-        </WebGLErrorBoundary>
+        <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 10], fov: 50 }} style={{ background: "transparent" }}>
+          <MovingGridLines />
+        </SafeCanvas>
       </div>
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
@@ -1205,24 +1203,23 @@ function PrivacySection() {
             className="relative h-[350px] md:h-[500px] flex items-center justify-center"
           >
             <div className="w-full h-full" data-testid="globe-canvas">
-              <WebGLErrorBoundary fallback={<GlobeFallback />}>
-                <Canvas
-                  camera={{ position: [0, 0, 3], fov: 45 }}
-                  style={{ background: "transparent" }}
-                >
-                  <ambientLight intensity={0.6} />
-                  <directionalLight position={[5, 5, 5]} intensity={0.8} />
-                  <directionalLight position={[-5, -5, -5]} intensity={0.3} />
-                  <RotatingGlobe />
-                  <OrbitControls
-                    enableZoom={false}
-                    enablePan={false}
-                    autoRotate={false}
-                    minPolarAngle={Math.PI / 3}
-                    maxPolarAngle={(2 * Math.PI) / 3}
-                  />
-                </Canvas>
-              </WebGLErrorBoundary>
+              <SafeCanvas
+                fallback={<GlobeFallback />}
+                camera={{ position: [0, 0, 3], fov: 45 }}
+                style={{ background: "transparent" }}
+              >
+                <ambientLight intensity={0.6} />
+                <directionalLight position={[5, 5, 5]} intensity={0.8} />
+                <directionalLight position={[-5, -5, -5]} intensity={0.3} />
+                <RotatingGlobe />
+                <OrbitControls
+                  enableZoom={false}
+                  enablePan={false}
+                  autoRotate={false}
+                  minPolarAngle={Math.PI / 3}
+                  maxPolarAngle={(2 * Math.PI) / 3}
+                />
+              </SafeCanvas>
             </div>
           </motion.div>
         </div>
@@ -1356,11 +1353,9 @@ function CTASection() {
   return (
     <section className="py-24 md:py-40 bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] relative overflow-hidden">
       <div className="absolute inset-0 opacity-20">
-        <WebGLErrorBoundary fallback={<div />}>
-          <Canvas camera={{ position: [0, 0, 8], fov: 50 }} style={{ background: "transparent" }}>
-            <HeroParticles />
-          </Canvas>
-        </WebGLErrorBoundary>
+        <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 8], fov: 50 }} style={{ background: "transparent" }}>
+          <HeroParticles />
+        </SafeCanvas>
       </div>
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
