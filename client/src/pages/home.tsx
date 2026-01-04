@@ -30,7 +30,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Component, ErrorInfo, ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -43,6 +43,39 @@ import nomadPayLogo from "@assets/Frame_1171275052_1767158590838.png";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Sphere, Line } from "@react-three/drei";
 import * as THREE from "three";
+
+class WebGLErrorBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { hasError: boolean }> {
+  constructor(props: { children: ReactNode; fallback: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(_: Error) {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.log('WebGL Error caught:', error.message);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+function GlobeFallback() {
+  return (
+    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8F37FF]/5 to-[#8F37FF]/10 rounded-xl">
+      <div className="text-center">
+        <GlobeIcon className="w-24 h-24 text-[#8F37FF]/30 mx-auto mb-4" />
+        <p className="text-muted-foreground text-sm">Global Coverage</p>
+      </div>
+    </div>
+  );
+}
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -192,53 +225,73 @@ function Navigation() {
   );
 }
 
-function BlinkingGrid() {
-  const [cells, setCells] = useState<{ id: number; opacity: number; delay: number }[]>([]);
-  const [isMobile, setIsMobile] = useState(false);
-  
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-  
-  useEffect(() => {
-    const gridCells = [];
-    const cols = isMobile ? 8 : 20;
-    const rows = isMobile ? 10 : 12;
-    for (let i = 0; i < cols * rows; i++) {
-      gridCells.push({
-        id: i,
-        opacity: Math.random() * 0.3 + 0.05,
-        delay: Math.random() * 5,
-      });
-    }
-    setCells(gridCells);
-  }, [isMobile]);
+function MovingLinesBackground() {
+  const horizontalLines = Array.from({ length: 12 }, (_, i) => i);
+  const verticalLines = Array.from({ length: 16 }, (_, i) => i);
 
   return (
-    <div className={`absolute inset-0 grid gap-2 md:gap-1 p-3 md:p-2 ${
-      isMobile 
-        ? 'grid-cols-[repeat(8,1fr)] grid-rows-[repeat(10,1fr)]' 
-        : 'grid-cols-[repeat(20,1fr)] grid-rows-[repeat(12,1fr)]'
-    }`}>
-      {cells.map((cell) => (
+    <div className="absolute inset-0 overflow-hidden">
+      {horizontalLines.map((i) => (
         <motion.div
-          key={cell.id}
-          className="rounded-md md:rounded-sm bg-white"
-          initial={{ opacity: cell.opacity }}
+          key={`h-${i}`}
+          className="absolute h-[1px] bg-white/10"
+          style={{
+            top: `${(i + 1) * (100 / 13)}%`,
+            left: 0,
+            right: 0,
+          }}
+          initial={{ scaleX: 0, opacity: 0 }}
           animate={{ 
-            opacity: [cell.opacity, cell.opacity + 0.4, cell.opacity],
+            scaleX: [0, 1, 1, 0],
+            opacity: [0, 0.15, 0.15, 0],
           }}
           transition={{
-            duration: 2 + Math.random() * 2,
+            duration: 8,
             repeat: Infinity,
-            delay: cell.delay,
+            delay: i * 0.3,
             ease: "easeInOut",
           }}
         />
       ))}
+      {verticalLines.map((i) => (
+        <motion.div
+          key={`v-${i}`}
+          className="absolute w-[1px] bg-white/10"
+          style={{
+            left: `${(i + 1) * (100 / 17)}%`,
+            top: 0,
+            bottom: 0,
+          }}
+          initial={{ scaleY: 0, opacity: 0 }}
+          animate={{ 
+            scaleY: [0, 1, 1, 0],
+            opacity: [0, 0.12, 0.12, 0],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            delay: i * 0.25,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+      <motion.div
+        className="absolute inset-0"
+        style={{
+          background: `
+            linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%)
+          `,
+          backgroundSize: '200% 100%',
+        }}
+        animate={{
+          backgroundPosition: ['200% 0%', '-200% 0%'],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      />
     </div>
   );
 }
@@ -246,7 +299,7 @@ function BlinkingGrid() {
 function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-[#8F37FF] overflow-hidden">
-      <BlinkingGrid />
+      <MovingLinesBackground />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/40" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-8 text-center">
@@ -1091,22 +1144,24 @@ function PrivacySection() {
             className="relative h-[350px] md:h-[500px] flex items-center justify-center"
           >
             <div className="w-full h-full" data-testid="globe-canvas">
-              <Canvas
-                camera={{ position: [0, 0, 3], fov: 45 }}
-                style={{ background: "transparent" }}
-              >
-                <ambientLight intensity={0.6} />
-                <directionalLight position={[5, 5, 5]} intensity={0.8} />
-                <directionalLight position={[-5, -5, -5]} intensity={0.3} />
-                <RotatingGlobe />
-                <OrbitControls
-                  enableZoom={false}
-                  enablePan={false}
-                  autoRotate={false}
-                  minPolarAngle={Math.PI / 3}
-                  maxPolarAngle={(2 * Math.PI) / 3}
-                />
-              </Canvas>
+              <WebGLErrorBoundary fallback={<GlobeFallback />}>
+                <Canvas
+                  camera={{ position: [0, 0, 3], fov: 45 }}
+                  style={{ background: "transparent" }}
+                >
+                  <ambientLight intensity={0.6} />
+                  <directionalLight position={[5, 5, 5]} intensity={0.8} />
+                  <directionalLight position={[-5, -5, -5]} intensity={0.3} />
+                  <RotatingGlobe />
+                  <OrbitControls
+                    enableZoom={false}
+                    enablePan={false}
+                    autoRotate={false}
+                    minPolarAngle={Math.PI / 3}
+                    maxPolarAngle={(2 * Math.PI) / 3}
+                  />
+                </Canvas>
+              </WebGLErrorBoundary>
             </div>
           </motion.div>
         </div>
