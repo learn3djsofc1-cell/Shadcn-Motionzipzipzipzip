@@ -514,54 +514,54 @@ function HeroSection() {
 
             <motion.div
               variants={fadeInUp}
-              className="flex items-center gap-8 mt-12 pt-8 border-t border-white/10"
+              className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/10"
             >
               <div>
-                <div className="text-3xl font-bold text-white">$2M+</div>
-                <div className="text-sm text-white/50">Volume Processed</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">$2M+</div>
+                <div className="text-xs sm:text-sm text-white/50">Volume Processed</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-white">180+</div>
-                <div className="text-sm text-white/50">Countries</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">180+</div>
+                <div className="text-xs sm:text-sm text-white/50">Countries</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-white">&lt;60s</div>
-                <div className="text-sm text-white/50">Issuance Time</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">&lt;60s</div>
+                <div className="text-xs sm:text-sm text-white/50">Issuance Time</div>
               </div>
             </motion.div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotateY: -20 }}
-            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex items-center justify-center mt-8 lg:mt-0"
+            className="hidden sm:flex items-center justify-center mt-8 lg:mt-0"
           >
             <div className="relative">
               <motion.div
                 animate={{ 
-                  rotateY: [0, 5, 0, -5, 0],
-                  rotateX: [0, 2, 0, -2, 0],
+                  rotateY: [0, 3, 0, -3, 0],
+                  rotateX: [0, 1, 0, -1, 0],
                 }}
                 transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="w-64 sm:w-72 md:w-80 h-40 sm:h-44 md:h-48 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-xl rounded-2xl border border-white/30 p-4 sm:p-5 md:p-6 shadow-2xl"
+                className="w-56 sm:w-64 md:w-72 lg:w-80 h-36 sm:h-40 md:h-44 lg:h-48 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-xl rounded-2xl border border-white/30 p-4 sm:p-5 shadow-2xl"
                 style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
               >
-                <div className="flex justify-between items-start mb-8">
-                  <div className="w-12 h-8 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded" />
-                  <div className="text-white/60 text-sm font-mono">VIRTUAL</div>
+                <div className="flex justify-between items-start mb-4 sm:mb-6">
+                  <div className="w-10 sm:w-12 h-6 sm:h-8 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded" />
+                  <div className="text-white/60 text-xs sm:text-sm font-mono">VIRTUAL</div>
                 </div>
-                <div className="text-white/80 font-mono text-lg tracking-widest mb-4">
+                <div className="text-white/80 font-mono text-sm sm:text-base md:text-lg tracking-widest mb-3 sm:mb-4">
                   •••• •••• •••• 4242
                 </div>
                 <div className="flex justify-between">
                   <div>
-                    <div className="text-white/40 text-xs">CARDHOLDER</div>
-                    <div className="text-white/80 text-sm">NOMAD USER</div>
+                    <div className="text-white/40 text-[10px] sm:text-xs">CARDHOLDER</div>
+                    <div className="text-white/80 text-xs sm:text-sm">NOMAD USER</div>
                   </div>
                   <div>
-                    <div className="text-white/40 text-xs">EXPIRES</div>
-                    <div className="text-white/80 text-sm">12/28</div>
+                    <div className="text-white/40 text-[10px] sm:text-xs">EXPIRES</div>
+                    <div className="text-white/80 text-xs sm:text-sm">12/28</div>
                   </div>
                 </div>
               </motion.div>
@@ -569,17 +569,17 @@ function HeroSection() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-4 -right-4 w-16 h-16 bg-white/10 backdrop-blur rounded-xl border border-white/20 flex items-center justify-center"
+                className="absolute -bottom-3 -right-3 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-white/10 backdrop-blur rounded-xl border border-white/20 flex items-center justify-center"
               >
-                <Zap className="w-8 h-8 text-white" />
+                <Zap className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
               </motion.div>
               
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -top-4 -left-4 w-12 h-12 bg-white/10 backdrop-blur rounded-lg border border-white/20 flex items-center justify-center"
+                className="absolute -top-3 -left-3 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 bg-white/10 backdrop-blur rounded-lg border border-white/20 flex items-center justify-center"
               >
-                <Shield className="w-6 h-6 text-white" />
+                <Shield className="w-5 h-5 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
               </motion.div>
             </div>
           </motion.div>
