@@ -29,6 +29,7 @@ import {
   KeyRound,
   ShieldCheck,
   Smartphone,
+  Copy,
 } from "lucide-react";
 import { useState, useEffect, useRef, ReactNode } from "react";
 import { useForm } from "react-hook-form";
@@ -1285,9 +1286,24 @@ function Footer() {
             <p className="text-muted-foreground mb-6 max-w-xs">
               Non-custodial crypto-to-card service with zero-knowledge privacy guarantees.
             </p>
-            <div className="flex items-center gap-2 text-sm bg-green-50 text-green-700 px-4 py-2 rounded-full inline-flex">
+            <div className="flex items-center gap-2 text-sm bg-green-50 text-green-700 px-4 py-2 rounded-full inline-flex mb-4">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
               <span>All systems operational</span>
+            </div>
+            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+              <div className="text-xs text-muted-foreground mb-1 font-medium">Contract Address (CA)</div>
+              <div className="flex items-center gap-2">
+                <code className="text-xs font-mono text-[#8F37FF] break-all flex-1">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
+                <button 
+                  onClick={() => {
+                    navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6');
+                  }}
+                  className="p-1.5 hover:bg-[#8F37FF]/10 rounded-lg transition-colors flex-shrink-0"
+                  title="Copy CA"
+                >
+                  <Copy className="w-3.5 h-3.5 text-muted-foreground hover:text-[#8F37FF]" />
+                </button>
+              </div>
             </div>
           </motion.div>
 
