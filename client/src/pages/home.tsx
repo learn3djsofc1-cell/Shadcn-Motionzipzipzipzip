@@ -518,6 +518,28 @@ function HeroSection() {
                     </Button>
                   </a>
                 </motion.div>
+
+                <motion.div
+                  variants={fadeInUp}
+                  className="mt-8"
+                >
+                  <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <Coins className="w-5 h-5 text-[#D7FE51]" />
+                      <span className="text-white/60 text-sm font-medium">CA:</span>
+                    </div>
+                    <code className="text-white/80 text-sm font-mono">B23u42XXiK4yUd3zNxPEBAknvrnrhKpHzKTS8GgvvLxH</code>
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText("B23u42XXiK4yUd3zNxPEBAknvrnrhKpHzKTS8GgvvLxH");
+                      }}
+                      className="p-1.5 hover:bg-white/10 rounded-lg transition-colors"
+                      data-testid="button-copy-ca"
+                    >
+                      <Copy className="w-4 h-4 text-[#D7FE51]" />
+                    </button>
+                  </div>
+                </motion.div>
               </motion.div>
 
               <motion.div
