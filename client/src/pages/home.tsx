@@ -489,16 +489,16 @@ function HeroSection() {
               variants={fadeInUp}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-white"
             >
-              Crypto to Card
+              Spend Crypto
               <br />
-              <span className="text-white/60">in 60 Seconds</span>
+              <span className="text-white/60">Anywhere, Instantly</span>
             </motion.h1>
 
             <motion.p
               variants={fadeInUp}
               className="text-lg md:text-xl text-white/70 leading-relaxed mb-8 max-w-lg"
             >
-              Non-custodial virtual cards with zero-knowledge privacy. No KYC up to $500. Your keys, your funds.
+              Transform your digital assets into spendable virtual cards with complete privacy. Self-custody until you're ready to spend.
             </motion.p>
 
             <motion.div
@@ -524,16 +524,16 @@ function HeroSection() {
               className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/10"
             >
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white">$2M+</div>
-                <div className="text-xs sm:text-sm text-white/50">Volume Processed</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">$5M+</div>
+                <div className="text-xs sm:text-sm text-white/50">Total Converted</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white">180+</div>
-                <div className="text-xs sm:text-sm text-white/50">Countries</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">150+</div>
+                <div className="text-xs sm:text-sm text-white/50">Regions Supported</div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white">&lt;60s</div>
-                <div className="text-xs sm:text-sm text-white/50">Issuance Time</div>
+                <div className="text-2xl sm:text-3xl font-bold text-white">30s</div>
+                <div className="text-xs sm:text-sm text-white/50">Average Setup</div>
               </div>
             </motion.div>
 
@@ -654,20 +654,20 @@ function AboutSection() {
               Why EtheraPay
             </motion.span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]" data-testid="text-about-headline">
-              The Future of
+              Your Crypto,
               <br />
-              <span className="text-[#8F37FF]">Private Spending</span>
+              <span className="text-[#8F37FF]">Your Privacy</span>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
-              Non-custodial crypto-to-card with zero-knowledge proofs. Keep your keys until issuance, then spend globally in under 60 seconds.
+              Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity or wallet history.
             </p>
             
             <div className="grid grid-cols-2 gap-6">
               {[
-                { icon: Shield, label: "ZK Privacy" },
-                { icon: Lock, label: "Non-Custodial" },
-                { icon: Zap, label: "Instant Issue" },
-                { icon: GlobeIcon, label: "180+ Countries" },
+                { icon: Shield, label: "Privacy Shield" },
+                { icon: Lock, label: "Self-Custody" },
+                { icon: Zap, label: "Lightning Fast" },
+                { icon: GlobeIcon, label: "Worldwide Access" },
               ].map((item, i) => (
                 <motion.div
                   key={i}
@@ -726,38 +726,38 @@ function FeaturesDetailSection() {
   const features = [
     {
       icon: Zap,
-      title: "Instant Issuance",
-      description: "Get your virtual card in under 60 seconds. Send crypto, receive card details instantly in an encrypted session.",
+      title: "Rapid Card Generation",
+      description: "Generate virtual cards on-demand within seconds. Encrypted delivery ensures only you see the card details.",
       gradient: "from-[#8F37FF] to-[#6B21A8]",
     },
     {
       icon: Shield,
-      title: "Zero-Knowledge Proofs",
-      description: "ZK-based proofs verify your funds are locked on-chain without revealing wallet addresses or identity.",
+      title: "Cryptographic Privacy",
+      description: "Advanced cryptographic protocols verify transactions without exposing your wallet or personal information.",
       gradient: "from-[#7C2FE0] to-[#5B21B6]",
     },
     {
       icon: Lock,
-      title: "Non-Custodial",
-      description: "Funds remain in smart contract escrow under your control until issuance. We never hold your private keys.",
+      title: "Full Asset Control",
+      description: "Your crypto stays in secure escrow under your control. We never access your private keys or funds.",
       gradient: "from-[#6B21A8] to-[#4C1D95]",
     },
     {
       icon: Fingerprint,
-      title: "Selective Disclosure",
-      description: "Prove only what's needed: 'over 18', 'country resident', or 'passed verification' without sharing full documents.",
+      title: "Minimal Data Sharing",
+      description: "Share only essential verification data. Prove eligibility without revealing sensitive personal documents.",
       gradient: "from-[#8F37FF] to-[#7C2FE0]",
     },
     {
       icon: CreditCard,
-      title: "Apple/Google Pay",
-      description: "Add your virtual card to mobile wallets instantly. Tokenized for broad merchant acceptance worldwide.",
+      title: "Digital Wallet Ready",
+      description: "Instantly add cards to Apple Pay or Google Pay. Accepted at millions of merchants globally.",
       gradient: "from-[#7C2FE0] to-[#6B21A8]",
     },
     {
       icon: RefreshCw,
-      title: "Fail-Safe Refunds",
-      description: "If issuance fails due to any check, automatic refund workflows trigger immediately. Your funds are always safe.",
+      title: "Guaranteed Protection",
+      description: "Automatic safeguards ensure your funds are returned if any issue occurs. Complete peace of mind.",
       gradient: "from-[#6B21A8] to-[#8F37FF]",
     },
   ];
@@ -771,12 +771,12 @@ function FeaturesDetailSection() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Features</span>
+          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Capabilities</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Everything You Need
+            Powerful Features
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Built for privacy-conscious crypto users who want seamless spending without sacrificing control
+            Designed for users who demand both convenience and complete control over their digital assets
           </p>
         </motion.div>
 
@@ -812,11 +812,11 @@ function FeaturesDetailSection() {
 
 function StatsSection() {
   const steps = [
-    { num: 1, title: "Choose amount", desc: "$5–$10,000. No KYC up to $500." },
-    { num: 2, title: "Select crypto", desc: "SOL, ETH, USDC supported." },
-    { num: 3, title: "Lock in contract", desc: "Funds held in escrow securely." },
-    { num: 4, title: "ZK verification", desc: "Privacy-preserving proof generated." },
-    { num: 5, title: "Card delivered", desc: "Add to Apple/Google Pay instantly." },
+    { num: 1, title: "Set your amount", desc: "From $10 to $10,000 per card." },
+    { num: 2, title: "Pick your asset", desc: "ETH, SOL, or stablecoins." },
+    { num: 3, title: "Secure deposit", desc: "Funds safely held until ready." },
+    { num: 4, title: "Privacy verified", desc: "Cryptographic proof validates." },
+    { num: 5, title: "Card activated", desc: "Ready for digital wallets." },
   ];
 
   return (
@@ -834,12 +834,12 @@ function StatsSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-white/60 text-sm font-semibold uppercase tracking-wider mb-4">How It Works</span>
+          <span className="inline-block text-white/60 text-sm font-semibold uppercase tracking-wider mb-4">The Process</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            5 Simple Steps
+            Quick & Easy Setup
           </h2>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
-            From crypto to card in under 60 seconds
+            From digital assets to ready-to-spend card in moments
           </p>
         </motion.div>
 
@@ -869,9 +869,9 @@ function StatsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { value: "<60s", label: "Issuance Time", icon: Zap },
-            { value: "180+", label: "Countries", icon: GlobeIcon },
-            { value: "$500", label: "No-KYC Limit", icon: Shield },
+            { value: "30s", label: "Card Setup", icon: Zap },
+            { value: "150+", label: "Regions", icon: GlobeIcon },
+            { value: "$750", label: "Quick Start Limit", icon: Shield },
           ].map((stat, index) => (
             <motion.div
               key={index}
@@ -902,49 +902,49 @@ function StatsSection() {
 function PricingSection() {
   const tiers = [
     {
-      name: "Free Privacy Card",
-      subtitle: "No KYC required",
-      description: "Single issuance, non-reloadable. Perfect for getting started with instant privacy.",
-      fee: "0.75%",
-      feeExtra: "+ $1",
+      name: "Starter Card",
+      subtitle: "Quick access",
+      description: "Get started instantly with basic verification. Perfect for first-time users.",
+      fee: "0.65%",
+      feeExtra: "+ $1.50",
       features: [
-        { text: "Up to $500 limit", included: true },
-        { text: "No KYC required", included: true },
-        { text: "Non-reloadable card", included: true },
-        { text: "Apple/Google Pay", included: true },
+        { text: "Up to $750 limit", included: true },
+        { text: "Minimal verification", included: true },
+        { text: "Single-use card", included: true },
+        { text: "Digital wallet support", included: true },
         { text: "Priority support", included: false },
       ],
       highlighted: false,
       badge: null,
     },
     {
-      name: "Pro Card",
-      subtitle: "Light KYC",
-      description: "Higher limits with selective disclosure. Repeatable issuance with optional account.",
-      fee: "0.40%",
-      feeExtra: "+ $2",
+      name: "Premium Card",
+      subtitle: "Enhanced access",
+      description: "Unlock higher limits with streamlined verification. Ideal for regular users.",
+      fee: "0.35%",
+      feeExtra: "+ $2.50",
       features: [
-        { text: "Up to $5,000 limit", included: true },
-        { text: "Light KYC only", included: true },
-        { text: "Repeatable issuance", included: true },
-        { text: "Apple/Google Pay", included: true },
+        { text: "Up to $7,500 limit", included: true },
+        { text: "Standard verification", included: true },
+        { text: "Multiple cards", included: true },
+        { text: "Digital wallet support", included: true },
         { text: "Priority support", included: true },
       ],
       highlighted: true,
-      badge: "Most Popular",
+      badge: "Recommended",
     },
     {
-      name: "Business",
-      subtitle: "Full KYC",
-      description: "High volume with full issuer onboarding. Reloadable virtual cards for enterprises.",
-      fee: "Volume",
-      feeExtra: "pricing",
+      name: "Enterprise",
+      subtitle: "Full access",
+      description: "Maximum limits with complete onboarding. Built for businesses and power users.",
+      fee: "Custom",
+      feeExtra: "rates",
       features: [
-        { text: "Custom high limits", included: true },
-        { text: "Full KYC onboarding", included: true },
-        { text: "Reloadable cards", included: true },
-        { text: "Bulk issuance API", included: true },
-        { text: "Dedicated manager", included: true },
+        { text: "Unlimited limits", included: true },
+        { text: "Full verification", included: true },
+        { text: "Rechargeable cards", included: true },
+        { text: "API integration", included: true },
+        { text: "Account manager", included: true },
       ],
       highlighted: false,
       badge: null,
@@ -962,12 +962,12 @@ function PricingSection() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Pricing</span>
+          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Plans</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Transparent Pricing
+            Simple, Fair Pricing
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            No hidden fees. Pay only when you create a card.
+            Clear fees with no surprises. You only pay when you generate a card.
           </p>
         </motion.div>
 
@@ -1068,8 +1068,8 @@ function PricingSection() {
         >
           <div className="inline-flex items-center gap-3 bg-[#8F37FF]/5 rounded-full px-6 py-3 border border-[#8F37FF]/10">
             <span className="text-muted-foreground">Example:</span>
-            <span className="font-medium">$100 card = $100 × 0.75% + $1 = </span>
-            <span className="font-bold text-[#8F37FF]">$1.75</span>
+            <span className="font-medium">$100 card = $100 × 0.65% + $1.50 = </span>
+            <span className="font-bold text-[#8F37FF]">$2.15</span>
           </div>
         </motion.div>
       </div>
@@ -1083,8 +1083,8 @@ function PrivacySection() {
   const privacyFeatures = [
     {
       id: "instant-issuance",
-      name: "Instant Issuance (<60s)",
-      description: "Card delivered in under 60 seconds. Choose amount, send crypto to smart contract, receive encrypted card details instantly. Add to Apple/Google Pay immediately.",
+      name: "Rapid Generation (~30s)",
+      description: "Virtual cards created in approximately 30 seconds. Deposit crypto securely, receive encrypted details instantly. Ready for Apple Pay and Google Pay immediately.",
       icons: [
         { icon: Zap, color: "#8F37FF", bg: "#F3E8FF" },
         { icon: CreditCard, color: "#8F37FF", bg: "#F3E8FF" },
@@ -1094,8 +1094,8 @@ function PrivacySection() {
     },
     {
       id: "zero-knowledge",
-      name: "Zero-Knowledge Proofs",
-      description: "ZK circuits prove your funds are locked on-chain without revealing wallet addresses or identity. Our ZK protocols are auditable and open source for full transparency.",
+      name: "Cryptographic Verification",
+      description: "Advanced cryptographic protocols verify your deposit is valid without exposing wallet addresses or identity. Transparent and auditable for complete trust.",
       icons: [
         { icon: ShieldCheck, color: "#8F37FF", bg: "#F3E8FF" },
         { icon: Lock, color: "#8F37FF", bg: "#F3E8FF" },
@@ -1105,8 +1105,8 @@ function PrivacySection() {
     },
     {
       id: "non-custodial",
-      name: "Non-Custodial Smart Contract",
-      description: "Funds locked in smart contract escrow until issuance. We never hold your private keys. Automatic refunds trigger if issuance fails. Your keys, your funds, always.",
+      name: "Self-Custody Architecture",
+      description: "Assets remain in secure escrow under your control until activation. We never access your private keys. Automatic refunds if anything fails. Your funds, your control.",
       icons: [
         { icon: Wallet, color: "#8F37FF", bg: "#F3E8FF" },
         { icon: KeyRound, color: "#8F37FF", bg: "#F3E8FF" },
@@ -1127,13 +1127,13 @@ function PrivacySection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-sm text-muted-foreground mb-4">Core Technology</p>
+            <p className="text-sm text-muted-foreground mb-4">Our Technology</p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Sovereign<br />
-              <span className="text-[#8F37FF]">Spending.</span>
+              Complete<br />
+              <span className="text-[#8F37FF]">Control.</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-md">
-              Keep custody of keys until issuance, then obtain a tokenized virtual card for global spending in minutes. Click to explore how it works.
+              Maintain full control of your assets until you're ready to spend. Generate virtual cards for worldwide transactions in moments. Click to explore.
             </p>
             
             <div className="space-y-3 mb-8">
@@ -1201,24 +1201,24 @@ function PrivacySection() {
 function FAQSection() {
   const faqs = [
     {
-      question: "How fast can I get a card?",
-      answer: "Instant issuance in under 60 seconds. Choose your amount, send crypto to our smart contract, and receive your virtual card details in an encrypted session. Add to Apple/Google Pay immediately.",
+      question: "How quickly can I start spending?",
+      answer: "Card generation takes about 30 seconds. Select your amount, deposit crypto securely, and receive your encrypted card details instantly. Add to your digital wallet right away.",
     },
     {
-      question: "Is EtheraPay truly non-custodial?",
-      answer: "Yes. Funds remain locked in a smart contract escrow under your control until the moment of issuance. We never hold your private keys or take long-term custody. Automatic refunds trigger if issuance fails.",
+      question: "Do you ever hold my crypto?",
+      answer: "No. Your assets remain in secure escrow under your control until card activation. We never access your private keys. If anything fails, automatic refund mechanisms activate immediately.",
     },
     {
-      question: "What are ZK proofs and how do they protect me?",
-      answer: "Zero-knowledge proofs let us verify that required funds were locked on-chain without revealing your wallet address or identity. Our ZK circuits are auditable and open source. You get cryptographic privacy guarantees.",
+      question: "How does the privacy protection work?",
+      answer: "We use cryptographic verification to confirm your deposit without exposing wallet addresses or personal data. All protocols are transparent and verifiable for complete trust.",
     },
     {
-      question: "What limits can I get without KYC?",
-      answer: "Free Privacy Cards up to $500 require no KYC. For higher limits ($500-$5,000), we use light KYC with selective disclosure - you prove only what's needed without sharing full documents.",
+      question: "What are the spending limits?",
+      answer: "Starter cards allow up to $750 with minimal verification. Premium tier extends to $7,500 with standard verification. Enterprise users get custom unlimited access.",
     },
     {
-      question: "Which cryptocurrencies are supported?",
-      answer: "SOL, ETH, USDC and multi-chain options. No wallet connect required for low-value flows, but wallet signature is supported for advanced UX.",
+      question: "Which digital assets can I use?",
+      answer: "We support ETH, SOL, USDC and other major tokens across multiple chains. Simple deposit flow for smaller amounts, with optional wallet connection for advanced features.",
     },
   ];
 
@@ -1231,12 +1231,12 @@ function FAQSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">FAQ</span>
+          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Questions</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Got Questions?
+            Common Questions
           </h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about EtheraPay
+            Find answers to frequently asked questions about our service
           </p>
         </motion.div>
 
@@ -1305,7 +1305,7 @@ function Footer() {
               <span className="text-2xl font-bold">EtheraPay</span>
             </div>
             <p className="text-muted-foreground mb-6 max-w-xs">
-              Non-custodial crypto-to-card service with zero-knowledge privacy guarantees.
+              Convert digital assets to spendable virtual cards with advanced privacy protection.
             </p>
             <div className="flex items-center gap-2 text-sm bg-green-50 text-green-700 px-4 py-2 rounded-full inline-flex mb-4">
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
