@@ -584,28 +584,16 @@ function HeroSection() {
           <div className="max-w-7xl mx-auto px-6 md:px-8 py-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">$5M+</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">10K</div>
                 <div className="text-sm text-white/50 mt-1">Volume Processed</div>
               </div>
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-white">150+</div>
+                <div className="text-3xl md:text-4xl font-bold text-white">8</div>
                 <div className="text-sm text-white/50 mt-1">Regions Active</div>
               </div>
               <div className="text-center md:text-left">
                 <div className="text-3xl md:text-4xl font-bold text-white">30s</div>
                 <div className="text-sm text-white/50 mt-1">Avg. Setup</div>
-              </div>
-              <div className="text-center md:text-left flex flex-col justify-center">
-                <div className="flex items-center justify-center md:justify-start gap-2">
-                  <span className="text-xs text-white/40">CA:</span>
-                  <code className="text-xs font-mono text-white/60 truncate max-w-[180px]">9YEdvLHMuj...MSR1Qi6</code>
-                  <button 
-                    onClick={() => navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6')}
-                    className="p-1 hover:bg-white/10 rounded transition-colors"
-                  >
-                    <Copy className="w-3 h-3 text-white/40 hover:text-[#D7FE51]" />
-                  </button>
-                </div>
               </div>
             </div>
           </div>
@@ -620,7 +608,7 @@ function AboutSection() {
     { icon: Shield, label: "Privacy First", desc: "Zero-knowledge verification", span: "col-span-2 row-span-2", size: "large" },
     { icon: Zap, label: "Instant", desc: "30 second setup", span: "col-span-1", size: "small" },
     { icon: Lock, label: "Self-Custody", desc: "Your keys", span: "col-span-1", size: "small" },
-    { icon: GlobeIcon, label: "Global", desc: "150+ regions", span: "col-span-1", size: "small" },
+    { icon: GlobeIcon, label: "Global", desc: "8 regions", span: "col-span-1", size: "small" },
     { icon: CreditCard, label: "Multi-Network", desc: "ETH & SOL", span: "col-span-1", size: "small" },
   ];
 
@@ -1008,7 +996,7 @@ function PrivacySection() {
     { icon: Lock, title: "Self-Custody", desc: "You control your keys" },
     { icon: RefreshCw, title: "Auto Refunds", desc: "Guaranteed protection" },
     { icon: Smartphone, title: "Digital Wallets", desc: "Apple Pay & Google Pay" },
-    { icon: GlobeIcon, title: "Global Access", desc: "150+ regions supported" },
+    { icon: GlobeIcon, title: "Global Access", desc: "8 regions supported" },
   ];
 
   return (
@@ -1181,22 +1169,9 @@ function Footer() {
               Convert digital assets to spendable virtual cards with complete privacy. Self-custody until you spend.
             </p>
             
-            <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full text-sm mb-6">
+            <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full text-sm">
               <div className="w-2 h-2 rounded-full bg-[#D7FE51] animate-pulse" />
               All systems operational
-            </div>
-            
-            <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
-              <div className="text-xs text-white/40 mb-2">Contract Address</div>
-              <div className="flex items-center gap-2">
-                <code className="text-sm font-mono text-[#D7FE51] truncate flex-1">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
-                <button 
-                  onClick={() => navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6')}
-                  className="p-2 hover:bg-white/10 rounded-lg transition-colors"
-                >
-                  <Copy className="w-4 h-4 text-white/50 hover:text-[#D7FE51]" />
-                </button>
-              </div>
             </div>
           </div>
 
