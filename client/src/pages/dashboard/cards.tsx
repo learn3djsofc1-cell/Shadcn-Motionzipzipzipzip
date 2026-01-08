@@ -94,8 +94,8 @@ function VirtualCardDisplay({
         isFrozen 
           ? "bg-gradient-to-br from-gray-400 to-gray-600"
           : isMastercard 
-            ? "bg-gradient-to-br from-[#6B21A8] via-[#5B21B6] to-[#4C1D95]"
-            : "bg-gradient-to-br from-[#D7FE51] via-[#C4E946] to-[#A8D435]"
+            ? "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-white/10"
+            : "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-[#D7FE51]/30"
       }`}>
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50" />
         
@@ -115,9 +115,9 @@ function VirtualCardDisplay({
               <span>{card.walletCurrency} Wallet</span>
             </div>
             {isMastercard ? (
-              <SiMastercard className="w-12 h-8 text-white/90" />
+              <SiMastercard className="w-12 h-8 text-white" />
             ) : (
-              <SiVisa className="w-14 h-8 text-white/90" />
+              <SiVisa className="w-14 h-8 text-[#D7FE51]" />
             )}
           </div>
 
