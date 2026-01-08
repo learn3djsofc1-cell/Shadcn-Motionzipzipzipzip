@@ -92,7 +92,7 @@ export default function SignupPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <code 
-                    className="flex-1 bg-white rounded px-3 py-2 text-sm font-mono break-all text-left border"
+                    className="flex-1 bg-black rounded px-3 py-2 text-sm font-mono break-all text-left border border-[#D7FE51]/50 text-white"
                     data-testid="text-zkid"
                   >
                     {generatedZkId}
