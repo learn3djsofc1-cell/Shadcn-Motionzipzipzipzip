@@ -44,7 +44,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -60,11 +60,11 @@ export default function LoginPage() {
           <p className="text-white/70">Enter your ZK ID to access your account</p>
         </div>
 
-        <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
+        <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
           <CardContent className="pt-6">
             <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 rounded-full bg-[#8F37FF]/10 flex items-center justify-center">
-                <Shield className="w-8 h-8 text-[#8F37FF]" />
+              <div className="w-16 h-16 rounded-full bg-[#D7FE51]/10 flex items-center justify-center">
+                <Shield className="w-8 h-8 text-[#D7FE51]" />
               </div>
             </div>
 
@@ -75,13 +75,13 @@ export default function LoginPage() {
                   name="zkId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-700">ZK ID</FormLabel>
+                      <FormLabel className="text-white/80">ZK ID</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F37FF]/60" />
+                          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
                           <Input 
                             placeholder="zk_xxxx..." 
-                            className="pl-10 border-gray-200 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
+                            className="pl-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-zkid"
                             {...field} 
                           />
@@ -97,20 +97,20 @@ export default function LoginPage() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-700">Password</FormLabel>
+                      <FormLabel className="text-white/80">Password</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F37FF]/60" />
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Enter your password" 
-                            className="pl-10 pr-10 border-gray-200 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
+                            className="pl-10 pr-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-password"
                             {...field} 
                           />
                           <button
                             type="button"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#8F37FF]"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#D7FE51]"
                             onClick={() => setShowPassword(!showPassword)}
                             data-testid="button-toggle-password"
                           >
@@ -125,7 +125,7 @@ export default function LoginPage() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#8F37FF] hover:bg-[#7C2FE0] text-white py-6" 
+                  className="w-full bg-[#D7FE51] hover:bg-[#7C2FE0] text-white py-6" 
                   disabled={isLoggingIn}
                   data-testid="button-login"
                 >
@@ -138,7 +138,7 @@ export default function LoginPage() {
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-500">
                 Don't have an account?{" "}
-                <Link href="/signup" className="text-[#8F37FF] font-medium hover:underline" data-testid="link-signup">
+                <Link href="/signup" className="text-[#D7FE51] font-medium hover:underline" data-testid="link-signup">
                   Create one
                 </Link>
               </p>

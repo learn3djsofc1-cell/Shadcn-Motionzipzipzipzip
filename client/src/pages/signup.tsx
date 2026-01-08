@@ -67,28 +67,28 @@ export default function SignupPage() {
 
   if (generatedZkId) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-black flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
           className="w-full max-w-md"
         >
-          <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
+          <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
             <CardContent className="pt-6 text-center">
-              <div className="w-16 h-16 bg-[#8F37FF]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-[#8F37FF]" />
+              <div className="w-16 h-16 bg-[#D7FE51]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-8 h-8 text-[#D7FE51]" />
               </div>
               
-              <h1 className="text-2xl font-bold mb-2 text-gray-900" data-testid="text-success-title">Account Created!</h1>
-              <p className="text-gray-500 mb-6">
+              <h1 className="text-2xl font-bold mb-2 text-white" data-testid="text-success-title">Account Created!</h1>
+              <p className="text-white/60 mb-6">
                 Your unique ZK ID has been generated. Save it securely - you'll need it to log in.
               </p>
 
-              <div className="bg-[#8F37FF]/5 border-2 border-[#8F37FF] rounded-lg p-4 mb-6">
+              <div className="bg-[#D7FE51]/5 border-2 border-[#D7FE51] rounded-lg p-4 mb-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <Shield className="w-5 h-5 text-[#8F37FF]" />
-                  <span className="text-sm font-medium text-[#8F37FF]">Your ZK ID</span>
+                  <Shield className="w-5 h-5 text-[#D7FE51]" />
+                  <span className="text-sm font-medium text-[#D7FE51]">Your ZK ID</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <code 
@@ -101,10 +101,10 @@ export default function SignupPage() {
                     variant="outline" 
                     size="icon"
                     onClick={copyZkId}
-                    className="border-[#8F37FF] text-[#8F37FF] hover:bg-[#8F37FF]/10"
+                    className="border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10"
                     data-testid="button-copy-zkid"
                   >
-                    {copied ? <CheckCircle2 className="w-4 h-4 text-[#8F37FF]" /> : <Copy className="w-4 h-4" />}
+                    {copied ? <CheckCircle2 className="w-4 h-4 text-[#D7FE51]" /> : <Copy className="w-4 h-4" />}
                   </Button>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function SignupPage() {
               </div>
 
               <Button 
-                className="w-full bg-[#8F37FF] hover:bg-[#7C2FE0] py-6" 
+                className="w-full bg-[#D7FE51] hover:bg-[#7C2FE0] py-6" 
                 onClick={goToDashboard}
                 data-testid="button-go-dashboard"
               >
@@ -131,7 +131,7 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -147,11 +147,11 @@ export default function SignupPage() {
           <p className="text-white/70">Set a password and we'll generate your unique ZK ID</p>
         </div>
 
-        <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0">
+        <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
           <CardContent className="pt-6">
             <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 rounded-full bg-[#8F37FF]/10 flex items-center justify-center">
-                <Sparkles className="w-8 h-8 text-[#8F37FF]" />
+              <div className="w-16 h-16 rounded-full bg-[#D7FE51]/10 flex items-center justify-center">
+                <Sparkles className="w-8 h-8 text-[#D7FE51]" />
               </div>
             </div>
 
@@ -162,20 +162,20 @@ export default function SignupPage() {
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-700">Password</FormLabel>
+                      <FormLabel className="text-white/80">Password</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F37FF]/60" />
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Create a strong password" 
-                            className="pl-10 pr-10 border-gray-200 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
+                            className="pl-10 pr-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-password"
                             {...field} 
                           />
                           <button
                             type="button"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#8F37FF]"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#D7FE51]"
                             onClick={() => setShowPassword(!showPassword)}
                             data-testid="button-toggle-password"
                           >
@@ -193,14 +193,14 @@ export default function SignupPage() {
                   name="confirmPassword"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-700">Confirm Password</FormLabel>
+                      <FormLabel className="text-white/80">Confirm Password</FormLabel>
                       <FormControl>
                         <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8F37FF]/60" />
+                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Confirm your password" 
-                            className="pl-10 border-gray-200 focus:border-[#8F37FF] focus:ring-[#8F37FF]"
+                            className="pl-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-confirm-password"
                             {...field} 
                           />
@@ -213,7 +213,7 @@ export default function SignupPage() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#8F37FF] hover:bg-[#7C2FE0] text-white py-6" 
+                  className="w-full bg-[#D7FE51] hover:bg-[#7C2FE0] text-white py-6" 
                   disabled={isSigningUp}
                   data-testid="button-signup"
                 >
@@ -224,9 +224,9 @@ export default function SignupPage() {
             </Form>
 
             <div className="mt-6 text-center">
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-white/60">
                 Already have an account?{" "}
-                <Link href="/login" className="text-[#8F37FF] font-medium hover:underline" data-testid="link-login">
+                <Link href="/login" className="text-[#D7FE51] font-medium hover:underline" data-testid="link-login">
                   Sign in
                 </Link>
               </p>

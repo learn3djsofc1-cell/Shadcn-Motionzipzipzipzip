@@ -11,7 +11,16 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### UI/UX Decisions
-The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and TanStack React Query for state management. Styling is handled by Tailwind CSS with shadcn/ui for components, and Framer Motion for animations. Forms use React Hook Form with Zod validation. The typography uses Chakra Petch font for a tech-forward aesthetic. The theme uses a simplified 2-color palette: white (#FFFFFF) backgrounds and vibrant purple (#8F37FF) as the primary accent with opacity variations (90%, 80%, 70%, 60%, 50%, 10%, 5%) for visual depth. Auth pages (Login/Signup) feature purple gradient backgrounds (from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8]) with centered cards. The dashboard features a sidebar navigation with gray-50 background and white cards, with dedicated pages for Overview, Cards (with virtual card gradients), Transactions (filterable table), Top Up (multi-crypto support), and Settings. Virtual cards use purple gradients: Visa from #8F37FF to #6B21A8, Mastercard from #6B21A8 to #4C1D95.
+The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and TanStack React Query for state management. Styling is handled by Tailwind CSS with shadcn/ui for components, and Framer Motion for animations. Forms use React Hook Form with Zod validation. The typography uses Chakra Petch font for a tech-forward aesthetic. 
+
+**Dark Mode Theme**: The application uses a dark theme with:
+- **Primary Background**: Black (#000000)
+- **Primary Accent**: Neon Green (#D7FE51)
+- **Secondary Accent Shades**: #C4E946, #A8D435
+- **Card Backgrounds**: Dark gray (#111111) with white/10 borders
+- **Text**: White with opacity variations (100%, 80%, 70%, 60%)
+
+Auth pages (Login/Signup) feature solid black backgrounds with dark card containers. The dashboard uses dark sidebar navigation with neon green accents. Virtual cards use dark gradients with neon green highlights.
 
 ### Technical Implementations
 - **Frontend**: React 18, TypeScript, Wouter, TanStack React Query, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod.

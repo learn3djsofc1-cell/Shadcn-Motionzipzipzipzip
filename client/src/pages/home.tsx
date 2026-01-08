@@ -70,7 +70,7 @@ function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fal
 
 function TechAnimation() {
   return (
-    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#8F37FF]/5 via-white to-[#8F37FF]/10">
+    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#D7FE51]/5 via-white to-[#D7FE51]/10">
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0 }}
@@ -80,7 +80,7 @@ function TechAnimation() {
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#8F37FF]/20 to-[#8F37FF]/5 backdrop-blur-sm border border-[#8F37FF]/20"
+            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 backdrop-blur-sm border border-[#D7FE51]/20"
             style={{
               left: `${15 + (i % 3) * 30}%`,
               top: `${20 + Math.floor(i / 3) * 35}%`,
@@ -98,12 +98,12 @@ function TechAnimation() {
             }}
           >
             <div className="w-full h-full flex items-center justify-center">
-              {i === 0 && <Shield className="w-8 h-8 text-[#8F37FF]" />}
-              {i === 1 && <Lock className="w-8 h-8 text-[#8F37FF]" />}
-              {i === 2 && <Zap className="w-8 h-8 text-[#8F37FF]" />}
-              {i === 3 && <CreditCard className="w-8 h-8 text-[#8F37FF]" />}
-              {i === 4 && <KeyRound className="w-8 h-8 text-[#8F37FF]" />}
-              {i === 5 && <Wallet className="w-8 h-8 text-[#8F37FF]" />}
+              {i === 0 && <Shield className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 1 && <Lock className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 2 && <Zap className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 3 && <CreditCard className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 4 && <KeyRound className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 5 && <Wallet className="w-8 h-8 text-[#D7FE51]" />}
             </div>
           </motion.div>
         ))}
@@ -111,42 +111,42 @@ function TechAnimation() {
         <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
           <motion.line
             x1="25%" y1="35%" x2="55%" y2="35%"
-            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="55%" y1="35%" x2="85%" y2="35%"
-            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 0.5, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="25%" y1="70%" x2="55%" y2="70%"
-            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="55%" y1="70%" x2="85%" y2="70%"
-            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1.5, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="40%" y1="35%" x2="40%" y2="70%"
-            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 0.7, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="70%" y1="35%" x2="70%" y2="70%"
-            stroke="#8F37FF" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1.2, repeat: Infinity, repeatType: "reverse" }}
@@ -154,12 +154,12 @@ function TechAnimation() {
         </svg>
 
         <motion.div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#8F37FF]/20"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#D7FE51]/20"
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-          <span className="text-sm font-medium text-[#8F37FF]">ZK Proof Verified</span>
+          <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
+          <span className="text-sm font-medium text-[#D7FE51]">ZK Proof Verified</span>
         </motion.div>
       </motion.div>
     </div>
@@ -205,7 +205,7 @@ function Navigation() {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "bg-white border-b border-border shadow-sm" 
+          ? "bg-black border-b border-border shadow-sm" 
           : ""
       }`}
     >
@@ -224,16 +224,16 @@ function Navigation() {
 
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className={`text-sm transition-colors ${
-              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
             }`} data-testid="link-features">Features</a>
             <a href="#how-it-works" className={`text-sm transition-colors ${
-              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
             }`} data-testid="link-how-it-works">How It Works</a>
             <a href="#pricing" className={`text-sm transition-colors ${
-              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
             }`} data-testid="link-pricing">Pricing</a>
             <a href="#faq" className={`text-sm transition-colors ${
-              isScrolled ? "text-muted-foreground hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
             }`} data-testid="link-faq">FAQ</a>
           </div>
 
@@ -244,7 +244,7 @@ function Navigation() {
                 variant="ghost"
                 className={isScrolled 
                   ? "text-foreground" 
-                  : "text-white hover:bg-white/10"
+                  : "text-white hover:bg-black/10"
                 } 
                 data-testid="button-login"
               >
@@ -254,10 +254,7 @@ function Navigation() {
             <Link href="/signup">
               <Button 
                 size="sm" 
-                className={isScrolled 
-                  ? "bg-[#8F37FF] text-white hover:bg-[#8F37FF]/90" 
-                  : "bg-white text-black hover:bg-white/90"
-                } 
+                className="bg-[#D7FE51] text-black hover:bg-[#C4E946]" 
                 data-testid="button-get-started"
               >
                 Get Started
@@ -269,7 +266,7 @@ function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className={`md:hidden ${isScrolled ? "" : "text-white hover:bg-white/10"}`}
+            className={`md:hidden ${isScrolled ? "" : "text-white hover:bg-black/10"}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             data-testid="button-mobile-menu"
             aria-label="Toggle menu"
@@ -284,12 +281,12 @@ function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden absolute top-full left-0 right-0 mx-4 mt-2 p-4 rounded-xl bg-white shadow-xl border border-gray-100"
+            className="md:hidden absolute top-full left-0 right-0 mx-4 mt-2 p-4 rounded-xl bg-black shadow-xl border border-white/10"
           >
             <div className="flex flex-col gap-1">
               <a 
                 href="#features" 
-                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-features-mobile"
               >
@@ -297,7 +294,7 @@ function Navigation() {
               </a>
               <a 
                 href="#how-it-works" 
-                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-how-it-works-mobile"
               >
@@ -305,7 +302,7 @@ function Navigation() {
               </a>
               <a 
                 href="#pricing" 
-                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-pricing-mobile"
               >
@@ -313,15 +310,15 @@ function Navigation() {
               </a>
               <a 
                 href="#faq" 
-                className="text-gray-700 hover:text-[#8F37FF] hover:bg-[#8F37FF]/5 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-faq-mobile"
               >
                 FAQ
               </a>
-              <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-100">
+              <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-white/10">
                 <Link href="/signup">
-                  <Button className="w-full bg-[#8F37FF] text-white hover:bg-[#7C2FE0]" data-testid="button-get-started-mobile">
+                  <Button className="w-full bg-[#D7FE51] text-white hover:bg-[#C4E946]" data-testid="button-get-started-mobile">
                     Get Started
                   </Button>
                 </Link>
@@ -398,7 +395,7 @@ function MovingLinesBackground() {
   return (
     <div className="absolute inset-0">
       <SafeCanvas
-        fallback={<div className="absolute inset-0 bg-[#8F37FF]" />}
+        fallback={<div className="absolute inset-0 bg-black" />}
         camera={{ position: [0, 0, 10], fov: 50 }}
         style={{ background: "transparent" }}
       >
@@ -457,7 +454,7 @@ function HeroParticles() {
 
 function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-[#8F37FF] via-[#7C2FE0] to-[#6B21A8] overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden">
       <MovingLinesBackground />
       
       <div className="absolute inset-0">
@@ -479,9 +476,9 @@ function HeroSection() {
           >
             <motion.div
               variants={fadeInUp}
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6"
+              className="inline-flex items-center gap-2 bg-black/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6"
             >
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+              <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
               <span className="text-white/90 text-sm font-medium">Live on Solana & Ethereum</span>
             </motion.div>
 
@@ -491,7 +488,7 @@ function HeroSection() {
             >
               Spend Crypto
               <br />
-              <span className="text-white/60">Anywhere, Instantly</span>
+              <span className="text-[#D7FE51]">Anywhere, Instantly</span>
             </motion.h1>
 
             <motion.p
@@ -506,13 +503,13 @@ function HeroSection() {
               className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4"
             >
               <Link href="/signup">
-                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white text-[#8F37FF] hover:bg-white/90 shadow-2xl shadow-white/20" data-testid="button-hero-cta">
+                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-[#D7FE51] text-black hover:bg-[#C4E946] shadow-2xl shadow-[#D7FE51]/20" data-testid="button-hero-cta">
                   Create Your Card
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
               <a href="/EtheraPay.apk" download="EtheraPay.apk">
-                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white/10 backdrop-blur-sm text-white border border-white/30 hover:bg-white/20 hover:border-white/50 transition-all" data-testid="button-download-app">
+                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white/5 backdrop-blur-sm text-white border border-white/20 hover:bg-white/10 hover:border-[#D7FE51]/50 transition-all" data-testid="button-download-app">
                   <Smartphone className="w-5 h-5 mr-2" />
                   Download App
                 </Button>
@@ -539,7 +536,7 @@ function HeroSection() {
 
             <motion.div
               variants={fadeInUp}
-              className="mt-6 bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/20 max-w-md"
+              className="mt-6 bg-black/10 backdrop-blur-sm rounded-xl p-3 border border-white/20 max-w-md"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
@@ -550,7 +547,7 @@ function HeroSection() {
                   onClick={() => {
                     navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6');
                   }}
-                  className="p-1.5 hover:bg-white/20 rounded-lg transition-colors flex-shrink-0"
+                  className="p-1.5 hover:bg-black/20 rounded-lg transition-colors flex-shrink-0"
                   title="Copy CA"
                 >
                   <Copy className="w-3.5 h-3.5 text-white/70 hover:text-white" />
@@ -597,7 +594,7 @@ function HeroSection() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-3 -right-3 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-white/10 backdrop-blur rounded-xl border border-white/20 flex items-center justify-center"
+                className="absolute -bottom-3 -right-3 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-black/10 backdrop-blur rounded-xl border border-white/20 flex items-center justify-center"
               >
                 <Zap className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
               </motion.div>
@@ -605,7 +602,7 @@ function HeroSection() {
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -top-3 -left-3 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 bg-white/10 backdrop-blur rounded-lg border border-white/20 flex items-center justify-center"
+                className="absolute -top-3 -left-3 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 bg-black/10 backdrop-blur rounded-lg border border-white/20 flex items-center justify-center"
               >
                 <Shield className="w-5 h-5 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
               </motion.div>
@@ -625,7 +622,7 @@ function HeroSection() {
           transition={{ duration: 2, repeat: Infinity }}
           className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2"
         >
-          <motion.div className="w-1.5 h-1.5 bg-white rounded-full" />
+          <motion.div className="w-1.5 h-1.5 bg-black rounded-full" />
         </motion.div>
       </motion.div>
     </section>
@@ -634,8 +631,8 @@ function HeroSection() {
 
 function AboutSection() {
   return (
-    <section id="features" className="py-24 md:py-40 bg-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#8F37FF]/5 to-transparent" />
+    <section id="features" className="py-24 md:py-40 bg-black relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#D7FE51]/5 to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -649,16 +646,16 @@ function AboutSection() {
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4"
+              className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4"
             >
               Why EtheraPay
             </motion.span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]" data-testid="text-about-headline">
               Your Crypto,
               <br />
-              <span className="text-[#8F37FF]">Your Privacy</span>
+              <span className="text-[#D7FE51]">Your Privacy</span>
             </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
+            <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-lg">
               Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity or wallet history.
             </p>
             
@@ -675,9 +672,9 @@ function AboutSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-3 p-4 bg-[#8F37FF]/5 rounded-xl border border-[#8F37FF]/10 hover:border-[#8F37FF]/30 transition-colors"
+                  className="flex items-center gap-3 p-4 bg-[#D7FE51]/5 rounded-xl border border-[#D7FE51]/10 hover:border-[#D7FE51]/30 transition-colors"
                 >
-                  <div className="w-10 h-10 bg-[#8F37FF] rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 bg-[#D7FE51] rounded-lg flex items-center justify-center">
                     <item.icon className="w-5 h-5 text-white" />
                   </div>
                   <span className="font-medium">{item.label}</span>
@@ -709,7 +706,7 @@ function AboutSection() {
                   viewport={{ once: true }}
                   transition={{ delay: block.delay, duration: 0.4 }}
                   whileHover={{ scale: 1.05, rotate: 2 }}
-                  className={`${block.size} aspect-square bg-gradient-to-br from-[#8F37FF] to-[#6B21A8] rounded-2xl flex items-center justify-center cursor-pointer shadow-xl shadow-[#8F37FF]/20`}
+                  className={`${block.size} aspect-square bg-gradient-to-br from-[#D7FE51] to-[#A8D435] rounded-2xl flex items-center justify-center cursor-pointer shadow-xl shadow-[#D7FE51]/20`}
                 >
                   <block.icon className={`${block.size.includes('row-span-2') ? 'w-16 h-16' : 'w-8 h-8'} text-white`} />
                 </motion.div>
@@ -728,42 +725,42 @@ function FeaturesDetailSection() {
       icon: Zap,
       title: "Rapid Card Generation",
       description: "Generate virtual cards on-demand within seconds. Encrypted delivery ensures only you see the card details.",
-      gradient: "from-[#8F37FF] to-[#6B21A8]",
+      gradient: "from-[#D7FE51] to-[#A8D435]",
     },
     {
       icon: Shield,
       title: "Cryptographic Privacy",
       description: "Advanced cryptographic protocols verify transactions without exposing your wallet or personal information.",
-      gradient: "from-[#7C2FE0] to-[#5B21B6]",
+      gradient: "from-[#C4E946] to-[#8FC025]",
     },
     {
       icon: Lock,
       title: "Full Asset Control",
       description: "Your crypto stays in secure escrow under your control. We never access your private keys or funds.",
-      gradient: "from-[#6B21A8] to-[#4C1D95]",
+      gradient: "from-[#A8D435] to-[#7AAB1A]",
     },
     {
       icon: Fingerprint,
       title: "Minimal Data Sharing",
       description: "Share only essential verification data. Prove eligibility without revealing sensitive personal documents.",
-      gradient: "from-[#8F37FF] to-[#7C2FE0]",
+      gradient: "from-[#D7FE51] to-[#C4E946]",
     },
     {
       icon: CreditCard,
       title: "Digital Wallet Ready",
       description: "Instantly add cards to Apple Pay or Google Pay. Accepted at millions of merchants globally.",
-      gradient: "from-[#7C2FE0] to-[#6B21A8]",
+      gradient: "from-[#C4E946] to-[#A8D435]",
     },
     {
       icon: RefreshCw,
       title: "Guaranteed Protection",
       description: "Automatic safeguards ensure your funds are returned if any issue occurs. Complete peace of mind.",
-      gradient: "from-[#6B21A8] to-[#8F37FF]",
+      gradient: "from-[#A8D435] to-[#D7FE51]",
     },
   ];
 
   return (
-    <section className="py-24 md:py-40 bg-gradient-to-b from-white to-[#8F37FF]/5">
+    <section className="py-24 md:py-40 bg-gradient-to-b from-black to-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -771,11 +768,11 @@ function FeaturesDetailSection() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Capabilities</span>
+          <span className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">Capabilities</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
             Powerful Features
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             Designed for users who demand both convenience and complete control over their digital assets
           </p>
         </motion.div>
@@ -789,7 +786,7 @@ function FeaturesDetailSection() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
-              className="group relative bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-[#8F37FF]/10 transition-all duration-300"
+              className="group relative bg-black rounded-2xl p-8 border border-white/10 shadow-sm hover:shadow-2xl hover:shadow-[#D7FE51]/10 transition-all duration-300"
               data-testid={`card-feature-${index}`}
             >
               <div className={`w-14 h-14 bg-gradient-to-br ${feature.gradient} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
@@ -798,10 +795,10 @@ function FeaturesDetailSection() {
               <h3 className="text-xl font-bold mb-3" data-testid={`text-feature-title-${index}`}>
                 {feature.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed" data-testid={`text-feature-desc-${index}`}>
+              <p className="text-white/60 leading-relaxed" data-testid={`text-feature-desc-${index}`}>
                 {feature.description}
               </p>
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#8F37FF] to-[#6B21A8] rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D7FE51] to-[#A8D435] rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.div>
           ))}
         </div>
@@ -820,7 +817,7 @@ function StatsSection() {
   ];
 
   return (
-    <section id="how-it-works" className="py-24 md:py-40 bg-[#8F37FF] relative overflow-hidden">
+    <section id="how-it-works" className="py-24 md:py-40 bg-[#D7FE51] relative overflow-hidden" style={{ color: '#000' }}>
       <div className="absolute inset-0 opacity-10">
         <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 10], fov: 50 }} style={{ background: "transparent" }}>
           <MovingGridLines />
@@ -834,11 +831,11 @@ function StatsSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-white/60 text-sm font-semibold uppercase tracking-wider mb-4">The Process</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+          <span className="inline-block text-black/60 text-sm font-semibold uppercase tracking-wider mb-4">The Process</span>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black mb-4">
             Quick & Easy Setup
           </h2>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto">
+          <p className="text-lg text-black/70 max-w-2xl mx-auto">
             From digital assets to ready-to-spend card in moments
           </p>
         </motion.div>
@@ -853,15 +850,15 @@ function StatsSection() {
               transition={{ delay: index * 0.1 }}
               className="relative"
             >
-              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-colors h-full">
-                <div className="w-10 h-10 bg-white text-[#8F37FF] rounded-full flex items-center justify-center text-lg font-bold mb-4">
+              <div className="bg-black/10 backdrop-blur-sm rounded-2xl p-6 border border-black/20 hover:bg-black/20 transition-colors h-full">
+                <div className="w-10 h-10 bg-black text-[#D7FE51] rounded-full flex items-center justify-center text-lg font-bold mb-4">
                   {step.num}
                 </div>
-                <h4 className="text-white font-semibold mb-2">{step.title}</h4>
-                <p className="text-white/60 text-sm">{step.desc}</p>
+                <h4 className="text-black font-semibold mb-2">{step.title}</h4>
+                <p className="text-black/60 text-sm">{step.desc}</p>
               </div>
               {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-1/2 -right-2 w-4 h-0.5 bg-white/30" />
+                <div className="hidden md:block absolute top-1/2 -right-2 w-4 h-0.5 bg-black/40" />
               )}
             </motion.div>
           ))}
@@ -879,16 +876,16 @@ function StatsSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-8 text-center shadow-2xl shadow-black/20"
+              className="bg-black rounded-2xl p-8 text-center shadow-2xl shadow-black/20"
               data-testid={`stat-${index}`}
             >
-              <div className="w-16 h-16 bg-[#8F37FF]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <stat.icon className="w-8 h-8 text-[#8F37FF]" />
+              <div className="w-16 h-16 bg-[#D7FE51]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <stat.icon className="w-8 h-8 text-[#D7FE51]" />
               </div>
-              <div className="text-4xl md:text-5xl font-bold text-[#8F37FF] mb-2" data-testid={`text-stat-value-${index}`}>
+              <div className="text-4xl md:text-5xl font-bold text-[#D7FE51] mb-2" data-testid={`text-stat-value-${index}`}>
                 {stat.value}
               </div>
-              <div className="text-muted-foreground font-medium" data-testid={`text-stat-label-${index}`}>
+              <div className="text-white/60 font-medium" data-testid={`text-stat-label-${index}`}>
                 {stat.label}
               </div>
             </motion.div>
@@ -952,8 +949,8 @@ function PricingSection() {
   ];
 
   return (
-    <section id="pricing" className="py-24 md:py-40 bg-white relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#8F37FF]/5 via-transparent to-transparent" />
+    <section id="pricing" className="py-24 md:py-40 bg-black relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#D7FE51]/5 via-transparent to-black/0" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <motion.div
@@ -962,11 +959,11 @@ function PricingSection() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Plans</span>
+          <span className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">Plans</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
             Simple, Fair Pricing
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             Clear fees with no surprises. You only pay when you generate a card.
           </p>
         </motion.div>
@@ -982,13 +979,13 @@ function PricingSection() {
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
               className={`relative rounded-3xl overflow-hidden ${
                 tier.highlighted 
-                  ? "bg-gradient-to-br from-[#8F37FF] to-[#6B21A8] text-white shadow-2xl shadow-[#8F37FF]/30 scale-105" 
-                  : "bg-white border border-gray-200 hover:border-[#8F37FF]/30 hover:shadow-xl"
+                  ? "bg-gradient-to-br from-[#D7FE51] to-[#A8D435] text-white shadow-2xl shadow-[#D7FE51]/30 scale-105" 
+                  : "bg-black border border-gray-200 hover:border-[#D7FE51]/30 hover:shadow-xl"
               }`}
               data-testid={`card-pricing-${tier.name.toLowerCase().replace(/\s/g, '-')}`}
             >
               {tier.badge && (
-                <div className="absolute top-0 right-0 bg-white text-[#8F37FF] text-xs font-bold px-4 py-2 rounded-bl-xl">
+                <div className="absolute top-0 right-0 bg-black text-[#D7FE51] text-xs font-bold px-4 py-2 rounded-bl-xl">
                   {tier.badge}
                 </div>
               )}
@@ -998,7 +995,7 @@ function PricingSection() {
                   <h3 className="text-2xl font-bold mb-2" data-testid={`text-pricing-name-${tier.name.toLowerCase().replace(/\s/g, '-')}`}>
                     {tier.name}
                   </h3>
-                  <p className={`text-sm mb-4 ${tier.highlighted ? "text-white/70" : "text-muted-foreground"}`}>
+                  <p className={`text-sm mb-4 ${tier.highlighted ? "text-white/70" : "text-white/60"}`}>
                     {tier.subtitle}
                   </p>
                 </div>
@@ -1008,11 +1005,11 @@ function PricingSection() {
                     <span className="text-5xl font-bold" data-testid={`text-pricing-fee-${tier.name.toLowerCase().replace(/\s/g, '-')}`}>
                       {tier.fee}
                     </span>
-                    <span className={`text-lg ${tier.highlighted ? "text-white/60" : "text-muted-foreground"}`}>
+                    <span className={`text-lg ${tier.highlighted ? "text-white/60" : "text-white/60"}`}>
                       {tier.feeExtra}
                     </span>
                   </div>
-                  <p className={`text-sm mt-2 ${tier.highlighted ? "text-white/60" : "text-muted-foreground"}`}>
+                  <p className={`text-sm mt-2 ${tier.highlighted ? "text-white/60" : "text-white/60"}`}>
                     per card issuance
                   </p>
                 </div>
@@ -1022,11 +1019,11 @@ function PricingSection() {
                     <div key={featureIndex} className="flex items-center gap-3">
                       <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
                         feature.included 
-                          ? tier.highlighted ? "bg-white/20" : "bg-[#8F37FF]/10"
-                          : "bg-gray-100"
+                          ? tier.highlighted ? "bg-black/20" : "bg-[#D7FE51]/10"
+                          : "bg-white/10"
                       }`}>
                         {feature.included ? (
-                          <svg className={`w-3.5 h-3.5 ${tier.highlighted ? "text-white" : "text-[#8F37FF]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                          <svg className={`w-3.5 h-3.5 ${tier.highlighted ? "text-white" : "text-[#D7FE51]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                           </svg>
                         ) : (
@@ -1038,7 +1035,7 @@ function PricingSection() {
                       <span className={`text-sm ${
                         feature.included 
                           ? tier.highlighted ? "text-white" : "text-foreground"
-                          : "text-muted-foreground"
+                          : "text-white/60"
                       }`}>
                         {feature.text}
                       </span>
@@ -1048,7 +1045,7 @@ function PricingSection() {
 
                 <Button 
                   size="lg"
-                  className={`w-full py-6 rounded-xl ${tier.highlighted ? "bg-white text-[#8F37FF] hover:bg-white/90" : "bg-[#8F37FF] text-white hover:bg-[#7C2FE0]"}`}
+                  className={`w-full py-6 rounded-xl ${tier.highlighted ? "bg-black text-[#D7FE51] hover:bg-black/90" : "bg-[#D7FE51] text-white hover:bg-[#C4E946]"}`}
                   data-testid={`button-pricing-${tier.name.toLowerCase().replace(/\s/g, '-')}`}
                 >
                   Get Started
@@ -1066,10 +1063,10 @@ function PricingSection() {
           transition={{ delay: 0.4 }}
           className="mt-16 text-center"
         >
-          <div className="inline-flex items-center gap-3 bg-[#8F37FF]/5 rounded-full px-6 py-3 border border-[#8F37FF]/10">
-            <span className="text-muted-foreground">Example:</span>
+          <div className="inline-flex items-center gap-3 bg-[#D7FE51]/5 rounded-full px-6 py-3 border border-[#D7FE51]/10">
+            <span className="text-white/60">Example:</span>
             <span className="font-medium">$100 card = $100 × 0.65% + $1.50 = </span>
-            <span className="font-bold text-[#8F37FF]">$2.15</span>
+            <span className="font-bold text-[#D7FE51]">$2.15</span>
           </div>
         </motion.div>
       </div>
@@ -1086,10 +1083,10 @@ function PrivacySection() {
       name: "Rapid Generation (~30s)",
       description: "Virtual cards created in approximately 30 seconds. Deposit crypto securely, receive encrypted details instantly. Ready for Apple Pay and Google Pay immediately.",
       icons: [
-        { icon: Zap, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: CreditCard, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: Timer, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: Smartphone, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Zap, color: "#D7FE51", bg: "#1A2600" },
+        { icon: CreditCard, color: "#D7FE51", bg: "#1A2600" },
+        { icon: Timer, color: "#D7FE51", bg: "#1A2600" },
+        { icon: Smartphone, color: "#D7FE51", bg: "#1A2600" },
       ],
     },
     {
@@ -1097,10 +1094,10 @@ function PrivacySection() {
       name: "Cryptographic Verification",
       description: "Advanced cryptographic protocols verify your deposit is valid without exposing wallet addresses or identity. Transparent and auditable for complete trust.",
       icons: [
-        { icon: ShieldCheck, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: Lock, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: Shield, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: FileCheck, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: ShieldCheck, color: "#D7FE51", bg: "#1A2600" },
+        { icon: Lock, color: "#D7FE51", bg: "#1A2600" },
+        { icon: Shield, color: "#D7FE51", bg: "#1A2600" },
+        { icon: FileCheck, color: "#D7FE51", bg: "#1A2600" },
       ],
     },
     {
@@ -1108,10 +1105,10 @@ function PrivacySection() {
       name: "Self-Custody Architecture",
       description: "Assets remain in secure escrow under your control until activation. We never access your private keys. Automatic refunds if anything fails. Your funds, your control.",
       icons: [
-        { icon: Wallet, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: KeyRound, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: RefreshCw, color: "#8F37FF", bg: "#F3E8FF" },
-        { icon: Lock, color: "#8F37FF", bg: "#F3E8FF" },
+        { icon: Wallet, color: "#D7FE51", bg: "#1A2600" },
+        { icon: KeyRound, color: "#D7FE51", bg: "#1A2600" },
+        { icon: RefreshCw, color: "#D7FE51", bg: "#1A2600" },
+        { icon: Lock, color: "#D7FE51", bg: "#1A2600" },
       ],
     },
   ];
@@ -1127,12 +1124,12 @@ function PrivacySection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-sm text-muted-foreground mb-4">Our Technology</p>
+            <p className="text-sm text-white/60 mb-4">Our Technology</p>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
               Complete<br />
-              <span className="text-[#8F37FF]">Control.</span>
+              <span className="text-[#D7FE51]">Control.</span>
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-md">
+            <p className="text-lg text-white/60 mb-8 max-w-md">
               Maintain full control of your assets until you're ready to spend. Generate virtual cards for worldwide transactions in moments. Click to explore.
             </p>
             
@@ -1142,8 +1139,8 @@ function PrivacySection() {
                   key={feature.id}
                   className={`w-full text-left p-4 rounded-md border transition-all duration-200 ${
                     activeFeature === feature.id
-                      ? "bg-[#8F37FF] text-white border-[#8F37FF]"
-                      : "bg-white border-border hover:border-[#8F37FF]/50"
+                      ? "bg-[#D7FE51] text-white border-[#D7FE51]"
+                      : "bg-black border-border hover:border-[#D7FE51]/50"
                   }`}
                   onClick={() => setActiveFeature(activeFeature === feature.id ? null : feature.id)}
                   data-testid={`button-feature-${feature.id}`}
@@ -1160,9 +1157,9 @@ function PrivacySection() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white p-6 rounded-md border border-border"
+                className="bg-black p-6 rounded-md border border-border"
               >
-                <p className="text-muted-foreground mb-4">{activePrivacy.description}</p>
+                <p className="text-white/60 mb-4">{activePrivacy.description}</p>
                 <div className="grid grid-cols-4 gap-2">
                   {activePrivacy.icons.map((item, idx) => {
                     const IconComponent = item.icon;
@@ -1223,7 +1220,7 @@ function FAQSection() {
   ];
 
   return (
-    <section id="faq" className="py-24 md:py-40 bg-gradient-to-b from-[#8F37FF]/5 to-white">
+    <section id="faq" className="py-24 md:py-40 bg-gradient-to-b from-[#0a0a0a] to-black">
       <div className="max-w-4xl mx-auto px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -1231,11 +1228,11 @@ function FAQSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4">Questions</span>
+          <span className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">Questions</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
             Common Questions
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-white/60">
             Find answers to frequently asked questions about our service
           </p>
         </motion.div>
@@ -1257,17 +1254,17 @@ function FAQSection() {
               >
                 <AccordionItem
                   value={`item-${index}`}
-                  className="border-none bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden"
+                  className="border-none bg-black rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden"
                 >
-                  <AccordionTrigger className="text-left hover:no-underline px-8 py-6 [&[data-state=open]>div]:bg-[#8F37FF] [&[data-state=open]>div]:text-white" data-testid={`accordion-faq-${index}`}>
+                  <AccordionTrigger className="text-left hover:no-underline px-8 py-6 [&[data-state=open]>div]:bg-[#D7FE51] [&[data-state=open]>div]:text-white" data-testid={`accordion-faq-${index}`}>
                     <div className="flex items-center gap-4 flex-1">
-                      <div className="w-10 h-10 bg-[#8F37FF]/10 rounded-xl flex items-center justify-center text-[#8F37FF] font-bold flex-shrink-0 transition-colors">
+                      <div className="w-10 h-10 bg-[#D7FE51]/10 rounded-xl flex items-center justify-center text-[#D7FE51] font-bold flex-shrink-0 transition-colors">
                         {index + 1}
                       </div>
                       <span className="font-semibold text-lg">{faq.question}</span>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground px-8 pb-6 pl-[4.5rem] leading-relaxed text-base">
+                  <AccordionContent className="text-white/60 px-8 pb-6 pl-[4.5rem] leading-relaxed text-base">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -1289,7 +1286,7 @@ function Footer() {
   };
 
   return (
-    <footer className="pt-20 pb-8 bg-white border-t border-gray-100">
+    <footer className="pt-20 pb-8 bg-black border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           <motion.div 
@@ -1299,30 +1296,30 @@ function Footer() {
             className="md:col-span-4"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-[#8F37FF] to-[#6B21A8] rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-[#D7FE51] to-[#A8D435] rounded-xl flex items-center justify-center">
                 <CreditCard className="w-6 h-6 text-white" />
               </div>
               <span className="text-2xl font-bold">EtheraPay</span>
             </div>
-            <p className="text-muted-foreground mb-6 max-w-xs">
+            <p className="text-white/60 mb-6 max-w-xs">
               Convert digital assets to spendable virtual cards with advanced privacy protection.
             </p>
-            <div className="flex items-center gap-2 text-sm bg-green-50 text-green-700 px-4 py-2 rounded-full inline-flex mb-4">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+            <div className="flex items-center gap-2 text-sm bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full inline-flex mb-4">
+              <div className="w-2 h-2 rounded-full bg-[#D7FE51] animate-pulse"></div>
               <span>All systems operational</span>
             </div>
-            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-              <div className="text-xs text-muted-foreground mb-1 font-medium">Contract Address (CA)</div>
+            <div className="bg-white/5 rounded-xl p-3 border border-white/10">
+              <div className="text-xs text-white/60 mb-1 font-medium">Contract Address (CA)</div>
               <div className="flex items-center gap-2">
-                <code className="text-xs font-mono text-[#8F37FF] break-all flex-1">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
+                <code className="text-xs font-mono text-[#D7FE51] break-all flex-1">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
                 <button 
                   onClick={() => {
                     navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6');
                   }}
-                  className="p-1.5 hover:bg-[#8F37FF]/10 rounded-lg transition-colors flex-shrink-0"
+                  className="p-1.5 hover:bg-[#D7FE51]/10 rounded-lg transition-colors flex-shrink-0"
                   title="Copy CA"
                 >
-                  <Copy className="w-3.5 h-3.5 text-muted-foreground hover:text-[#8F37FF]" />
+                  <Copy className="w-3.5 h-3.5 text-white/60 hover:text-[#D7FE51]" />
                 </button>
               </div>
             </div>
@@ -1344,7 +1341,7 @@ function Footer() {
                       <li key={link}>
                         <a 
                           href="#" 
-                          className="text-sm text-muted-foreground hover:text-[#8F37FF] transition-colors"
+                          className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors"
                           data-testid={`link-footer-${category.toLowerCase()}-${link.toLowerCase().replace(/\s+/g, '-')}`}
                         >
                           {link}
@@ -1364,7 +1361,7 @@ function Footer() {
           viewport={{ once: true }}
           className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12"
         >
-          <div className="bg-gradient-to-r from-[#8F37FF]/10 to-[#6B21A8]/10 rounded-2xl p-6 flex items-center justify-between border border-[#8F37FF]/10">
+          <div className="bg-gradient-to-r from-[#D7FE51]/10 to-[#A8D435]/10 rounded-2xl p-6 flex items-center justify-between border border-[#D7FE51]/10">
             <div className="flex items-center gap-4">
               <img 
                 src={etheraPayLogo} 
@@ -1373,10 +1370,10 @@ function Footer() {
               />
               <div>
                 <span className="font-semibold block">EtheraPay</span>
-                <span className="text-sm text-muted-foreground">Virtual Cards</span>
+                <span className="text-sm text-white/60">Virtual Cards</span>
               </div>
             </div>
-            <div className="w-20 h-12 bg-gradient-to-r from-[#8F37FF] to-[#6B21A8] rounded-lg flex items-center justify-center">
+            <div className="w-20 h-12 bg-gradient-to-r from-[#D7FE51] to-[#A8D435] rounded-lg flex items-center justify-center">
               <CreditCard className="w-6 h-6 text-white" />
             </div>
           </div>
@@ -1385,7 +1382,7 @@ function Footer() {
             href="https://x.com/EtheraPayIO" 
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gray-50 rounded-2xl p-6 flex items-center justify-between group hover:bg-[#8F37FF]/5 transition-colors border border-gray-100"
+            className="bg-white/5 rounded-2xl p-6 flex items-center justify-between group hover:bg-[#D7FE51]/5 transition-colors border border-white/10"
             data-testid="link-join-community"
           >
             <div className="flex items-center gap-4">
@@ -1396,21 +1393,21 @@ function Footer() {
               </div>
               <div>
                 <span className="font-semibold block">Join the community</span>
-                <span className="text-sm text-muted-foreground">@EtheraPayIO</span>
+                <span className="text-sm text-white/60">@EtheraPayIO</span>
               </div>
             </div>
-            <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-1 group-hover:text-[#8F37FF] transition-all" />
+            <ArrowRight className="w-5 h-5 text-white/60 group-hover:translate-x-1 group-hover:text-[#D7FE51] transition-all" />
           </a>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-gray-100">
-          <p className="text-sm text-muted-foreground" data-testid="text-copyright">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
+          <p className="text-sm text-white/60" data-testid="text-copyright">
             © 2026 EtheraPay. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-sm text-muted-foreground hover:text-[#8F37FF] transition-colors">Privacy</a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-[#8F37FF] transition-colors">Terms</a>
-            <a href="#" className="text-sm text-muted-foreground hover:text-[#8F37FF] transition-colors">Cookies</a>
+            <a href="#" className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors">Privacy</a>
+            <a href="#" className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors">Terms</a>
+            <a href="#" className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors">Cookies</a>
           </div>
         </div>
       </div>
