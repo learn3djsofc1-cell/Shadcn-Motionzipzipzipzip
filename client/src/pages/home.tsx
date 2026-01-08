@@ -106,12 +106,12 @@ function TechAnimation() {
             }}
           >
             <div className="w-full h-full flex items-center justify-center">
-              {i === 0 && <Shield className="w-8 h-8 text-[#D7FE51]" />}
-              {i === 1 && <Lock className="w-8 h-8 text-[#D7FE51]" />}
-              {i === 2 && <Zap className="w-8 h-8 text-[#D7FE51]" />}
-              {i === 3 && <CreditCard className="w-8 h-8 text-[#D7FE51]" />}
-              {i === 4 && <KeyRound className="w-8 h-8 text-[#D7FE51]" />}
-              {i === 5 && <Wallet className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 0 && <Shield className="w-8 h-8 text-[#000000]" />}
+              {i === 1 && <Lock className="w-8 h-8 text-[#000000]" />}
+              {i === 2 && <Zap className="w-8 h-8 text-[#000000]" />}
+              {i === 3 && <CreditCard className="w-8 h-8 text-[#000000]" />}
+              {i === 4 && <KeyRound className="w-8 h-8 text-[#000000]" />}
+              {i === 5 && <Wallet className="w-8 h-8 text-[#000000]" />}
             </div>
           </motion.div>
         ))}
