@@ -235,7 +235,7 @@ export default function TopUpPage() {
                           <Input
                             value={currentWallet.address}
                             readOnly
-                            className="font-mono text-sm bg-white/5 border-0 rounded-xl"
+                            className="font-mono text-sm bg-black border border-white/20 text-white rounded-xl"
                           />
                           <Button 
                             variant="outline" 
@@ -327,7 +327,7 @@ export default function TopUpPage() {
                 <Input
                   type="number"
                   placeholder="Custom amount"
-                  className="pl-8 h-14 rounded-xl bg-white/5 border-0 text-lg font-medium"
+                  className="pl-8 h-14 rounded-xl bg-black border border-white/20 text-white placeholder:text-white/40 text-lg font-medium"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                 />

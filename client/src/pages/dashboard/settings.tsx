@@ -139,11 +139,11 @@ export default function SettingsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div className="space-y-2">
                   <Label className="text-white/80">Display Name</Label>
-                  <Input placeholder="Enter display name" className="rounded-xl h-12 bg-white/5 border-0" />
+                  <Input placeholder="Enter display name" className="rounded-xl h-12 bg-black border border-white/20 text-white placeholder:text-white/40" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-white/80">Email (optional)</Label>
-                  <Input type="email" placeholder="For notifications only" className="rounded-xl h-12 bg-white/5 border-0" />
+                  <Input type="email" placeholder="For notifications only" className="rounded-xl h-12 bg-black border border-white/20 text-white placeholder:text-white/40" />
                 </div>
               </div>
 
@@ -188,15 +188,15 @@ export default function SettingsPage() {
               <div className="space-y-4 max-w-md">
                 <div className="space-y-2">
                   <Label className="text-white/80">Current Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-white/5 border-0" />
+                  <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-white" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-white/80">New Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-white/5 border-0" />
+                  <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-white" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-white/80">Confirm Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-white/5 border-0" />
+                  <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-white" />
                 </div>
                 <Button variant="outline" className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10">
                   Update Password

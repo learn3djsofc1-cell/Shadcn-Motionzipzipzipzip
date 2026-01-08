@@ -106,14 +106,14 @@ export default function TransactionsPage() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
               <Input
                 placeholder="Search transactions..."
-                className="pl-12 h-12 rounded-xl bg-white/5 border-0 focus:ring-2 focus:ring-[#D7FE51]/20"
+                className="pl-12 h-12 rounded-xl bg-black border border-white/20 text-white placeholder:text-white/40 focus:ring-2 focus:ring-[#D7FE51]/20"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <div className="flex gap-3">
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-white/5 border-0">
+                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-black border border-white/20 text-white">
                   <Filter className="w-4 h-4 mr-2 text-white/40" />
                   <SelectValue placeholder="Type" />
                 </SelectTrigger>
@@ -125,7 +125,7 @@ export default function TransactionsPage() {
                 </SelectContent>
               </Select>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-white/5 border-0">
+                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-black border border-white/20 text-white">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
