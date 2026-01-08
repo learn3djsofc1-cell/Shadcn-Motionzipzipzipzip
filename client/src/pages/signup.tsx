@@ -169,7 +169,7 @@ export default function SignupPage() {
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Create a strong password" 
-                            className="pl-10 pr-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
+                            className="pl-10 pr-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-password"
                             {...field} 
                           />
@@ -200,7 +200,7 @@ export default function SignupPage() {
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Confirm your password" 
-                            className="pl-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
+                            className="pl-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-confirm-password"
                             {...field} 
                           />

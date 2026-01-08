@@ -81,7 +81,7 @@ export default function LoginPage() {
                           <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
                           <Input 
                             placeholder="zk_xxxx..." 
-                            className="pl-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
+                            className="pl-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-zkid"
                             {...field} 
                           />
@@ -104,7 +104,7 @@ export default function LoginPage() {
                           <Input 
                             type={showPassword ? "text" : "password"}
                             placeholder="Enter your password" 
-                            className="pl-10 pr-10 border-gray-200 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
+                            className="pl-10 pr-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
                             data-testid="input-password"
                             {...field} 
                           />
