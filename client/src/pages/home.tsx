@@ -88,7 +88,7 @@ function TechAnimation() {
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 backdrop-blur-sm border border-[#D7FE51]/20"
+            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#000000]/20 to-[#000000]/5 backdrop-blur-sm border border-[#000000]/30"
             style={{
               left: `${15 + (i % 3) * 30}%`,
               top: `${20 + Math.floor(i / 3) * 35}%`,
