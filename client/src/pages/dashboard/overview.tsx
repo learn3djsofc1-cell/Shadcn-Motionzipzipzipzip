@@ -101,7 +101,7 @@ export default function DashboardOverview() {
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-white/80 font-medium">Welcome to NomadPay</span>
+                <span className="text-white/80 font-medium">Welcome to EtheraPay</span>
               </div>
               
               <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">

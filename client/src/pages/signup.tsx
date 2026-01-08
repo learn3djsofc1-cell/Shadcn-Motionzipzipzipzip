@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles } from "lucide-react";
 import { z } from "zod";
-import nomadPayLogo from "@assets/Frame_1171275056_1767537137073.png";
+import etheraPayLogo from "@assets/Frame_1171275056_1767537137073.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
@@ -140,8 +140,8 @@ export default function SignupPage() {
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
-            <img src={nomadPayLogo} alt="NomadPay" className="w-10 h-10 rounded-full" />
-            <span className="text-xl font-bold text-white">NomadPay</span>
+            <img src={etheraPayLogo} alt="EtheraPay" className="w-10 h-10 rounded-full" />
+            <span className="text-xl font-bold text-white">EtheraPay</span>
           </Link>
           <h1 className="text-3xl font-bold mb-2 text-white" data-testid="text-signup-title">Create Your Account</h1>
           <p className="text-white/70">Set a password and we'll generate your unique ZK ID</p>

@@ -39,7 +39,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import nomadPayLogo from "@assets/Frame_1171275056_1767537137073.png";
+import etheraPayLogo from "@assets/Frame_1171275056_1767537137073.png";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -213,13 +213,13 @@ function Navigation() {
         <div className="flex items-center justify-between gap-4 h-16 md:h-20">
           <a href="#" className="flex items-center gap-2" data-testid="link-logo">
             <img 
-              src={nomadPayLogo} 
-              alt="NomadPay" 
+              src={etheraPayLogo} 
+              alt="EtheraPay" 
               className="w-8 h-8 rounded-full"
             />
             <span className={`text-lg font-semibold transition-colors ${
               isScrolled ? "text-foreground" : "text-white"
-            }`}>NomadPay</span>
+            }`}>EtheraPay</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
@@ -511,7 +511,7 @@ function HeroSection() {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <a href="/NomadPay.apk" download="NomadPay.apk">
+              <a href="/EtheraPay.apk" download="EtheraPay.apk">
                 <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white/10 backdrop-blur-sm text-white border border-white/30 hover:bg-white/20 hover:border-white/50 transition-all" data-testid="button-download-app">
                   <Smartphone className="w-5 h-5 mr-2" />
                   Download App
@@ -585,7 +585,7 @@ function HeroSection() {
                 <div className="flex justify-between">
                   <div>
                     <div className="text-white/40 text-[10px] sm:text-xs">CARDHOLDER</div>
-                    <div className="text-white/80 text-xs sm:text-sm">NOMAD USER</div>
+                    <div className="text-white/80 text-xs sm:text-sm">ETHERA USER</div>
                   </div>
                   <div>
                     <div className="text-white/40 text-[10px] sm:text-xs">EXPIRES</div>
@@ -651,7 +651,7 @@ function AboutSection() {
               viewport={{ once: true }}
               className="inline-block text-[#8F37FF] text-sm font-semibold uppercase tracking-wider mb-4"
             >
-              Why NomadPay
+              Why EtheraPay
             </motion.span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]" data-testid="text-about-headline">
               The Future of
@@ -904,7 +904,7 @@ function PricingSection() {
     {
       name: "Free Privacy Card",
       subtitle: "No KYC required",
-      description: "Single issuance, non-reloadable. Perfect for trying out NomadPay instantly.",
+      description: "Single issuance, non-reloadable. Perfect for getting started with instant privacy.",
       fee: "0.75%",
       feeExtra: "+ $1",
       features: [
@@ -1205,7 +1205,7 @@ function FAQSection() {
       answer: "Instant issuance in under 60 seconds. Choose your amount, send crypto to our smart contract, and receive your virtual card details in an encrypted session. Add to Apple/Google Pay immediately.",
     },
     {
-      question: "Is NomadPay truly non-custodial?",
+      question: "Is EtheraPay truly non-custodial?",
       answer: "Yes. Funds remain locked in a smart contract escrow under your control until the moment of issuance. We never hold your private keys or take long-term custody. Automatic refunds trigger if issuance fails.",
     },
     {
@@ -1236,7 +1236,7 @@ function FAQSection() {
             Got Questions?
           </h2>
           <p className="text-lg text-muted-foreground">
-            Everything you need to know about NomadPay
+            Everything you need to know about EtheraPay
           </p>
         </motion.div>
 
@@ -1302,7 +1302,7 @@ function Footer() {
               <div className="w-12 h-12 bg-gradient-to-br from-[#8F37FF] to-[#6B21A8] rounded-xl flex items-center justify-center">
                 <CreditCard className="w-6 h-6 text-white" />
               </div>
-              <span className="text-2xl font-bold">NomadPay</span>
+              <span className="text-2xl font-bold">EtheraPay</span>
             </div>
             <p className="text-muted-foreground mb-6 max-w-xs">
               Non-custodial crypto-to-card service with zero-knowledge privacy guarantees.
@@ -1367,12 +1367,12 @@ function Footer() {
           <div className="bg-gradient-to-r from-[#8F37FF]/10 to-[#6B21A8]/10 rounded-2xl p-6 flex items-center justify-between border border-[#8F37FF]/10">
             <div className="flex items-center gap-4">
               <img 
-                src={nomadPayLogo} 
-                alt="NomadPay" 
+                src={etheraPayLogo} 
+                alt="EtheraPay" 
                 className="w-12 h-12 rounded-xl"
               />
               <div>
-                <span className="font-semibold block">NomadPay</span>
+                <span className="font-semibold block">EtheraPay</span>
                 <span className="text-sm text-muted-foreground">Virtual Cards</span>
               </div>
             </div>
@@ -1382,7 +1382,7 @@ function Footer() {
           </div>
           
           <a 
-            href="https://x.com/NomadPayFi" 
+            href="https://x.com/EtheraPayIO" 
             target="_blank"
             rel="noopener noreferrer"
             className="bg-gray-50 rounded-2xl p-6 flex items-center justify-between group hover:bg-[#8F37FF]/5 transition-colors border border-gray-100"
@@ -1396,7 +1396,7 @@ function Footer() {
               </div>
               <div>
                 <span className="font-semibold block">Join the community</span>
-                <span className="text-sm text-muted-foreground">@NomadPayFi</span>
+                <span className="text-sm text-muted-foreground">@EtheraPayIO</span>
               </div>
             </div>
             <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:translate-x-1 group-hover:text-[#8F37FF] transition-all" />
@@ -1405,7 +1405,7 @@ function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-gray-100">
           <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-            © 2026 NomadPay. All rights reserved.
+            © 2026 EtheraPay. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="#" className="text-sm text-muted-foreground hover:text-[#8F37FF] transition-colors">Privacy</a>

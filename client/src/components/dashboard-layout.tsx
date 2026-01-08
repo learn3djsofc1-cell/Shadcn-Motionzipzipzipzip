@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import nomadPayLogo from "@assets/Frame_1171275056_1767537137073.png";
+import etheraPayLogo from "@assets/Frame_1171275056_1767537137073.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -70,11 +70,11 @@ function DashboardSidebar() {
       <SidebarHeader className="p-4 border-b border-gray-100">
         <Link href="/" className="flex items-center gap-2" data-testid="link-dashboard-logo">
           <img 
-            src={nomadPayLogo} 
-            alt="NomadPay" 
+            src={etheraPayLogo} 
+            alt="EtheraPay" 
             className="w-8 h-8 rounded-full"
           />
-          <span className="font-semibold text-gray-900">NomadPay</span>
+          <span className="font-semibold text-gray-900">EtheraPay</span>
         </Link>
       </SidebarHeader>
 
