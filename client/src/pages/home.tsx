@@ -30,6 +30,14 @@ import {
   ShieldCheck,
   Smartphone,
   Copy,
+  Coins,
+  TrendingUp,
+  Star,
+  Check,
+  MessageCircle,
+  Mail,
+  Twitter,
+  Send,
 } from "lucide-react";
 import { useState, useEffect, useRef, ReactNode } from "react";
 import { useForm } from "react-hook-form";
@@ -454,261 +462,224 @@ function HeroParticles() {
 
 function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden">
+    <section className="relative min-h-screen bg-black overflow-hidden">
       <MovingLinesBackground />
       
-      <div className="absolute inset-0">
-        <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 8], fov: 50 }} style={{ background: "transparent" }}>
-          <ambientLight intensity={0.5} />
-          <pointLight position={[10, 10, 10]} intensity={0.8} />
-          <FloatingCard3D />
-          <HeroParticles />
-        </SafeCanvas>
-      </div>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial="initial"
-            animate="animate"
-            variants={staggerContainer}
-            className="text-left"
-          >
-            <motion.div
-              variants={fadeInUp}
-              className="inline-flex items-center gap-2 bg-black/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6"
-            >
-              <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
-              <span className="text-white/90 text-sm font-medium">Live on Solana & Ethereum</span>
-            </motion.div>
-
-            <motion.h1
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] mb-6 text-white"
-            >
-              Spend Crypto
-              <br />
-              <span className="text-[#D7FE51]">Anywhere, Instantly</span>
-            </motion.h1>
-
-            <motion.p
-              variants={fadeInUp}
-              className="text-lg md:text-xl text-white/70 leading-relaxed mb-8 max-w-lg"
-            >
-              Transform your digital assets into spendable virtual cards with complete privacy. Self-custody until you're ready to spend.
-            </motion.p>
-
-            <motion.div
-              variants={fadeInUp}
-              className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4"
-            >
-              <Link href="/signup">
-                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-[#D7FE51] text-black hover:bg-[#C4E946] shadow-2xl shadow-[#D7FE51]/20" data-testid="button-hero-cta">
-                  Create Your Card
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
-              <a href="/EtheraPay.apk" download="EtheraPay.apk">
-                <Button size="lg" className="w-full sm:w-auto text-base px-6 sm:px-8 py-6 bg-white/5 backdrop-blur-sm text-white border border-white/20 hover:bg-white/10 hover:border-[#D7FE51]/50 transition-all" data-testid="button-download-app">
-                  <Smartphone className="w-5 h-5 mr-2" />
-                  Download App
-                </Button>
-              </a>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/10"
-            >
-              <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white">$5M+</div>
-                <div className="text-xs sm:text-sm text-white/50">Total Converted</div>
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white">150+</div>
-                <div className="text-xs sm:text-sm text-white/50">Regions Supported</div>
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-bold text-white">30s</div>
-                <div className="text-xs sm:text-sm text-white/50">Average Setup</div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="mt-6 bg-black/10 backdrop-blur-sm rounded-xl p-3 border border-white/20 max-w-md"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-xs text-white/60 font-medium flex-shrink-0">CA:</span>
-                  <code className="text-xs font-mono text-white/90 truncate">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
-                </div>
-                <button 
-                  onClick={() => {
-                    navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6');
-                  }}
-                  className="p-1.5 hover:bg-black/20 rounded-lg transition-colors flex-shrink-0"
-                  title="Copy CA"
+      <div className="absolute inset-0 bg-gradient-to-b from-[#D7FE51]/5 via-transparent to-black/50" />
+      
+      <div className="relative z-10 min-h-screen flex flex-col">
+        <div className="flex-1 flex items-center">
+          <div className="w-full max-w-7xl mx-auto px-6 md:px-8 py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+              <motion.div
+                initial="initial"
+                animate="animate"
+                variants={staggerContainer}
+                className="lg:col-span-7 text-left"
+              >
+                <motion.div
+                  variants={fadeInUp}
+                  className="inline-flex items-center gap-3 bg-[#D7FE51]/10 border border-[#D7FE51]/30 rounded-full px-5 py-2.5 mb-8"
                 >
-                  <Copy className="w-3.5 h-3.5 text-white/70 hover:text-white" />
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
+                  <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
+                  <span className="text-[#D7FE51] text-sm font-semibold">Live on Solana & Ethereum</span>
+                </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="hidden sm:flex items-center justify-center mt-8 lg:mt-0"
-          >
-            <div className="relative">
-              <motion.div
-                animate={{ 
-                  rotateY: [0, 3, 0, -3, 0],
-                  rotateX: [0, 1, 0, -1, 0],
-                }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="w-56 sm:w-64 md:w-72 lg:w-80 h-36 sm:h-40 md:h-44 lg:h-48 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-xl rounded-2xl border border-white/30 p-4 sm:p-5 shadow-2xl"
-                style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
-              >
-                <div className="flex justify-between items-start mb-4 sm:mb-6">
-                  <div className="w-10 sm:w-12 h-6 sm:h-8 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded" />
-                  <div className="text-white/60 text-xs sm:text-sm font-mono">VIRTUAL</div>
-                </div>
-                <div className="text-white/80 font-mono text-sm sm:text-base md:text-lg tracking-widest mb-3 sm:mb-4">
-                  •••• •••• •••• 4242
-                </div>
-                <div className="flex justify-between">
-                  <div>
-                    <div className="text-white/40 text-[10px] sm:text-xs">CARDHOLDER</div>
-                    <div className="text-white/80 text-xs sm:text-sm">ETHERA USER</div>
-                  </div>
-                  <div>
-                    <div className="text-white/40 text-[10px] sm:text-xs">EXPIRES</div>
-                    <div className="text-white/80 text-xs sm:text-sm">12/28</div>
-                  </div>
-                </div>
+                <motion.h1
+                  variants={fadeInUp}
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] mb-8 text-white"
+                >
+                  Spend Crypto
+                  <br />
+                  <span className="text-[#D7FE51] inline-block mt-2">Anywhere.</span>
+                </motion.h1>
+
+                <motion.p
+                  variants={fadeInUp}
+                  className="text-xl md:text-2xl text-white/60 leading-relaxed mb-10 max-w-xl"
+                >
+                  Transform digital assets into virtual cards with complete privacy. Self-custody until you spend.
+                </motion.p>
+
+                <motion.div
+                  variants={fadeInUp}
+                  className="flex flex-col sm:flex-row items-start gap-4"
+                >
+                  <Link href="/signup">
+                    <Button size="lg" className="text-lg px-10 py-7 bg-[#D7FE51] text-black font-semibold hover:bg-[#C4E946] shadow-2xl shadow-[#D7FE51]/30 rounded-2xl" data-testid="button-hero-cta">
+                      Get Started
+                      <ArrowRight className="w-5 h-5 ml-2" />
+                    </Button>
+                  </Link>
+                  <a href="/EtheraPay.apk" download="EtheraPay.apk">
+                    <Button size="lg" className="text-lg px-10 py-7 bg-white/5 text-white border border-white/20 hover:bg-white/10 hover:border-[#D7FE51]/50 rounded-2xl" data-testid="button-download-app">
+                      <Smartphone className="w-5 h-5 mr-2" />
+                      Download
+                    </Button>
+                  </a>
+                </motion.div>
               </motion.div>
-              
+
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -bottom-3 -right-3 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-black/10 backdrop-blur rounded-xl border border-white/20 flex items-center justify-center"
+                initial={{ opacity: 0, x: 100, rotateY: -15 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0 }}
+                transition={{ duration: 1, delay: 0.4 }}
+                className="lg:col-span-5 hidden lg:block"
               >
-                <Zap className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
-              </motion.div>
-              
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute -top-3 -left-3 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 bg-black/10 backdrop-blur rounded-lg border border-white/20 flex items-center justify-center"
-              >
-                <Shield className="w-5 h-5 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
+                <div className="relative perspective-1000">
+                  <motion.div
+                    animate={{ rotateY: [0, 5, 0, -5, 0], rotateX: [0, 2, 0, -2, 0] }}
+                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                    className="relative"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    <div className="w-full aspect-[1.6/1] bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 backdrop-blur-xl rounded-3xl border border-[#D7FE51]/30 p-8 shadow-2xl shadow-[#D7FE51]/10">
+                      <div className="flex justify-between items-start mb-8">
+                        <div className="w-16 h-10 bg-gradient-to-r from-[#D7FE51] to-[#A8D435] rounded-lg" />
+                        <div className="text-white/40 text-sm font-mono tracking-wider">VIRTUAL</div>
+                      </div>
+                      <div className="text-white/70 font-mono text-2xl tracking-[0.3em] mb-6">
+                        •••• •••• •••• 4242
+                      </div>
+                      <div className="flex justify-between items-end">
+                        <div>
+                          <div className="text-white/30 text-xs mb-1">CARDHOLDER</div>
+                          <div className="text-white text-lg font-medium">ETHERA USER</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-white/30 text-xs mb-1">EXPIRES</div>
+                          <div className="text-white text-lg font-medium">12/28</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <motion.div
+                      animate={{ y: [0, -15, 0] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute -bottom-6 -right-6 w-20 h-20 bg-[#D7FE51] rounded-2xl flex items-center justify-center shadow-xl shadow-[#D7FE51]/30"
+                    >
+                      <Zap className="w-10 h-10 text-black" />
+                    </motion.div>
+                    
+                    <motion.div
+                      animate={{ y: [0, 15, 0] }}
+                      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                      className="absolute -top-4 -left-4 w-16 h-16 bg-white/10 backdrop-blur rounded-2xl border border-white/20 flex items-center justify-center"
+                    >
+                      <Shield className="w-8 h-8 text-[#D7FE51]" />
+                    </motion.div>
+                  </motion.div>
+                </div>
               </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
+        
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="border-t border-white/10 bg-white/[0.02]"
         >
-          <motion.div className="w-1.5 h-1.5 bg-black rounded-full" />
+          <div className="max-w-7xl mx-auto px-6 md:px-8 py-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div className="text-center md:text-left">
+                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">$5M+</div>
+                <div className="text-sm text-white/50 mt-1">Volume Processed</div>
+              </div>
+              <div className="text-center md:text-left">
+                <div className="text-3xl md:text-4xl font-bold text-white">150+</div>
+                <div className="text-sm text-white/50 mt-1">Regions Active</div>
+              </div>
+              <div className="text-center md:text-left">
+                <div className="text-3xl md:text-4xl font-bold text-white">30s</div>
+                <div className="text-sm text-white/50 mt-1">Avg. Setup</div>
+              </div>
+              <div className="text-center md:text-left flex flex-col justify-center">
+                <div className="flex items-center justify-center md:justify-start gap-2">
+                  <span className="text-xs text-white/40">CA:</span>
+                  <code className="text-xs font-mono text-white/60 truncate max-w-[180px]">9YEdvLHMuj...MSR1Qi6</code>
+                  <button 
+                    onClick={() => navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6')}
+                    className="p-1 hover:bg-white/10 rounded transition-colors"
+                  >
+                    <Copy className="w-3 h-3 text-white/40 hover:text-[#D7FE51]" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
 function AboutSection() {
+  const bentoItems = [
+    { icon: Shield, label: "Privacy First", desc: "Zero-knowledge verification", span: "col-span-2 row-span-2", size: "large" },
+    { icon: Zap, label: "Instant", desc: "30 second setup", span: "col-span-1", size: "small" },
+    { icon: Lock, label: "Self-Custody", desc: "Your keys", span: "col-span-1", size: "small" },
+    { icon: GlobeIcon, label: "Global", desc: "150+ regions", span: "col-span-1", size: "small" },
+    { icon: CreditCard, label: "Multi-Network", desc: "ETH & SOL", span: "col-span-1", size: "small" },
+  ];
+
   return (
-    <section id="features" className="py-24 md:py-40 bg-black relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#D7FE51]/5 to-transparent" />
+    <section id="features" className="py-32 md:py-48 bg-black relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D7FE51]/10 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="lg:col-span-5 lg:sticky lg:top-32"
           >
-            <motion.span 
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4"
-            >
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
               Why EtheraPay
-            </motion.span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]" data-testid="text-about-headline">
+            </span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]" data-testid="text-about-headline">
               Your Crypto,
               <br />
-              <span className="text-[#D7FE51]">Your Privacy</span>
+              <span className="text-[#D7FE51]">Your Rules</span>
             </h2>
-            <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-lg">
-              Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity or wallet history.
+            <p className="text-xl text-white/60 leading-relaxed mb-10">
+              Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity.
             </p>
             
-            <div className="grid grid-cols-2 gap-6">
-              {[
-                { icon: Shield, label: "Privacy Shield" },
-                { icon: Lock, label: "Self-Custody" },
-                { icon: Zap, label: "Lightning Fast" },
-                { icon: GlobeIcon, label: "Worldwide Access" },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex items-center gap-3 p-4 bg-[#D7FE51]/5 rounded-xl border border-[#D7FE51]/10 hover:border-[#D7FE51]/30 transition-colors"
-                >
-                  <div className="w-10 h-10 bg-[#D7FE51] rounded-lg flex items-center justify-center">
-                    <item.icon className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="font-medium">{item.label}</span>
-                </motion.div>
-              ))}
-            </div>
+            <Link href="/signup">
+              <Button size="lg" className="px-8 py-6 bg-[#D7FE51] text-black font-semibold hover:bg-[#C4E946] rounded-xl">
+                Start Now
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </Link>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            className="lg:col-span-7"
           >
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { size: "col-span-2 row-span-2", icon: Zap, delay: 0 },
-                { size: "col-span-1", icon: Shield, delay: 0.1 },
-                { size: "col-span-1", icon: Lock, delay: 0.2 },
-                { size: "col-span-1", icon: CreditCard, delay: 0.3 },
-                { size: "col-span-1", icon: Fingerprint, delay: 0.4 },
-                { size: "col-span-1", icon: RefreshCw, delay: 0.5 },
-              ].map((block, i) => (
+            <div className="grid grid-cols-2 gap-4">
+              {bentoItems.map((item, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: block.delay, duration: 0.4 }}
-                  whileHover={{ scale: 1.05, rotate: 2 }}
-                  className={`${block.size} aspect-square bg-gradient-to-br from-[#D7FE51] to-[#A8D435] rounded-2xl flex items-center justify-center cursor-pointer shadow-xl shadow-[#D7FE51]/20`}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  whileHover={{ scale: 1.02, y: -5 }}
+                  className={`${item.span} ${item.size === 'large' ? 'p-8' : 'p-6'} bg-gradient-to-br from-white/[0.08] to-white/[0.02] backdrop-blur rounded-3xl border border-white/10 hover:border-[#D7FE51]/40 transition-all cursor-pointer group`}
                 >
-                  <block.icon className={`${block.size.includes('row-span-2') ? 'w-16 h-16' : 'w-8 h-8'} text-white`} />
+                  <div className={`${item.size === 'large' ? 'w-16 h-16 mb-6' : 'w-12 h-12 mb-4'} bg-[#D7FE51] rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <item.icon className={`${item.size === 'large' ? 'w-8 h-8' : 'w-6 h-6'} text-black`} />
+                  </div>
+                  <h3 className={`${item.size === 'large' ? 'text-2xl mb-3' : 'text-lg mb-2'} font-bold text-white`}>{item.label}</h3>
+                  <p className={`${item.size === 'large' ? 'text-lg' : 'text-sm'} text-white/50`}>{item.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -721,84 +692,66 @@ function AboutSection() {
 
 function FeaturesDetailSection() {
   const features = [
-    {
-      icon: Zap,
-      title: "Rapid Card Generation",
-      description: "Generate virtual cards on-demand within seconds. Encrypted delivery ensures only you see the card details.",
-      gradient: "from-[#D7FE51] to-[#A8D435]",
-    },
-    {
-      icon: Shield,
-      title: "Cryptographic Privacy",
-      description: "Advanced cryptographic protocols verify transactions without exposing your wallet or personal information.",
-      gradient: "from-[#C4E946] to-[#8FC025]",
-    },
-    {
-      icon: Lock,
-      title: "Full Asset Control",
-      description: "Your crypto stays in secure escrow under your control. We never access your private keys or funds.",
-      gradient: "from-[#A8D435] to-[#7AAB1A]",
-    },
-    {
-      icon: Fingerprint,
-      title: "Minimal Data Sharing",
-      description: "Share only essential verification data. Prove eligibility without revealing sensitive personal documents.",
-      gradient: "from-[#D7FE51] to-[#C4E946]",
-    },
-    {
-      icon: CreditCard,
-      title: "Digital Wallet Ready",
-      description: "Instantly add cards to Apple Pay or Google Pay. Accepted at millions of merchants globally.",
-      gradient: "from-[#C4E946] to-[#A8D435]",
-    },
-    {
-      icon: RefreshCw,
-      title: "Guaranteed Protection",
-      description: "Automatic safeguards ensure your funds are returned if any issue occurs. Complete peace of mind.",
-      gradient: "from-[#A8D435] to-[#D7FE51]",
-    },
+    { icon: Zap, title: "Rapid Card Generation", description: "Generate virtual cards on-demand within seconds. Encrypted delivery ensures only you see the card details.", size: "large" },
+    { icon: Shield, title: "Cryptographic Privacy", description: "Advanced protocols verify transactions without exposing your wallet.", size: "small" },
+    { icon: Lock, title: "Full Asset Control", description: "Your crypto stays in secure escrow under your control.", size: "small" },
+    { icon: Fingerprint, title: "Minimal Data Sharing", description: "Share only essential verification data. Prove eligibility without revealing documents.", size: "medium" },
+    { icon: CreditCard, title: "Digital Wallet Ready", description: "Instantly add cards to Apple Pay or Google Pay.", size: "medium" },
+    { icon: RefreshCw, title: "Guaranteed Protection", description: "Automatic safeguards ensure your funds are returned if any issue occurs.", size: "small" },
   ];
 
   return (
-    <section className="py-24 md:py-40 bg-gradient-to-b from-black to-[#0a0a0a]">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
+    <section className="py-32 md:py-48 bg-[#050505] relative">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
+      
+      <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-16"
         >
-          <span className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">Capabilities</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Powerful Features
-          </h2>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto">
-            Designed for users who demand both convenience and complete control over their digital assets
+          <div>
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+              Capabilities
+            </span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+              Built for <span className="text-[#D7FE51]">Power Users</span>
+            </h2>
+          </div>
+          <p className="text-lg text-white/50 max-w-md">
+            Every feature designed for convenience and complete control over your digital assets
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {features.map((feature, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ y: -8, transition: { duration: 0.2 } }}
-              className="group relative bg-black rounded-2xl p-8 border border-white/10 shadow-sm hover:shadow-2xl hover:shadow-[#D7FE51]/10 transition-all duration-300"
+              transition={{ delay: index * 0.08, duration: 0.5 }}
+              whileHover={{ y: -10, scale: 1.02 }}
+              className={`group relative rounded-3xl overflow-hidden ${feature.size === 'large' ? 'md:col-span-2 lg:col-span-1 lg:row-span-2' : ''} ${feature.size === 'medium' ? 'lg:col-span-1' : ''}`}
               data-testid={`card-feature-${index}`}
             >
-              <div className={`w-14 h-14 bg-gradient-to-br ${feature.gradient} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <feature.icon className="w-7 h-7 text-white" />
+              <div className={`${feature.size === 'large' ? 'p-10 h-full min-h-[320px]' : 'p-8'} bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#D7FE51]/30 rounded-3xl transition-all duration-300 h-full flex flex-col`}>
+                <div className="w-14 h-14 bg-[#D7FE51] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                  <feature.icon className="w-7 h-7 text-black" />
+                </div>
+                <h3 className={`${feature.size === 'large' ? 'text-2xl' : 'text-xl'} font-bold mb-4 text-white`} data-testid={`text-feature-title-${index}`}>
+                  {feature.title}
+                </h3>
+                <p className="text-white/50 leading-relaxed flex-1" data-testid={`text-feature-desc-${index}`}>
+                  {feature.description}
+                </p>
+                <div className="mt-6 flex items-center gap-2 text-[#D7FE51] opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-sm font-medium">Learn more</span>
+                  <ArrowRight className="w-4 h-4" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-3" data-testid={`text-feature-title-${index}`}>
-                {feature.title}
-              </h3>
-              <p className="text-white/60 leading-relaxed" data-testid={`text-feature-desc-${index}`}>
-                {feature.description}
-              </p>
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D7FE51] to-[#A8D435] rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.div>
           ))}
         </div>
@@ -809,66 +762,69 @@ function FeaturesDetailSection() {
 
 function StatsSection() {
   const steps = [
-    { num: 1, title: "Set your amount", desc: "From $10 to $10,000 per card." },
-    { num: 2, title: "Pick your asset", desc: "ETH, SOL, or stablecoins." },
-    { num: 3, title: "Secure deposit", desc: "Funds safely held until ready." },
-    { num: 4, title: "Privacy verified", desc: "Cryptographic proof validates." },
-    { num: 5, title: "Card activated", desc: "Ready for digital wallets." },
+    { num: 1, title: "Choose Amount", desc: "$10 to $10,000", icon: CreditCard },
+    { num: 2, title: "Select Asset", desc: "ETH, SOL, USDC", icon: Coins },
+    { num: 3, title: "Secure Deposit", desc: "Self-custody escrow", icon: Lock },
+    { num: 4, title: "Verify Privacy", desc: "ZK proof validation", icon: Shield },
+    { num: 5, title: "Card Ready", desc: "Instant activation", icon: Zap },
   ];
 
   return (
-    <section id="how-it-works" className="py-24 md:py-40 bg-[#D7FE51] relative overflow-hidden" style={{ color: '#000' }}>
-      <div className="absolute inset-0 opacity-10">
-        <SafeCanvas fallback={<div />} camera={{ position: [0, 0, 10], fov: 50 }} style={{ background: "transparent" }}>
-          <MovingGridLines />
-        </SafeCanvas>
-      </div>
+    <section id="how-it-works" className="py-32 md:py-48 bg-black relative overflow-hidden">
+      <div className="absolute inset-0 bg-[#D7FE51]" />
+      <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.03)_25%,rgba(0,0,0,0.03)_50%,transparent_50%,transparent_75%,rgba(0,0,0,0.03)_75%)] bg-[length:60px_60px]" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <span className="inline-block text-black/60 text-sm font-semibold uppercase tracking-wider mb-4">The Process</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black mb-4">
-            Quick & Easy Setup
+          <span className="inline-flex items-center gap-2 text-black/60 text-sm font-semibold uppercase tracking-wider mb-6">
+            <div className="w-8 h-[2px] bg-black/40" />
+            The Process
+            <div className="w-8 h-[2px] bg-black/40" />
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-black mb-6">
+            From Crypto to Card
           </h2>
-          <p className="text-lg text-black/70 max-w-2xl mx-auto">
-            From digital assets to ready-to-spend card in moments
+          <p className="text-xl text-black/60 max-w-2xl mx-auto">
+            Five simple steps to financial freedom
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-16">
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="relative"
-            >
-              <div className="bg-black/10 backdrop-blur-sm rounded-2xl p-6 border border-black/20 hover:bg-black/20 transition-colors h-full">
-                <div className="w-10 h-10 bg-black text-[#D7FE51] rounded-full flex items-center justify-center text-lg font-bold mb-4">
-                  {step.num}
+        <div className="relative mb-20">
+          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-1 bg-black/20 -translate-y-1/2" />
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {steps.map((step, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -10, scale: 1.02 }}
+                className="relative group"
+              >
+                <div className="bg-black rounded-3xl p-6 text-center transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-black/30 h-full">
+                  <div className="w-16 h-16 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                    <step.icon className="w-8 h-8 text-black" />
+                  </div>
+                  <div className="text-[#D7FE51] text-sm font-bold mb-2">Step {step.num}</div>
+                  <h4 className="text-white text-lg font-bold mb-2">{step.title}</h4>
+                  <p className="text-white/50 text-sm">{step.desc}</p>
                 </div>
-                <h4 className="text-black font-semibold mb-2">{step.title}</h4>
-                <p className="text-black/60 text-sm">{step.desc}</p>
-              </div>
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-1/2 -right-2 w-4 h-0.5 bg-black/40" />
-              )}
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { value: "30s", label: "Card Setup", icon: Zap },
-            { value: "150+", label: "Regions", icon: GlobeIcon },
-            { value: "$750", label: "Quick Start Limit", icon: Shield },
+            { value: "30", suffix: "s", label: "Average Setup Time", icon: Zap },
+            { value: "150", suffix: "+", label: "Active Regions", icon: GlobeIcon },
+            { value: "$10K", suffix: "", label: "Maximum Card Limit", icon: TrendingUp },
           ].map((stat, index) => (
             <motion.div
               key={index}
@@ -876,16 +832,18 @@ function StatsSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-black rounded-2xl p-8 text-center shadow-2xl shadow-black/20"
+              whileHover={{ scale: 1.03 }}
+              className="bg-black/80 backdrop-blur rounded-3xl p-8 text-center border border-black/50"
               data-testid={`stat-${index}`}
             >
-              <div className="w-16 h-16 bg-[#D7FE51]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <stat.icon className="w-8 h-8 text-[#D7FE51]" />
+              <div className="w-14 h-14 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-5">
+                <stat.icon className="w-7 h-7 text-black" />
               </div>
-              <div className="text-4xl md:text-5xl font-bold text-[#D7FE51] mb-2" data-testid={`text-stat-value-${index}`}>
-                {stat.value}
+              <div className="flex items-baseline justify-center gap-1 mb-2">
+                <span className="text-5xl md:text-6xl font-bold text-white" data-testid={`text-stat-value-${index}`}>{stat.value}</span>
+                <span className="text-3xl font-bold text-[#D7FE51]">{stat.suffix}</span>
               </div>
-              <div className="text-white/60 font-medium" data-testid={`text-stat-label-${index}`}>
+              <div className="text-white/50 font-medium" data-testid={`text-stat-label-${index}`}>
                 {stat.label}
               </div>
             </motion.div>
@@ -899,174 +857,143 @@ function StatsSection() {
 function PricingSection() {
   const tiers = [
     {
-      name: "Starter Card",
-      subtitle: "Quick access",
-      description: "Get started instantly with basic verification. Perfect for first-time users.",
+      name: "Starter",
       fee: "0.65%",
       feeExtra: "+ $1.50",
-      features: [
-        { text: "Up to $750 limit", included: true },
-        { text: "Minimal verification", included: true },
-        { text: "Single-use card", included: true },
-        { text: "Digital wallet support", included: true },
-        { text: "Priority support", included: false },
-      ],
+      limit: "$750",
+      features: ["Minimal verification", "Single-use card", "Digital wallet ready", "Standard support"],
       highlighted: false,
-      badge: null,
     },
     {
-      name: "Premium Card",
-      subtitle: "Enhanced access",
-      description: "Unlock higher limits with streamlined verification. Ideal for regular users.",
+      name: "Premium",
       fee: "0.35%",
       feeExtra: "+ $2.50",
-      features: [
-        { text: "Up to $7,500 limit", included: true },
-        { text: "Standard verification", included: true },
-        { text: "Multiple cards", included: true },
-        { text: "Digital wallet support", included: true },
-        { text: "Priority support", included: true },
-      ],
+      limit: "$7,500",
+      features: ["Standard verification", "Multiple cards", "Priority support", "Lower fees"],
       highlighted: true,
-      badge: "Recommended",
+      badge: "Most Popular",
     },
     {
       name: "Enterprise",
-      subtitle: "Full access",
-      description: "Maximum limits with complete onboarding. Built for businesses and power users.",
       fee: "Custom",
-      feeExtra: "rates",
-      features: [
-        { text: "Unlimited limits", included: true },
-        { text: "Full verification", included: true },
-        { text: "Rechargeable cards", included: true },
-        { text: "API integration", included: true },
-        { text: "Account manager", included: true },
-      ],
+      feeExtra: "",
+      limit: "Unlimited",
+      features: ["Full verification", "Rechargeable cards", "API access", "Dedicated manager"],
       highlighted: false,
-      badge: null,
     },
   ];
 
   return (
-    <section id="pricing" className="py-24 md:py-40 bg-black relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#D7FE51]/5 via-transparent to-black/0" />
+    <section id="pricing" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
       
-      <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
+      <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
+          className="text-center mb-20"
         >
-          <span className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">Plans</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Simple, Fair Pricing
+          <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+            <div className="w-8 h-[2px] bg-[#D7FE51]" />
+            Pricing
+            <div className="w-8 h-[2px] bg-[#D7FE51]" />
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+            Pay Only When You <span className="text-[#D7FE51]">Convert</span>
           </h2>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto">
-            Clear fees with no surprises. You only pay when you generate a card.
+          <p className="text-xl text-white/50 max-w-2xl mx-auto">
+            No subscriptions. No hidden fees. Simple per-card pricing.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {tiers.map((tier, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -8, transition: { duration: 0.2 } }}
+              whileHover={{ y: -10, scale: tier.highlighted ? 1.02 : 1.03 }}
               className={`relative rounded-3xl overflow-hidden ${
                 tier.highlighted 
-                  ? "bg-gradient-to-br from-[#D7FE51] to-[#A8D435] text-white shadow-2xl shadow-[#D7FE51]/30 scale-105" 
-                  : "bg-black border border-gray-200 hover:border-[#D7FE51]/30 hover:shadow-xl"
+                  ? "bg-[#D7FE51] md:scale-105 md:-my-4 shadow-2xl shadow-[#D7FE51]/20" 
+                  : "bg-gradient-to-br from-white/[0.08] to-white/[0.02] border border-white/10"
               }`}
-              data-testid={`card-pricing-${tier.name.toLowerCase().replace(/\s/g, '-')}`}
+              data-testid={`card-pricing-${tier.name.toLowerCase()}`}
             >
               {tier.badge && (
-                <div className="absolute top-0 right-0 bg-black text-[#D7FE51] text-xs font-bold px-4 py-2 rounded-bl-xl">
-                  {tier.badge}
+                <div className="absolute top-4 right-4">
+                  <span className="bg-black text-[#D7FE51] text-xs font-bold px-3 py-1.5 rounded-full">
+                    {tier.badge}
+                  </span>
                 </div>
               )}
 
-              <div className="p-8">
-                <div className="mb-8">
-                  <h3 className="text-2xl font-bold mb-2" data-testid={`text-pricing-name-${tier.name.toLowerCase().replace(/\s/g, '-')}`}>
-                    {tier.name}
-                  </h3>
-                  <p className={`text-sm mb-4 ${tier.highlighted ? "text-white/70" : "text-white/60"}`}>
-                    {tier.subtitle}
-                  </p>
-                </div>
-
-                <div className="mb-8">
+              <div className={`p-8 ${tier.highlighted ? 'pt-12' : ''}`}>
+                <h3 className={`text-2xl font-bold mb-6 ${tier.highlighted ? 'text-black' : 'text-white'}`}>
+                  {tier.name}
+                </h3>
+                
+                <div className="mb-6">
                   <div className="flex items-baseline gap-1">
-                    <span className="text-5xl font-bold" data-testid={`text-pricing-fee-${tier.name.toLowerCase().replace(/\s/g, '-')}`}>
+                    <span className={`text-5xl font-bold ${tier.highlighted ? 'text-black' : 'text-white'}`}>
                       {tier.fee}
                     </span>
-                    <span className={`text-lg ${tier.highlighted ? "text-white/60" : "text-white/60"}`}>
-                      {tier.feeExtra}
-                    </span>
+                    {tier.feeExtra && (
+                      <span className={`text-lg ${tier.highlighted ? 'text-black/60' : 'text-white/50'}`}>
+                        {tier.feeExtra}
+                      </span>
+                    )}
                   </div>
-                  <p className={`text-sm mt-2 ${tier.highlighted ? "text-white/60" : "text-white/60"}`}>
-                    per card issuance
+                  <p className={`text-sm mt-2 ${tier.highlighted ? 'text-black/60' : 'text-white/40'}`}>
+                    per card • up to {tier.limit}
                   </p>
                 </div>
 
-                <div className="space-y-4 mb-8">
-                  {tier.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="flex items-center gap-3">
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
-                        feature.included 
-                          ? tier.highlighted ? "bg-black/20" : "bg-[#D7FE51]/10"
-                          : "bg-white/10"
-                      }`}>
-                        {feature.included ? (
-                          <svg className={`w-3.5 h-3.5 ${tier.highlighted ? "text-white" : "text-[#D7FE51]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        ) : (
-                          <svg className="w-3 h-3 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className={`text-sm ${
-                        feature.included 
-                          ? tier.highlighted ? "text-white" : "text-foreground"
-                          : "text-white/60"
-                      }`}>
-                        {feature.text}
+                <div className="space-y-3 mb-8">
+                  {tier.features.map((feature, i) => (
+                    <div key={i} className="flex items-center gap-3">
+                      <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? 'text-black' : 'text-[#D7FE51]'}`} />
+                      <span className={`text-sm ${tier.highlighted ? 'text-black/80' : 'text-white/70'}`}>
+                        {feature}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <Button 
-                  size="lg"
-                  className={`w-full py-6 rounded-xl ${tier.highlighted ? "bg-black text-[#D7FE51] hover:bg-black/90" : "bg-[#D7FE51] text-white hover:bg-[#C4E946]"}`}
-                  data-testid={`button-pricing-${tier.name.toLowerCase().replace(/\s/g, '-')}`}
-                >
-                  Get Started
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
+                <Link href="/signup">
+                  <Button 
+                    size="lg"
+                    className={`w-full py-6 rounded-2xl font-semibold ${
+                      tier.highlighted 
+                        ? "bg-black text-[#D7FE51] hover:bg-black/90" 
+                        : "bg-[#D7FE51] text-black hover:bg-[#C4E946]"
+                    }`}
+                  >
+                    Get Started
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
             </motion.div>
           ))}
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-16 text-center"
+          className="mt-16 flex justify-center"
         >
-          <div className="inline-flex items-center gap-3 bg-[#D7FE51]/5 rounded-full px-6 py-3 border border-[#D7FE51]/10">
-            <span className="text-white/60">Example:</span>
-            <span className="font-medium">$100 card = $100 × 0.65% + $1.50 = </span>
-            <span className="font-bold text-[#D7FE51]">$2.15</span>
+          <div className="bg-white/5 backdrop-blur rounded-2xl px-8 py-4 border border-white/10 inline-flex items-center gap-4 flex-wrap justify-center">
+            <span className="text-white/50">Example:</span>
+            <span className="text-white">$100 card</span>
+            <span className="text-white/30">→</span>
+            <span className="text-white">$100 × 0.65% + $1.50</span>
+            <span className="text-white/30">=</span>
+            <span className="text-[#D7FE51] font-bold text-lg">$2.15 total</span>
           </div>
         </motion.div>
       </div>
@@ -1075,119 +1002,86 @@ function PricingSection() {
 }
 
 function PrivacySection() {
-  const [activeFeature, setActiveFeature] = useState<string | null>(null);
-
   const privacyFeatures = [
-    {
-      id: "instant-issuance",
-      name: "Rapid Generation (~30s)",
-      description: "Virtual cards created in approximately 30 seconds. Deposit crypto securely, receive encrypted details instantly. Ready for Apple Pay and Google Pay immediately.",
-      icons: [
-        { icon: Zap, color: "#D7FE51", bg: "#1A2600" },
-        { icon: CreditCard, color: "#D7FE51", bg: "#1A2600" },
-        { icon: Timer, color: "#D7FE51", bg: "#1A2600" },
-        { icon: Smartphone, color: "#D7FE51", bg: "#1A2600" },
-      ],
-    },
-    {
-      id: "zero-knowledge",
-      name: "Cryptographic Verification",
-      description: "Advanced cryptographic protocols verify your deposit is valid without exposing wallet addresses or identity. Transparent and auditable for complete trust.",
-      icons: [
-        { icon: ShieldCheck, color: "#D7FE51", bg: "#1A2600" },
-        { icon: Lock, color: "#D7FE51", bg: "#1A2600" },
-        { icon: Shield, color: "#D7FE51", bg: "#1A2600" },
-        { icon: FileCheck, color: "#D7FE51", bg: "#1A2600" },
-      ],
-    },
-    {
-      id: "non-custodial",
-      name: "Self-Custody Architecture",
-      description: "Assets remain in secure escrow under your control until activation. We never access your private keys. Automatic refunds if anything fails. Your funds, your control.",
-      icons: [
-        { icon: Wallet, color: "#D7FE51", bg: "#1A2600" },
-        { icon: KeyRound, color: "#D7FE51", bg: "#1A2600" },
-        { icon: RefreshCw, color: "#D7FE51", bg: "#1A2600" },
-        { icon: Lock, color: "#D7FE51", bg: "#1A2600" },
-      ],
-    },
+    { icon: Zap, title: "Instant Generation", desc: "Cards ready in ~30 seconds" },
+    { icon: Shield, title: "ZK Verification", desc: "Privacy-preserving proofs" },
+    { icon: Lock, title: "Self-Custody", desc: "You control your keys" },
+    { icon: RefreshCw, title: "Auto Refunds", desc: "Guaranteed protection" },
+    { icon: Smartphone, title: "Digital Wallets", desc: "Apple Pay & Google Pay" },
+    { icon: GlobeIcon, title: "Global Access", desc: "150+ regions supported" },
   ];
 
-  const activePrivacy = privacyFeatures.find((f) => f.id === activeFeature);
-
   return (
-    <section id="privacy" className="py-20 md:py-32 bg-background relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section id="privacy" className="py-32 md:py-48 bg-black relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#D7FE51]/5 via-transparent to-transparent" />
+      
+      <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-sm text-white/60 mb-4">Our Technology</p>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Complete<br />
-              <span className="text-[#D7FE51]">Control.</span>
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+              Technology
+            </span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]">
+              Privacy By
+              <br />
+              <span className="text-[#D7FE51]">Design</span>
             </h2>
-            <p className="text-lg text-white/60 mb-8 max-w-md">
-              Maintain full control of your assets until you're ready to spend. Generate virtual cards for worldwide transactions in moments. Click to explore.
+            <p className="text-xl text-white/50 leading-relaxed mb-10 max-w-lg">
+              Advanced cryptographic protocols protect your identity while enabling seamless spending worldwide.
             </p>
             
-            <div className="space-y-3 mb-8">
-              {privacyFeatures.map((feature) => (
-                <button
-                  key={feature.id}
-                  className={`w-full text-left p-4 rounded-md border transition-all duration-200 ${
-                    activeFeature === feature.id
-                      ? "bg-[#D7FE51] text-white border-[#D7FE51]"
-                      : "bg-black border-border hover:border-[#D7FE51]/50"
-                  }`}
-                  onClick={() => setActiveFeature(activeFeature === feature.id ? null : feature.id)}
-                  data-testid={`button-feature-${feature.id}`}
+            <div className="grid grid-cols-2 gap-4">
+              {privacyFeatures.map((feature, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="flex items-start gap-4 p-4 bg-white/[0.03] rounded-2xl border border-white/5 hover:border-[#D7FE51]/20 transition-colors group"
                 >
-                  <div className="flex items-center gap-3">
-                    <Plus className={`w-5 h-5 transition-transform ${activeFeature === feature.id ? "rotate-45" : ""}`} />
-                    <span className="font-medium">{feature.name}</span>
+                  <div className="w-10 h-10 bg-[#D7FE51] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <feature.icon className="w-5 h-5 text-black" />
                   </div>
-                </button>
+                  <div>
+                    <h4 className="font-semibold text-white text-sm mb-1">{feature.title}</h4>
+                    <p className="text-xs text-white/40">{feature.desc}</p>
+                  </div>
+                </motion.div>
               ))}
             </div>
-
-            {activePrivacy && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-black p-6 rounded-md border border-border"
-              >
-                <p className="text-white/60 mb-4">{activePrivacy.description}</p>
-                <div className="grid grid-cols-4 gap-2">
-                  {activePrivacy.icons.map((item, idx) => {
-                    const IconComponent = item.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="aspect-square flex items-center justify-center rounded-md"
-                        style={{ backgroundColor: item.bg }}
-                        data-testid={`icon-privacy-${activePrivacy.id}-${idx}`}
-                      >
-                        <IconComponent className="w-6 h-6" style={{ color: item.color }} strokeWidth={2} />
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            )}
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative h-[350px] md:h-[500px] flex items-center justify-center"
+            className="relative"
           >
-            <div className="w-full h-full" data-testid="tech-animation">
+            <div className="aspect-square max-w-lg mx-auto">
               <TechAnimation />
             </div>
+            
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity }}
+              className="absolute -top-4 -right-4 bg-[#D7FE51] rounded-2xl p-4 shadow-xl shadow-[#D7FE51]/20"
+            >
+              <ShieldCheck className="w-8 h-8 text-black" />
+            </motion.div>
+            
+            <motion.div
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 5, repeat: Infinity, delay: 0.5 }}
+              className="absolute -bottom-4 -left-4 bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/20"
+            >
+              <Lock className="w-8 h-8 text-[#D7FE51]" />
+            </motion.div>
           </motion.div>
         </div>
       </div>
@@ -1197,218 +1091,171 @@ function PrivacySection() {
 
 function FAQSection() {
   const faqs = [
-    {
-      question: "How quickly can I start spending?",
-      answer: "Card generation takes about 30 seconds. Select your amount, deposit crypto securely, and receive your encrypted card details instantly. Add to your digital wallet right away.",
-    },
-    {
-      question: "Do you ever hold my crypto?",
-      answer: "No. Your assets remain in secure escrow under your control until card activation. We never access your private keys. If anything fails, automatic refund mechanisms activate immediately.",
-    },
-    {
-      question: "How does the privacy protection work?",
-      answer: "We use cryptographic verification to confirm your deposit without exposing wallet addresses or personal data. All protocols are transparent and verifiable for complete trust.",
-    },
-    {
-      question: "What are the spending limits?",
-      answer: "Starter cards allow up to $750 with minimal verification. Premium tier extends to $7,500 with standard verification. Enterprise users get custom unlimited access.",
-    },
-    {
-      question: "Which digital assets can I use?",
-      answer: "We support ETH, SOL, USDC and other major tokens across multiple chains. Simple deposit flow for smaller amounts, with optional wallet connection for advanced features.",
-    },
+    { q: "How fast can I get a card?", a: "About 30 seconds. Select amount, deposit crypto, receive encrypted card details instantly." },
+    { q: "Do you hold my crypto?", a: "Never. Assets stay in secure escrow under your control until card activation. Automatic refunds if anything fails." },
+    { q: "How does privacy work?", a: "ZK proofs verify your deposit without exposing wallet addresses or identity. Transparent and auditable." },
+    { q: "What are the limits?", a: "Starter: $750, Premium: $7,500, Enterprise: Custom unlimited. Higher tiers require more verification." },
+    { q: "Which crypto is supported?", a: "ETH, SOL, USDC and major tokens across multiple chains. Simple deposit for all amounts." },
   ];
 
   return (
-    <section id="faq" className="py-24 md:py-40 bg-gradient-to-b from-[#0a0a0a] to-black">
-      <div className="max-w-4xl mx-auto px-6 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">Questions</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            Common Questions
-          </h2>
-          <p className="text-lg text-white/60">
-            Find answers to frequently asked questions about our service
-          </p>
-        </motion.div>
+    <section id="faq" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
+      
+      <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-4"
+          >
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+              FAQ
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+              Got <span className="text-[#D7FE51]">Questions?</span>
+            </h2>
+            <p className="text-lg text-white/50 mb-8">
+              Everything you need to know about EtheraPay
+            </p>
+            
+            <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.02] rounded-3xl p-6 border border-white/10">
+              <MessageCircle className="w-10 h-10 text-[#D7FE51] mb-4" />
+              <h4 className="font-bold text-white mb-2">Still have questions?</h4>
+              <p className="text-sm text-white/50 mb-4">Our team is here to help you get started</p>
+              <a href="https://x.com/EtheraPayIO" target="_blank" rel="noopener noreferrer">
+                <Button size="sm" className="bg-[#D7FE51] text-black hover:bg-[#C4E946] rounded-xl">
+                  Contact Us
+                </Button>
+              </a>
+            </div>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <AccordionItem
-                  value={`item-${index}`}
-                  className="border-none bg-black rounded-2xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden"
+          <div className="lg:col-span-8">
+            <Accordion type="single" collapsible className="space-y-4">
+              {faqs.map((faq, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.08 }}
                 >
-                  <AccordionTrigger className="text-left hover:no-underline px-8 py-6 [&[data-state=open]>div]:bg-[#D7FE51] [&[data-state=open]>div]:text-white" data-testid={`accordion-faq-${index}`}>
-                    <div className="flex items-center gap-4 flex-1">
-                      <div className="w-10 h-10 bg-[#D7FE51]/10 rounded-xl flex items-center justify-center text-[#D7FE51] font-bold flex-shrink-0 transition-colors">
-                        {index + 1}
+                  <AccordionItem
+                    value={`item-${index}`}
+                    className="border-none bg-gradient-to-br from-white/[0.06] to-white/[0.02] rounded-2xl overflow-hidden"
+                  >
+                    <AccordionTrigger className="text-left hover:no-underline px-6 py-5 [&[data-state=open]]:bg-[#D7FE51]/10" data-testid={`accordion-faq-${index}`}>
+                      <div className="flex items-center gap-4 flex-1">
+                        <span className="text-[#D7FE51] font-bold text-lg">0{index + 1}</span>
+                        <span className="font-semibold text-white">{faq.q}</span>
                       </div>
-                      <span className="font-semibold text-lg">{faq.question}</span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="text-white/60 px-8 pb-6 pl-[4.5rem] leading-relaxed text-base">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
-        </motion.div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-white/60 px-6 pb-5 pl-16 leading-relaxed">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                </motion.div>
+              ))}
+            </Accordion>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
 function Footer() {
-  const footerLinks = {
-    Products: ["Free Privacy Card", "Pro Card", "Business API", "Documentation"],
-    About: ["Company", "Careers", "Brand Kit"],
-    Learn: ["How It Works", "ZK Proofs", "Blog", "FAQs"],
-    Legal: ["Privacy Policy", "Terms of Use", "Cookie Settings"],
-  };
-
   return (
-    <footer className="pt-20 pb-8 bg-black border-t border-white/10">
+    <footer className="bg-black border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="md:col-span-4"
-          >
+        <div className="py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-[#D7FE51] to-[#A8D435] rounded-xl flex items-center justify-center">
-                <CreditCard className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-2xl font-bold">EtheraPay</span>
+              <img src={etheraPayLogo} alt="EtheraPay" className="w-12 h-12 rounded-xl" />
+              <span className="text-2xl font-bold text-white">EtheraPay</span>
             </div>
-            <p className="text-white/60 mb-6 max-w-xs">
-              Convert digital assets to spendable virtual cards with advanced privacy protection.
+            <p className="text-white/50 mb-6 max-w-sm">
+              Convert digital assets to spendable virtual cards with complete privacy. Self-custody until you spend.
             </p>
-            <div className="flex items-center gap-2 text-sm bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full inline-flex mb-4">
-              <div className="w-2 h-2 rounded-full bg-[#D7FE51] animate-pulse"></div>
-              <span>All systems operational</span>
+            
+            <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full text-sm mb-6">
+              <div className="w-2 h-2 rounded-full bg-[#D7FE51] animate-pulse" />
+              All systems operational
             </div>
-            <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-              <div className="text-xs text-white/60 mb-1 font-medium">Contract Address (CA)</div>
+            
+            <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
+              <div className="text-xs text-white/40 mb-2">Contract Address</div>
               <div className="flex items-center gap-2">
-                <code className="text-xs font-mono text-[#D7FE51] break-all flex-1">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
+                <code className="text-sm font-mono text-[#D7FE51] truncate flex-1">9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6</code>
                 <button 
-                  onClick={() => {
-                    navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6');
-                  }}
-                  className="p-1.5 hover:bg-[#D7FE51]/10 rounded-lg transition-colors flex-shrink-0"
-                  title="Copy CA"
+                  onClick={() => navigator.clipboard.writeText('9YEdvLHMujfQaroJ1d3h28pPmn21aSxVTrjgqMSR1Qi6')}
+                  className="p-2 hover:bg-white/10 rounded-lg transition-colors"
                 >
-                  <Copy className="w-3.5 h-3.5 text-white/60 hover:text-[#D7FE51]" />
+                  <Copy className="w-4 h-4 text-white/50 hover:text-[#D7FE51]" />
                 </button>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <div className="md:col-span-8">
+          <div className="lg:col-span-7">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {Object.entries(footerLinks).map(([category, links], catIndex) => (
-                <motion.div 
-                  key={category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: catIndex * 0.1 }}
-                >
-                  <h4 className="font-semibold mb-4 text-sm text-foreground">{category}</h4>
-                  <ul className="space-y-3">
-                    {links.map((link) => (
-                      <li key={link}>
-                        <a 
-                          href="#" 
-                          className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors"
-                          data-testid={`link-footer-${category.toLowerCase()}-${link.toLowerCase().replace(/\s+/g, '-')}`}
-                        >
-                          {link}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
+              <div>
+                <h4 className="font-semibold text-white mb-4">Product</h4>
+                <ul className="space-y-3">
+                  {["Starter Card", "Premium Card", "Enterprise", "API Docs"].map(link => (
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-white mb-4">Company</h4>
+                <ul className="space-y-3">
+                  {["About", "Careers", "Blog", "Press Kit"].map(link => (
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-white mb-4">Resources</h4>
+                <ul className="space-y-3">
+                  {["How It Works", "ZK Technology", "Security", "FAQ"].map(link => (
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-white mb-4">Legal</h4>
+                <ul className="space-y-3">
+                  {["Privacy", "Terms", "Cookies", "Compliance"].map(link => (
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12"
-        >
-          <div className="bg-gradient-to-r from-[#D7FE51]/10 to-[#A8D435]/10 rounded-2xl p-6 flex items-center justify-between border border-[#D7FE51]/10">
-            <div className="flex items-center gap-4">
-              <img 
-                src={etheraPayLogo} 
-                alt="EtheraPay" 
-                className="w-12 h-12 rounded-xl"
-              />
-              <div>
-                <span className="font-semibold block">EtheraPay</span>
-                <span className="text-sm text-white/60">Virtual Cards</span>
-              </div>
-            </div>
-            <div className="w-20 h-12 bg-gradient-to-r from-[#D7FE51] to-[#A8D435] rounded-lg flex items-center justify-center">
-              <CreditCard className="w-6 h-6 text-white" />
-            </div>
+        <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <a href="https://x.com/EtheraPayIO" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#D7FE51]/10 transition-colors group">
+              <svg className="w-5 h-5 text-white/50 group-hover:text-[#D7FE51]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#D7FE51]/10 transition-colors group">
+              <Send className="w-5 h-5 text-white/50 group-hover:text-[#D7FE51]" />
+            </a>
+            <a href="#" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#D7FE51]/10 transition-colors group">
+              <Mail className="w-5 h-5 text-white/50 group-hover:text-[#D7FE51]" />
+            </a>
           </div>
           
-          <a 
-            href="https://x.com/EtheraPayIO" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white/5 rounded-2xl p-6 flex items-center justify-between group hover:bg-[#D7FE51]/5 transition-colors border border-white/10"
-            data-testid="link-join-community"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-              </div>
-              <div>
-                <span className="font-semibold block">Join the community</span>
-                <span className="text-sm text-white/60">@EtheraPayIO</span>
-              </div>
-            </div>
-            <ArrowRight className="w-5 h-5 text-white/60 group-hover:translate-x-1 group-hover:text-[#D7FE51] transition-all" />
-          </a>
-        </motion.div>
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10">
-          <p className="text-sm text-white/60" data-testid="text-copyright">
+          <p className="text-sm text-white/40">
             © 2026 EtheraPay. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors">Privacy</a>
-            <a href="#" className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors">Terms</a>
-            <a href="#" className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors">Cookies</a>
-          </div>
         </div>
       </div>
     </footer>
