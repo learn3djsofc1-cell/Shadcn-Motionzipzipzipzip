@@ -811,7 +811,7 @@ function StatsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { value: "30", suffix: "s", label: "Average Setup Time", icon: Zap },
-            { value: "150", suffix: "+", label: "Active Regions", icon: GlobeIcon },
+            { value: "8", suffix: "", label: "Active Regions", icon: GlobeIcon },
             { value: "$10K", suffix: "", label: "Maximum Card Limit", icon: TrendingUp },
           ].map((stat, index) => (
             <motion.div
