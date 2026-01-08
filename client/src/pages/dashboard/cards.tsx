@@ -115,9 +115,12 @@ function VirtualCardDisplay({
               <span>{card.walletCurrency} Wallet</span>
             </div>
             {isMastercard ? (
-              <SiMastercard className="w-12 h-8 text-white" />
+              <div className="flex items-center">
+                <div className="w-6 h-6 rounded-full bg-[#EB001B] -mr-2"></div>
+                <div className="w-6 h-6 rounded-full bg-[#F79E1B] opacity-90"></div>
+              </div>
             ) : (
-              <SiVisa className="w-14 h-8 text-[#D7FE51]" />
+              <SiVisa className="w-14 h-8 text-white" />
             )}
           </div>
 
