@@ -47,7 +47,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import etheraPayLogo from "@assets/Frame_1171275056_1767537137073.png";
+import etheraPayLogo from "@assets/Frame_1171275070_1767892819937.png";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";

@@ -10,9 +10,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { signupSchema } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
-import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles } from "lucide-react";
+import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, CreditCard, Globe } from "lucide-react";
 import { z } from "zod";
-import etheraPayLogo from "@assets/Frame_1171275056_1767537137073.png";
+import etheraPayLogo from "@assets/Frame_1171275070_1767892819937.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
@@ -22,6 +22,40 @@ const formSchema = signupSchema.extend({
 });
 
 type SignupFormValues = z.infer<typeof formSchema>;
+
+function FloatingCard({ delay = 0 }: { delay?: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ 
+        opacity: [0.3, 0.6, 0.3],
+        y: [0, -10, 0],
+        rotateY: [0, 5, 0]
+      }}
+      transition={{ 
+        duration: 4,
+        delay,
+        repeat: Infinity,
+        ease: "easeInOut"
+      }}
+      className="absolute w-48 h-28 rounded-xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 border border-[#D7FE51]/30 backdrop-blur-sm"
+      style={{
+        left: `${20 + delay * 15}%`,
+        top: `${30 + delay * 10}%`,
+        transform: `perspective(1000px) rotateX(10deg)`
+      }}
+    >
+      <div className="p-3">
+        <div className="flex items-center gap-2 mb-2">
+          <div className="w-6 h-4 bg-[#D7FE51]/40 rounded" />
+          <div className="flex-1 h-2 bg-white/10 rounded" />
+        </div>
+        <div className="h-2 bg-white/5 rounded w-3/4 mb-1" />
+        <div className="h-2 bg-white/5 rounded w-1/2" />
+      </div>
+    </motion.div>
+  );
+}
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -64,6 +98,13 @@ export default function SignupPage() {
   const goToDashboard = () => {
     window.location.href = "/dashboard";
   };
+
+  const features = [
+    { icon: Zap, text: "Instant card issuance in under 60 seconds" },
+    { icon: Shield, text: "Zero-knowledge privacy protection" },
+    { icon: CreditCard, text: "Spend crypto anywhere cards are accepted" },
+    { icon: Globe, text: "Non-custodial - you control your funds" }
+  ];
 
   if (generatedZkId) {
     return (
@@ -109,8 +150,8 @@ export default function SignupPage() {
                 </div>
               </div>
 
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 text-left">
-                <p className="text-sm text-amber-800">
+              <div className="bg-[#D7FE51]/10 border border-[#D7FE51]/30 rounded-lg p-4 mb-6 text-left">
+                <p className="text-sm text-[#D7FE51]">
                   <strong>Important:</strong> Save your ZK ID somewhere safe. This is your only way to access your account. We cannot recover it for you.
                 </p>
               </div>
@@ -131,115 +172,190 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
-      >
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
-            <img src={etheraPayLogo} alt="EtheraPay" className="w-10 h-10 rounded-full" />
-            <span className="text-xl font-bold text-white">EtheraPay</span>
-          </Link>
-          <h1 className="text-3xl font-bold mb-2 text-white" data-testid="text-signup-title">Create Your Account</h1>
-          <p className="text-white/70">Set a password and we'll generate your unique ZK ID</p>
+    <div className="min-h-screen bg-black flex">
+      {/* Left Side - Animation & Text (Desktop Only) */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-black border-r border-white/5">
+        {/* Background Grid Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `linear-gradient(#D7FE51 1px, transparent 1px), linear-gradient(90deg, #D7FE51 1px, transparent 1px)`,
+            backgroundSize: '50px 50px'
+          }} />
         </div>
 
-        <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
-          <CardContent className="pt-6">
-            <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 rounded-full bg-[#D7FE51]/10 flex items-center justify-center">
-                <Sparkles className="w-8 h-8 text-[#D7FE51]" />
-              </div>
-            </div>
+        {/* Floating Cards Animation */}
+        <FloatingCard delay={0} />
+        <FloatingCard delay={1} />
+        <FloatingCard delay={2} />
 
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white/80">Password</FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
-                          <Input 
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Create a strong password" 
-                            className="pl-10 pr-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
-                            data-testid="input-password"
-                            {...field} 
-                          />
-                          <button
-                            type="button"
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#D7FE51]"
-                            onClick={() => setShowPassword(!showPassword)}
-                            data-testid="button-toggle-password"
-                          >
-                            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                          </button>
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+        {/* Glowing Orb */}
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3]
+          }}
+          transition={{ duration: 5, repeat: Infinity }}
+          className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#D7FE51]/20 rounded-full blur-3xl"
+        />
 
-                <FormField
-                  control={form.control}
-                  name="confirmPassword"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white/80">Confirm Password</FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
-                          <Input 
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Confirm your password" 
-                            className="pl-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
-                            data-testid="input-confirm-password"
-                            {...field} 
-                          />
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+        {/* Content */}
+        <div className="relative z-10 flex flex-col justify-center px-12 xl:px-20">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <Link href="/" className="inline-flex items-center gap-3 mb-8">
+              <img src={etheraPayLogo} alt="EtheraPay" className="w-12 h-12" />
+              <span className="text-2xl font-bold text-white">EtheraPay</span>
+            </Link>
 
-                <Button 
-                  type="submit" 
-                  className="w-full bg-[#D7FE51] hover:bg-[#C4E946] text-black font-semibold py-6" 
-                  disabled={isSigningUp}
-                  data-testid="button-signup"
+            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
+              Start Your
+              <br />
+              <span className="text-[#D7FE51]">Privacy Journey</span>
+            </h1>
+
+            <p className="text-white/70 text-lg mb-10 max-w-md">
+              Create your account in seconds. No email required, no personal data collected. 
+              Just set a password and receive your unique ZK ID.
+            </p>
+
+            <div className="space-y-4">
+              {features.map((feature, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 + index * 0.1 }}
+                  className="flex items-center gap-3"
                 >
-                  {isSigningUp ? "Creating account..." : "Generate My ZK ID"}
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </form>
-            </Form>
-
-            <div className="mt-6 text-center">
-              <p className="text-sm text-white/60">
-                Already have an account?{" "}
-                <Link href="/login" className="text-[#D7FE51] font-medium hover:underline" data-testid="link-login">
-                  Sign in
-                </Link>
-              </p>
+                  <div className="w-10 h-10 rounded-lg bg-[#D7FE51]/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-[#D7FE51]" />
+                  </div>
+                  <span className="text-white/80">{feature.text}</span>
+                </motion.div>
+              ))}
             </div>
-          </CardContent>
-        </Card>
+          </motion.div>
+        </div>
+      </div>
 
-        <p className="text-center text-sm text-white/60 mt-6">
-          <Link href="/" className="hover:text-white hover:underline transition-colors" data-testid="link-back-home">
-            Back to home
-          </Link>
-        </p>
-      </motion.div>
+      {/* Right Side - Signup Form */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-4 lg:p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="w-full max-w-md"
+        >
+          {/* Mobile Logo */}
+          <div className="text-center mb-8 lg:hidden">
+            <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
+              <img src={etheraPayLogo} alt="EtheraPay" className="w-10 h-10" />
+              <span className="text-xl font-bold text-white">EtheraPay</span>
+            </Link>
+          </div>
+
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold mb-2 text-white" data-testid="text-signup-title">Create Your Account</h1>
+            <p className="text-white/70">Set a password and we'll generate your unique ZK ID</p>
+          </div>
+
+          <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
+            <CardContent className="pt-6">
+              <div className="flex justify-center mb-6">
+                <div className="w-16 h-16 rounded-full bg-[#D7FE51]/10 flex items-center justify-center">
+                  <Sparkles className="w-8 h-8 text-[#D7FE51]" />
+                </div>
+              </div>
+
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white/80">Password</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
+                            <Input 
+                              type={showPassword ? "text" : "password"}
+                              placeholder="Create a strong password" 
+                              className="pl-10 pr-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
+                              data-testid="input-password"
+                              {...field} 
+                            />
+                            <button
+                              type="button"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#D7FE51]"
+                              onClick={() => setShowPassword(!showPassword)}
+                              data-testid="button-toggle-password"
+                            >
+                              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="confirmPassword"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white/80">Confirm Password</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
+                            <Input 
+                              type={showPassword ? "text" : "password"}
+                              placeholder="Confirm your password" 
+                              className="pl-10 bg-black border-[#D7FE51]/50 text-white placeholder:text-white/40 focus:border-[#D7FE51] focus:ring-[#D7FE51]"
+                              data-testid="input-confirm-password"
+                              {...field} 
+                            />
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-[#D7FE51] hover:bg-[#C4E946] text-black font-semibold py-6" 
+                    disabled={isSigningUp}
+                    data-testid="button-signup"
+                  >
+                    {isSigningUp ? "Creating account..." : "Generate My ZK ID"}
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </form>
+              </Form>
+
+              <div className="mt-6 text-center">
+                <p className="text-sm text-white/60">
+                  Already have an account?{" "}
+                  <Link href="/login" className="text-[#D7FE51] font-medium hover:underline" data-testid="link-login">
+                    Sign in
+                  </Link>
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <p className="text-center text-sm text-white/60 mt-6">
+            <Link href="/" className="hover:text-white hover:underline transition-colors" data-testid="link-back-home">
+              Back to home
+            </Link>
+          </p>
+        </motion.div>
+      </div>
     </div>
   );
 }

@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import etheraPayLogo from "@assets/Frame_1171275056_1767537137073.png";
+import etheraPayLogo from "@assets/Frame_1171275070_1767892819937.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -72,7 +72,7 @@ function DashboardSidebar() {
           <img 
             src={etheraPayLogo} 
             alt="EtheraPay" 
-            className="w-8 h-8 rounded-full"
+            className="w-8 h-8"
           />
           <span className="font-semibold text-white">EtheraPay</span>
         </Link>
