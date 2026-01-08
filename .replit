@@ -33,3 +33,8 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+WALLET_ENCRYPTION_KEY = "43ab438e4a11561e517d7300a1723ef5982013a9f20cabbe538eed97dc573b55"
