@@ -87,67 +87,67 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
-        <p className="text-gray-500">Manage your account preferences</p>
+        <h1 className="text-2xl font-bold text-white">Settings</h1>
+        <p className="text-white/60">Manage your account preferences</p>
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-gray-100 p-1 rounded-xl h-auto flex flex-wrap gap-1">
-          <TabsTrigger value="profile" className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
+        <TabsList className="bg-white/10 p-1 rounded-xl h-auto flex flex-wrap gap-1">
+          <TabsTrigger value="profile" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
             <User className="w-4 h-4" />
             Profile
           </TabsTrigger>
-          <TabsTrigger value="security" className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
+          <TabsTrigger value="security" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
             <Lock className="w-4 h-4" />
             Security
           </TabsTrigger>
-          <TabsTrigger value="verification" className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
+          <TabsTrigger value="verification" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
             <Shield className="w-4 h-4" />
             Verification
           </TabsTrigger>
-          <TabsTrigger value="notifications" className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
+          <TabsTrigger value="notifications" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
             <Bell className="w-4 h-4" />
             Notifications
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-white rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-6">Profile Information</h3>
+              <h3 className="font-semibold text-white mb-6">Profile Information</h3>
               
               <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
                 <div className="relative">
                   <Avatar className="w-24 h-24">
-                    <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#6B21A8] text-white text-3xl">
+                    <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#A8D435] text-white text-3xl">
                       <KeyRound className="w-10 h-10" />
                     </AvatarFallback>
                   </Avatar>
-                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#D7FE51] text-white flex items-center justify-center shadow-lg hover:bg-[#7C2FE0] transition-colors">
+                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#D7FE51] text-white flex items-center justify-center shadow-lg hover:bg-[#C4E946] transition-colors">
                     <Camera className="w-4 h-4" />
                   </button>
                 </div>
                 <div className="flex-1">
-                  <p className="font-semibold text-gray-900 mb-1">Your ZK ID</p>
-                  <p className="font-mono text-sm text-gray-500 bg-gray-50 px-3 py-2 rounded-lg break-all">
+                  <p className="font-semibold text-white mb-1">Your ZK ID</p>
+                  <p className="font-mono text-sm text-white/60 bg-white/5 px-3 py-2 rounded-lg break-all">
                     {user?.zkId || "Not logged in"}
                   </p>
-                  <p className="text-xs text-gray-400 mt-2">This is your unique privacy-preserving identifier</p>
+                  <p className="text-xs text-white/40 mt-2">This is your unique privacy-preserving identifier</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div className="space-y-2">
-                  <Label className="text-gray-700">Display Name</Label>
-                  <Input placeholder="Enter display name" className="rounded-xl h-12 bg-gray-50 border-0" />
+                  <Label className="text-white/80">Display Name</Label>
+                  <Input placeholder="Enter display name" className="rounded-xl h-12 bg-white/5 border-0" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-gray-700">Email (optional)</Label>
-                  <Input type="email" placeholder="For notifications only" className="rounded-xl h-12 bg-gray-50 border-0" />
+                  <Label className="text-white/80">Email (optional)</Label>
+                  <Input type="email" placeholder="For notifications only" className="rounded-xl h-12 bg-white/5 border-0" />
                 </div>
               </div>
 
-              <Button className="bg-[#D7FE51] hover:bg-[#7C2FE0] rounded-xl h-11 px-6" onClick={handleSaveProfile}>
+              <Button className="bg-[#D7FE51] hover:bg-[#C4E946] rounded-xl h-11 px-6" onClick={handleSaveProfile}>
                 Save Changes
               </Button>
             </CardContent>
@@ -155,20 +155,20 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="security" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-white rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-6">Two-Factor Authentication</h3>
+              <h3 className="font-semibold text-white mb-6">Two-Factor Authentication</h3>
               
-              <div className="flex items-center justify-between p-4 rounded-xl bg-gray-50">
+              <div className="flex items-center justify-between p-4 rounded-xl bg-white/5">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    twoFactorEnabled ? "bg-[#D7FE51]/10" : "bg-gray-200"
+                    twoFactorEnabled ? "bg-[#D7FE51]/10" : "bg-white/20"
                   }`}>
-                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-gray-400"}`} />
+                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-white/40"}`} />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-900">Authenticator App</p>
-                    <p className="text-sm text-gray-500">
+                    <p className="font-semibold text-white">Authenticator App</p>
+                    <p className="text-sm text-white/60">
                       {twoFactorEnabled ? "2FA is active" : "Add extra security to your account"}
                     </p>
                   </div>
@@ -181,22 +181,22 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-white rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-6">Change Password</h3>
+              <h3 className="font-semibold text-white mb-6">Change Password</h3>
               
               <div className="space-y-4 max-w-md">
                 <div className="space-y-2">
-                  <Label className="text-gray-700">Current Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-gray-50 border-0" />
+                  <Label className="text-white/80">Current Password</Label>
+                  <Input type="password" className="rounded-xl h-12 bg-white/5 border-0" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-gray-700">New Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-gray-50 border-0" />
+                  <Label className="text-white/80">New Password</Label>
+                  <Input type="password" className="rounded-xl h-12 bg-white/5 border-0" />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-gray-700">Confirm Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-gray-50 border-0" />
+                  <Label className="text-white/80">Confirm Password</Label>
+                  <Input type="password" className="rounded-xl h-12 bg-white/5 border-0" />
                 </div>
                 <Button variant="outline" className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10">
                   Update Password
@@ -205,18 +205,18 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-white rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-6">Active Sessions</h3>
+              <h3 className="font-semibold text-white mb-6">Active Sessions</h3>
               
-              <div className="p-4 rounded-xl bg-gray-50 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-white/5 flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
                     <Smartphone className="w-5 h-5 text-[#D7FE51]" />
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">Current Device</p>
-                    <p className="text-sm text-gray-500">Browser session</p>
+                    <p className="font-medium text-white">Current Device</p>
+                    <p className="text-sm text-white/60">Browser session</p>
                   </div>
                 </div>
                 <Badge className="bg-emerald-100 text-emerald-700">Active</Badge>
@@ -226,12 +226,12 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="verification" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-white rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="font-semibold text-gray-900">Verification Tiers</h3>
-                  <p className="text-sm text-gray-500">Unlock higher limits with verification</p>
+                  <h3 className="font-semibold text-white">Verification Tiers</h3>
+                  <p className="text-sm text-white/60">Unlock higher limits with verification</p>
                 </div>
                 <Badge className="bg-[#D7FE51] text-white">Basic Tier</Badge>
               </div>
@@ -248,13 +248,13 @@ export default function SettingsPage() {
                         ? "border-[#D7FE51] bg-[#D7FE51]/5" 
                         : level.completed 
                         ? "border-emerald-200 bg-emerald-50"
-                        : "border-gray-100 bg-white"
+                        : "border-white/10 bg-[#111]"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
-                          <h4 className="font-semibold text-gray-900">{level.name}</h4>
+                          <h4 className="font-semibold text-white">{level.name}</h4>
                           {level.current && <Badge className="bg-[#D7FE51] text-xs">Current</Badge>}
                           {level.completed && !level.current && (
                             <Badge className="bg-emerald-100 text-emerald-700 text-xs">
@@ -263,9 +263,9 @@ export default function SettingsPage() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm text-gray-500 mb-3">{level.description}</p>
+                        <p className="text-sm text-white/60 mb-3">{level.description}</p>
                         <div className="flex items-center gap-4 text-sm">
-                          <span className="text-gray-500">Limit:</span>
+                          <span className="text-white/60">Limit:</span>
                           <span className="font-semibold text-[#D7FE51]">{level.limit}</span>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -275,7 +275,7 @@ export default function SettingsPage() {
                               className={`text-xs px-2 py-1 rounded-lg ${
                                 level.completed 
                                   ? "bg-emerald-100 text-emerald-700" 
-                                  : "bg-gray-100 text-gray-600"
+                                  : "bg-white/10 text-white/70"
                               }`}
                             >
                               {level.completed && <CheckCircle2 className="w-3 h-3 inline mr-1" />}
@@ -288,7 +288,7 @@ export default function SettingsPage() {
                         <Button 
                           className={level.current 
                             ? "border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10" 
-                            : "bg-[#D7FE51] hover:bg-[#7C2FE0]"
+                            : "bg-[#D7FE51] hover:bg-[#C4E946]"
                           }
                           variant={level.current ? "outline" : "default"}
                         >
@@ -303,15 +303,15 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-gradient-to-r from-[#D7FE51]/10 to-[#6B21A8]/10 rounded-2xl">
+          <Card className="border-0 shadow-sm bg-gradient-to-r from-[#D7FE51]/10 to-[#A8D435]/10 rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
                   <Shield className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">Zero-Knowledge Verification</h3>
-                  <p className="text-sm text-gray-600">
+                  <h3 className="font-semibold text-white mb-1">Zero-Knowledge Verification</h3>
+                  <p className="text-sm text-white/70">
                     We use selective disclosure - you prove what's needed without revealing full documents. Your privacy is protected.
                   </p>
                 </div>
@@ -321,9 +321,9 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="notifications" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-white rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-6">Notification Preferences</h3>
+              <h3 className="font-semibold text-white mb-6">Notification Preferences</h3>
               
               <div className="space-y-1">
                 {[
@@ -334,13 +334,13 @@ export default function SettingsPage() {
                 ].map((item, index) => (
                   <div
                     key={item.id}
-                    className={`flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors ${
-                      index < 3 ? "border-b border-gray-100" : ""
+                    className={`flex items-center justify-between p-4 rounded-xl hover:bg-white/5 transition-colors ${
+                      index < 3 ? "border-b border-white/10" : ""
                     }`}
                   >
                     <div>
-                      <p className="font-medium text-gray-900">{item.label}</p>
-                      <p className="text-sm text-gray-500">{item.desc}</p>
+                      <p className="font-medium text-white">{item.label}</p>
+                      <p className="text-sm text-white/60">{item.desc}</p>
                     </div>
                     <Switch checked={item.state} onCheckedChange={item.setter} />
                   </div>

@@ -116,7 +116,7 @@ export default function SignupPage() {
               </div>
 
               <Button 
-                className="w-full bg-[#D7FE51] hover:bg-[#7C2FE0] py-6" 
+                className="w-full bg-[#D7FE51] hover:bg-[#C4E946] text-black font-semibold py-6" 
                 onClick={goToDashboard}
                 data-testid="button-go-dashboard"
               >
@@ -213,7 +213,7 @@ export default function SignupPage() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#D7FE51] hover:bg-[#7C2FE0] text-white py-6" 
+                  className="w-full bg-[#D7FE51] hover:bg-[#C4E946] text-black font-semibold py-6" 
                   disabled={isSigningUp}
                   data-testid="button-signup"
                 >

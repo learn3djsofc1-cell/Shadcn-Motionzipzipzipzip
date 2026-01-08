@@ -66,15 +66,15 @@ function DashboardSidebar() {
   const zkIdShort = user?.zkId ? `${user.zkId.slice(0, 10)}...` : "User";
 
   return (
-    <Sidebar className="border-r border-gray-100 bg-white">
-      <SidebarHeader className="p-4 border-b border-gray-100">
+    <Sidebar className="border-r border-white/10 bg-black">
+      <SidebarHeader className="p-4 border-b border-white/10">
         <Link href="/" className="flex items-center gap-2" data-testid="link-dashboard-logo">
           <img 
             src={etheraPayLogo} 
             alt="EtheraPay" 
             className="w-8 h-8 rounded-full"
           />
-          <span className="font-semibold text-gray-900">EtheraPay</span>
+          <span className="font-semibold text-white">EtheraPay</span>
         </Link>
       </SidebarHeader>
 
@@ -90,7 +90,7 @@ function DashboardSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      className={isActive ? "bg-[#D7FE51]/10 text-[#D7FE51] hover:bg-[#D7FE51]/15" : "hover:bg-gray-50"}
+                      className={isActive ? "bg-[#D7FE51]/10 text-[#D7FE51] hover:bg-[#D7FE51]/15" : "text-white/70 hover:bg-white/5 hover:text-white"}
                     >
                       <Link 
                         href={item.url} 
@@ -109,36 +109,36 @@ function DashboardSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="p-4 border-t border-gray-100">
+      <SidebarFooter className="p-4 border-t border-white/10">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="w-full justify-start gap-2 px-2 hover:bg-gray-50" data-testid="button-user-menu">
+            <Button variant="ghost" className="w-full justify-start gap-2 px-2 hover:bg-white/5 text-white" data-testid="button-user-menu">
               <Avatar className="w-8 h-8">
-                <AvatarFallback className="bg-[#D7FE51] text-white text-sm">
+                <AvatarFallback className="bg-[#D7FE51] text-black text-sm">
                   <KeyRound className="w-4 h-4" />
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 text-left min-w-0">
-                <p className="text-sm font-medium truncate text-gray-900" data-testid="text-user-zkid">{zkIdShort}</p>
-                <p className="text-xs text-gray-500">Basic Plan</p>
+                <p className="text-sm font-medium truncate text-white" data-testid="text-user-zkid">{zkIdShort}</p>
+                <p className="text-xs text-white/50">Basic Plan</p>
               </div>
-              <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
+              <ChevronDown className="w-4 h-4 text-white/40 flex-shrink-0" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-56">
-            <div className="px-2 py-1.5 text-xs text-gray-500">
+          <DropdownMenuContent align="start" className="w-56 bg-[#111] border-white/10">
+            <div className="px-2 py-1.5 text-xs text-white/50">
               <span className="font-medium">ZK ID:</span>
-              <p className="font-mono text-[10px] break-all mt-0.5">{user?.zkId}</p>
+              <p className="font-mono text-[10px] break-all mt-0.5 text-white/70">{user?.zkId}</p>
             </div>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
+            <DropdownMenuSeparator className="bg-white/10" />
+            <DropdownMenuItem asChild className="text-white/70 hover:text-white focus:bg-white/5">
               <Link href="/dashboard/settings" onClick={handleNavClick} data-testid="menu-item-profile">
                 <Settings className="w-4 h-4 mr-2" />
                 Account Settings
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-red-600" onClick={handleLogout} data-testid="menu-item-logout">
+            <DropdownMenuSeparator className="bg-white/10" />
+            <DropdownMenuItem className="text-red-400 focus:bg-red-500/10" onClick={handleLogout} data-testid="menu-item-logout">
               <LogOut className="w-4 h-4 mr-2" />
               Sign Out
             </DropdownMenuItem>
@@ -154,10 +154,10 @@ function DashboardHeader({ children }: { children: React.ReactNode }) {
   
   return (
     <div className="flex-1 flex flex-col">
-      <header className="h-16 border-b border-gray-100 bg-white flex items-center justify-between px-4 md:px-6">
+      <header className="h-16 border-b border-white/10 bg-black flex items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-4">
-          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-gray-600 hover:text-[#D7FE51]" />
-          <h1 className="text-lg font-semibold hidden sm:block text-gray-900" data-testid="text-page-title">
+          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-white/60 hover:text-[#D7FE51]" />
+          <h1 className="text-lg font-semibold hidden sm:block text-white" data-testid="text-page-title">
             {menuItems.find(item => 
               item.url === location || 
               (item.url !== "/dashboard" && location.startsWith(item.url))
@@ -165,13 +165,13 @@ function DashboardHeader({ children }: { children: React.ReactNode }) {
           </h1>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="text-gray-600 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10" data-testid="button-notifications">
+          <Button variant="ghost" size="icon" className="text-white/60 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10" data-testid="button-notifications">
             <Bell className="w-5 h-5" />
           </Button>
         </div>
       </header>
 
-      <main className="flex-1 overflow-auto p-4 md:p-6 bg-gray-50">
+      <main className="flex-1 overflow-auto p-4 md:p-6 bg-[#0a0a0a]">
         {children}
       </main>
     </div>
@@ -186,7 +186,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
   return (
     <SidebarProvider style={style as React.CSSProperties}>
-      <div className="flex min-h-screen w-full bg-gray-50">
+      <div className="flex min-h-screen w-full bg-black">
         <DashboardSidebar />
         <DashboardHeader>{children}</DashboardHeader>
       </div>
