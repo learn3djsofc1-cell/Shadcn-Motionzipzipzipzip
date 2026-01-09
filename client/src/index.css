@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* DARK MODE - EtheraPay Neon Theme */
+/* DARK MODE - Spendly Neon Theme */
 :root {
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .08);

@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield, Zap, CreditCard, Globe } from "lucide-react";
 import { z } from "zod";
-import etheraPayLogo from "@assets/Frame_1171275070_1767892819937.png";
+import spendlyLogo from "@assets/Frame_1171275070_1767892819937.png";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
@@ -119,8 +119,8 @@ export default function LoginPage() {
             transition={{ duration: 0.8 }}
           >
             <Link href="/" className="inline-flex items-center gap-3 mb-8">
-              <img src={etheraPayLogo} alt="EtheraPay" className="w-12 h-12" />
-              <span className="text-2xl font-bold text-white">EtheraPay</span>
+              <img src={spendlyLogo} alt="Spendly" className="w-12 h-12" />
+              <span className="text-2xl font-bold text-white">Spendly</span>
             </Link>
 
             <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
@@ -165,8 +165,8 @@ export default function LoginPage() {
           {/* Mobile Logo */}
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
-              <img src={etheraPayLogo} alt="EtheraPay" className="w-10 h-10" />
-              <span className="text-xl font-bold text-white">EtheraPay</span>
+              <img src={spendlyLogo} alt="Spendly" className="w-10 h-10" />
+              <span className="text-xl font-bold text-white">Spendly</span>
             </Link>
           </div>
 
