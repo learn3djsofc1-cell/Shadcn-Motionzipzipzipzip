@@ -351,7 +351,7 @@ function AnimatedLine({ start, end, delay }: { start: [number, number, number]; 
   return (
     <Line
       points={points}
-      color="#ffffff"
+      color="#F81819"
       lineWidth={0.5}
       transparent
       opacity={baseOpacity}
