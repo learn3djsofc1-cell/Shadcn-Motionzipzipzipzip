@@ -119,11 +119,11 @@ export default function SettingsPage() {
               <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
                 <div className="relative">
                   <Avatar className="w-24 h-24">
-                    <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#A8D435] text-white text-3xl">
+                    <AvatarFallback className="bg-gradient-to-br from-[#F81819] to-[#C91415] text-white text-3xl">
                       <KeyRound className="w-10 h-10" />
                     </AvatarFallback>
                   </Avatar>
-                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#D7FE51] text-white flex items-center justify-center shadow-lg hover:bg-[#C4E946] transition-colors">
+                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#F81819] text-white flex items-center justify-center shadow-lg hover:bg-[#E01617] transition-colors">
                     <Camera className="w-4 h-4" />
                   </button>
                 </div>
@@ -147,7 +147,7 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              <Button className="bg-[#D7FE51] hover:bg-[#C4E946] rounded-xl h-11 px-6" onClick={handleSaveProfile}>
+              <Button className="bg-[#F81819] hover:bg-[#E01617] rounded-xl h-11 px-6" onClick={handleSaveProfile}>
                 Save Changes
               </Button>
             </CardContent>
@@ -162,9 +162,9 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between p-4 rounded-xl bg-white/5">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    twoFactorEnabled ? "bg-[#D7FE51]/10" : "bg-white/20"
+                    twoFactorEnabled ? "bg-[#F81819]/10" : "bg-white/20"
                   }`}>
-                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-white/40"}`} />
+                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#F81819]" : "text-white/40"}`} />
                   </div>
                   <div>
                     <p className="font-semibold text-white">Authenticator App</p>
@@ -198,7 +198,7 @@ export default function SettingsPage() {
                   <Label className="text-white/80">Confirm Password</Label>
                   <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-white" />
                 </div>
-                <Button variant="outline" className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10">
+                <Button variant="outline" className="rounded-xl border-[#F81819] text-[#F81819] hover:bg-[#F81819]/10">
                   Update Password
                 </Button>
               </div>
@@ -211,8 +211,8 @@ export default function SettingsPage() {
               
               <div className="p-4 rounded-xl bg-white/5 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
-                    <Smartphone className="w-5 h-5 text-[#D7FE51]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#F81819]/10 flex items-center justify-center">
+                    <Smartphone className="w-5 h-5 text-[#F81819]" />
                   </div>
                   <div>
                     <p className="font-medium text-white">Current Device</p>
@@ -233,7 +233,7 @@ export default function SettingsPage() {
                   <h3 className="font-semibold text-white">Verification Tiers</h3>
                   <p className="text-sm text-white/60">Unlock higher limits with verification</p>
                 </div>
-                <Badge className="bg-[#D7FE51] text-white">Basic Tier</Badge>
+                <Badge className="bg-[#F81819] text-white">Basic Tier</Badge>
               </div>
               
               <div className="space-y-4">
@@ -245,7 +245,7 @@ export default function SettingsPage() {
                     transition={{ delay: index * 0.1 }}
                     className={`p-5 rounded-2xl border-2 transition-all ${
                       level.current 
-                        ? "border-[#D7FE51] bg-[#D7FE51]/5" 
+                        ? "border-[#F81819] bg-[#F81819]/5" 
                         : level.completed 
                         ? "border-emerald-200 bg-emerald-50"
                         : "border-white/10 bg-[#111]"
@@ -255,7 +255,7 @@ export default function SettingsPage() {
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-2">
                           <h4 className="font-semibold text-white">{level.name}</h4>
-                          {level.current && <Badge className="bg-[#D7FE51] text-xs">Current</Badge>}
+                          {level.current && <Badge className="bg-[#F81819] text-xs">Current</Badge>}
                           {level.completed && !level.current && (
                             <Badge className="bg-emerald-100 text-emerald-700 text-xs">
                               <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -266,7 +266,7 @@ export default function SettingsPage() {
                         <p className="text-sm text-white/60 mb-3">{level.description}</p>
                         <div className="flex items-center gap-4 text-sm">
                           <span className="text-white/60">Limit:</span>
-                          <span className="font-semibold text-[#D7FE51]">{level.limit}</span>
+                          <span className="font-semibold text-[#F81819]">{level.limit}</span>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {level.requirements.map((req, i) => (
@@ -287,8 +287,8 @@ export default function SettingsPage() {
                       {!level.completed && (
                         <Button 
                           className={level.current 
-                            ? "border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10" 
-                            : "bg-[#D7FE51] hover:bg-[#C4E946]"
+                            ? "border-[#F81819] text-[#F81819] hover:bg-[#F81819]/10" 
+                            : "bg-[#F81819] hover:bg-[#E01617]"
                           }
                           variant={level.current ? "outline" : "default"}
                         >
@@ -303,10 +303,10 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-gradient-to-r from-[#D7FE51]/10 to-[#A8D435]/10 rounded-2xl">
+          <Card className="border-0 shadow-sm bg-gradient-to-r from-[#F81819]/10 to-[#C91415]/10 rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#F81819] flex items-center justify-center flex-shrink-0">
                   <Shield className="w-6 h-6 text-white" />
                 </div>
                 <div>

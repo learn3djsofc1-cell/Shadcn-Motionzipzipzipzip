@@ -78,7 +78,7 @@ function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fal
 
 function TechAnimation() {
   return (
-    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#D7FE51]/5 via-white to-[#D7FE51]/10">
+    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#F81819]/5 via-white to-[#F81819]/10">
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0 }}
@@ -119,42 +119,42 @@ function TechAnimation() {
         <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
           <motion.line
             x1="25%" y1="35%" x2="55%" y2="35%"
-            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#F81819" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="55%" y1="35%" x2="85%" y2="35%"
-            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#F81819" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 0.5, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="25%" y1="70%" x2="55%" y2="70%"
-            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#F81819" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="55%" y1="70%" x2="85%" y2="70%"
-            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#F81819" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1.5, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="40%" y1="35%" x2="40%" y2="70%"
-            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#F81819" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 0.7, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="70%" y1="35%" x2="70%" y2="70%"
-            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#F81819" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1.2, repeat: Infinity, repeatType: "reverse" }}
@@ -162,12 +162,12 @@ function TechAnimation() {
         </svg>
 
         <motion.div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#D7FE51]/20"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#F81819]/20"
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
-          <span className="text-sm font-medium text-[#D7FE51]">ZK Proof Verified</span>
+          <div className="w-2 h-2 bg-[#F81819] rounded-full animate-pulse" />
+          <span className="text-sm font-medium text-[#F81819]">ZK Proof Verified</span>
         </motion.div>
       </motion.div>
     </div>
@@ -262,7 +262,7 @@ function Navigation() {
             <Link href="/signup">
               <Button 
                 size="sm" 
-                className="bg-[#D7FE51] text-black hover:bg-[#C4E946]" 
+                className="bg-[#F81819] text-black hover:bg-[#E01617]" 
                 data-testid="button-get-started"
               >
                 Get Started
@@ -294,7 +294,7 @@ function Navigation() {
             <div className="flex flex-col gap-1">
               <a 
                 href="#features" 
-                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#F81819] hover:bg-[#F81819]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-features-mobile"
               >
@@ -302,7 +302,7 @@ function Navigation() {
               </a>
               <a 
                 href="#how-it-works" 
-                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#F81819] hover:bg-[#F81819]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-how-it-works-mobile"
               >
@@ -310,7 +310,7 @@ function Navigation() {
               </a>
               <a 
                 href="#pricing" 
-                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#F81819] hover:bg-[#F81819]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-pricing-mobile"
               >
@@ -318,7 +318,7 @@ function Navigation() {
               </a>
               <a 
                 href="#faq" 
-                className="text-white/70 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-white/70 hover:text-[#F81819] hover:bg-[#F81819]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-faq-mobile"
               >
@@ -326,7 +326,7 @@ function Navigation() {
               </a>
               <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-white/10">
                 <Link href="/signup">
-                  <Button className="w-full bg-[#D7FE51] text-white hover:bg-[#C4E946]" data-testid="button-get-started-mobile">
+                  <Button className="w-full bg-[#F81819] text-white hover:bg-[#E01617]" data-testid="button-get-started-mobile">
                     Get Started
                   </Button>
                 </Link>
@@ -465,7 +465,7 @@ function HeroSection() {
     <section className="relative min-h-screen bg-black overflow-hidden">
       <MovingLinesBackground />
       
-      <div className="absolute inset-0 bg-gradient-to-b from-[#D7FE51]/5 via-transparent to-black/50" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#F81819]/5 via-transparent to-black/50" />
       
       <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1 flex items-center">
@@ -479,10 +479,10 @@ function HeroSection() {
               >
                 <motion.div
                   variants={fadeInUp}
-                  className="inline-flex items-center gap-3 bg-[#D7FE51]/10 border border-[#D7FE51]/30 rounded-full px-5 py-2.5 mb-8"
+                  className="inline-flex items-center gap-3 bg-[#F81819]/10 border border-[#F81819]/30 rounded-full px-5 py-2.5 mb-8"
                 >
-                  <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
-                  <span className="text-[#D7FE51] text-sm font-semibold">Live on Solana & Ethereum</span>
+                  <div className="w-2 h-2 bg-[#F81819] rounded-full animate-pulse" />
+                  <span className="text-[#F81819] text-sm font-semibold">Live on Solana & Ethereum</span>
                 </motion.div>
 
                 <motion.h1
@@ -491,7 +491,7 @@ function HeroSection() {
                 >
                   Spend Crypto
                   <br />
-                  <span className="text-[#D7FE51] inline-block mt-2">Anywhere.</span>
+                  <span className="text-[#F81819] inline-block mt-2">Anywhere.</span>
                 </motion.h1>
 
                 <motion.p
@@ -506,13 +506,13 @@ function HeroSection() {
                   className="flex flex-col sm:flex-row items-start gap-4"
                 >
                   <Link href="/signup">
-                    <Button size="lg" className="text-lg px-10 py-7 bg-[#D7FE51] text-black font-semibold hover:bg-[#C4E946] shadow-2xl shadow-[#D7FE51]/30 rounded-2xl" data-testid="button-hero-cta">
+                    <Button size="lg" className="text-lg px-10 py-7 bg-[#F81819] text-black font-semibold hover:bg-[#E01617] shadow-2xl shadow-[#F81819]/30 rounded-2xl" data-testid="button-hero-cta">
                       Get Started
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </Link>
                   <a href="/EtheraPay.apk" download="EtheraPay.apk">
-                    <Button size="lg" className="text-lg px-10 py-7 bg-white/5 text-white border border-white/20 hover:bg-white/10 hover:border-[#D7FE51]/50 rounded-2xl" data-testid="button-download-app">
+                    <Button size="lg" className="text-lg px-10 py-7 bg-white/5 text-white border border-white/20 hover:bg-white/10 hover:border-[#F81819]/50 rounded-2xl" data-testid="button-download-app">
                       <Smartphone className="w-5 h-5 mr-2" />
                       Download
                     </Button>
@@ -525,7 +525,7 @@ function HeroSection() {
                 >
                   <div className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <Coins className="w-5 h-5 text-[#D7FE51]" />
+                      <Coins className="w-5 h-5 text-[#F81819]" />
                       <span className="text-white/60 text-sm font-medium">CA:</span>
                     </div>
                     <code className="text-white/80 text-sm font-mono">B23u42XXiK4yUd3zNxPEBAknvrnrhKpHzKTS8GgvvLxH</code>
@@ -536,7 +536,7 @@ function HeroSection() {
                       className="p-1.5 hover:bg-white/10 rounded-lg transition-colors"
                       data-testid="button-copy-ca"
                     >
-                      <Copy className="w-4 h-4 text-[#D7FE51]" />
+                      <Copy className="w-4 h-4 text-[#F81819]" />
                     </button>
                   </div>
                 </motion.div>
@@ -555,9 +555,9 @@ function HeroSection() {
                     className="relative"
                     style={{ transformStyle: "preserve-3d" }}
                   >
-                    <div className="w-full aspect-[1.6/1] bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 backdrop-blur-xl rounded-3xl border border-[#D7FE51]/30 p-8 shadow-2xl shadow-[#D7FE51]/10">
+                    <div className="w-full aspect-[1.6/1] bg-gradient-to-br from-[#F81819]/20 to-[#F81819]/5 backdrop-blur-xl rounded-3xl border border-[#F81819]/30 p-8 shadow-2xl shadow-[#F81819]/10">
                       <div className="flex justify-between items-start mb-8">
-                        <div className="w-16 h-10 bg-gradient-to-r from-[#D7FE51] to-[#A8D435] rounded-lg" />
+                        <div className="w-16 h-10 bg-gradient-to-r from-[#F81819] to-[#C91415] rounded-lg" />
                         <div className="text-white/40 text-sm font-mono tracking-wider">VIRTUAL</div>
                       </div>
                       <div className="text-white/70 font-mono text-2xl tracking-[0.3em] mb-6">
@@ -578,7 +578,7 @@ function HeroSection() {
                     <motion.div
                       animate={{ y: [0, -15, 0] }}
                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -bottom-6 -right-6 w-20 h-20 bg-[#D7FE51] rounded-2xl flex items-center justify-center shadow-xl shadow-[#D7FE51]/30"
+                      className="absolute -bottom-6 -right-6 w-20 h-20 bg-[#F81819] rounded-2xl flex items-center justify-center shadow-xl shadow-[#F81819]/30"
                     >
                       <Zap className="w-10 h-10 text-black" />
                     </motion.div>
@@ -588,7 +588,7 @@ function HeroSection() {
                       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
                       className="absolute -top-4 -left-4 w-16 h-16 bg-white/10 backdrop-blur rounded-2xl border border-white/20 flex items-center justify-center"
                     >
-                      <Shield className="w-8 h-8 text-[#D7FE51]" />
+                      <Shield className="w-8 h-8 text-[#F81819]" />
                     </motion.div>
                   </motion.div>
                 </div>
@@ -606,7 +606,7 @@ function HeroSection() {
           <div className="max-w-7xl mx-auto px-6 md:px-8 py-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">10K</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#F81819]">10K</div>
                 <div className="text-sm text-white/50 mt-1">Volume Processed</div>
               </div>
               <div className="text-center md:text-left">
@@ -636,7 +636,7 @@ function AboutSection() {
 
   return (
     <section id="features" className="py-32 md:py-48 bg-black relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D7FE51]/10 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#F81819]/10 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -647,21 +647,21 @@ function AboutSection() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 lg:sticky lg:top-32"
           >
-            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
-              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+            <span className="inline-flex items-center gap-2 text-[#F81819] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#F81819]" />
               Why EtheraPay
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]" data-testid="text-about-headline">
               Your Crypto,
               <br />
-              <span className="text-[#D7FE51]">Your Rules</span>
+              <span className="text-[#F81819]">Your Rules</span>
             </h2>
             <p className="text-xl text-white/60 leading-relaxed mb-10">
               Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity.
             </p>
             
             <Link href="/signup">
-              <Button size="lg" className="px-8 py-6 bg-[#D7FE51] text-black font-semibold hover:bg-[#C4E946] rounded-xl">
+              <Button size="lg" className="px-8 py-6 bg-[#F81819] text-black font-semibold hover:bg-[#E01617] rounded-xl">
                 Start Now
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -683,9 +683,9 @@ function AboutSection() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
                   whileHover={{ scale: 1.02, y: -5 }}
-                  className={`${item.span} ${item.size === 'large' ? 'p-8' : 'p-6'} bg-gradient-to-br from-white/[0.08] to-white/[0.02] backdrop-blur rounded-3xl border border-white/10 hover:border-[#D7FE51]/40 transition-all cursor-pointer group`}
+                  className={`${item.span} ${item.size === 'large' ? 'p-8' : 'p-6'} bg-gradient-to-br from-white/[0.08] to-white/[0.02] backdrop-blur rounded-3xl border border-white/10 hover:border-[#F81819]/40 transition-all cursor-pointer group`}
                 >
-                  <div className={`${item.size === 'large' ? 'w-16 h-16 mb-6' : 'w-12 h-12 mb-4'} bg-[#D7FE51] rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <div className={`${item.size === 'large' ? 'w-16 h-16 mb-6' : 'w-12 h-12 mb-4'} bg-[#F81819] rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
                     <item.icon className={`${item.size === 'large' ? 'w-8 h-8' : 'w-6 h-6'} text-black`} />
                   </div>
                   <h3 className={`${item.size === 'large' ? 'text-2xl mb-3' : 'text-lg mb-2'} font-bold text-white`}>{item.label}</h3>
@@ -712,7 +712,7 @@ function FeaturesDetailSection() {
 
   return (
     <section className="py-32 md:py-48 bg-[#050505] relative">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#F81819]/5 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <motion.div
@@ -722,12 +722,12 @@ function FeaturesDetailSection() {
           className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-16"
         >
           <div>
-            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">
-              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+            <span className="inline-flex items-center gap-2 text-[#F81819] text-sm font-semibold uppercase tracking-wider mb-4">
+              <div className="w-8 h-[2px] bg-[#F81819]" />
               Capabilities
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-              Built for <span className="text-[#D7FE51]">Power Users</span>
+              Built for <span className="text-[#F81819]">Power Users</span>
             </h2>
           </div>
           <p className="text-lg text-white/50 max-w-md">
@@ -747,8 +747,8 @@ function FeaturesDetailSection() {
               className={`group relative rounded-3xl overflow-hidden ${feature.size === 'large' ? 'md:col-span-2 lg:col-span-1 lg:row-span-2' : ''} ${feature.size === 'medium' ? 'lg:col-span-1' : ''}`}
               data-testid={`card-feature-${index}`}
             >
-              <div className={`${feature.size === 'large' ? 'p-10 h-full min-h-[320px]' : 'p-8'} bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#D7FE51]/30 rounded-3xl transition-all duration-300 h-full flex flex-col`}>
-                <div className="w-14 h-14 bg-[#D7FE51] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+              <div className={`${feature.size === 'large' ? 'p-10 h-full min-h-[320px]' : 'p-8'} bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#F81819]/30 rounded-3xl transition-all duration-300 h-full flex flex-col`}>
+                <div className="w-14 h-14 bg-[#F81819] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                   <feature.icon className="w-7 h-7 text-black" />
                 </div>
                 <h3 className={`${feature.size === 'large' ? 'text-2xl' : 'text-xl'} font-bold mb-4 text-white`} data-testid={`text-feature-title-${index}`}>
@@ -757,7 +757,7 @@ function FeaturesDetailSection() {
                 <p className="text-white/50 leading-relaxed flex-1" data-testid={`text-feature-desc-${index}`}>
                   {feature.description}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-[#D7FE51] opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="mt-6 flex items-center gap-2 text-[#F81819] opacity-0 group-hover:opacity-100 transition-opacity">
                   <span className="text-sm font-medium">Learn more</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
@@ -781,7 +781,7 @@ function StatsSection() {
 
   return (
     <section id="how-it-works" className="py-32 md:py-48 bg-black relative overflow-hidden">
-      <div className="absolute inset-0 bg-[#D7FE51]" />
+      <div className="absolute inset-0 bg-[#F81819]" />
       <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.03)_25%,rgba(0,0,0,0.03)_50%,transparent_50%,transparent_75%,rgba(0,0,0,0.03)_75%)] bg-[length:60px_60px]" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
@@ -818,10 +818,10 @@ function StatsSection() {
                 className="relative group"
               >
                 <div className="bg-black rounded-3xl p-6 text-center transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-black/30 h-full">
-                  <div className="w-16 h-16 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 bg-[#F81819] rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
                     <step.icon className="w-8 h-8 text-black" />
                   </div>
-                  <div className="text-[#D7FE51] text-sm font-bold mb-2">Step {step.num}</div>
+                  <div className="text-[#F81819] text-sm font-bold mb-2">Step {step.num}</div>
                   <h4 className="text-white text-lg font-bold mb-2">{step.title}</h4>
                   <p className="text-white/50 text-sm">{step.desc}</p>
                 </div>
@@ -846,12 +846,12 @@ function StatsSection() {
               className="bg-black/80 backdrop-blur rounded-3xl p-8 text-center border border-black/50"
               data-testid={`stat-${index}`}
             >
-              <div className="w-14 h-14 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-5">
+              <div className="w-14 h-14 bg-[#F81819] rounded-2xl flex items-center justify-center mx-auto mb-5">
                 <stat.icon className="w-7 h-7 text-black" />
               </div>
               <div className="flex items-baseline justify-center gap-1 mb-2">
                 <span className="text-5xl md:text-6xl font-bold text-white" data-testid={`text-stat-value-${index}`}>{stat.value}</span>
-                <span className="text-3xl font-bold text-[#D7FE51]">{stat.suffix}</span>
+                <span className="text-3xl font-bold text-[#F81819]">{stat.suffix}</span>
               </div>
               <div className="text-white/50 font-medium" data-testid={`text-stat-label-${index}`}>
                 {stat.label}
@@ -895,7 +895,7 @@ function PricingSection() {
 
   return (
     <section id="pricing" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#F81819]/5 via-transparent to-transparent" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
         <motion.div
@@ -904,13 +904,13 @@ function PricingSection() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
-            <div className="w-8 h-[2px] bg-[#D7FE51]" />
+          <span className="inline-flex items-center gap-2 text-[#F81819] text-sm font-semibold uppercase tracking-wider mb-6">
+            <div className="w-8 h-[2px] bg-[#F81819]" />
             Pricing
-            <div className="w-8 h-[2px] bg-[#D7FE51]" />
+            <div className="w-8 h-[2px] bg-[#F81819]" />
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            Pay Only When You <span className="text-[#D7FE51]">Convert</span>
+            Pay Only When You <span className="text-[#F81819]">Convert</span>
           </h2>
           <p className="text-xl text-white/50 max-w-2xl mx-auto">
             No subscriptions. No hidden fees. Simple per-card pricing.
@@ -928,14 +928,14 @@ function PricingSection() {
               whileHover={{ y: -10, scale: tier.highlighted ? 1.02 : 1.03 }}
               className={`relative rounded-3xl overflow-hidden ${
                 tier.highlighted 
-                  ? "bg-[#D7FE51] md:scale-105 md:-my-4 shadow-2xl shadow-[#D7FE51]/20" 
+                  ? "bg-[#F81819] md:scale-105 md:-my-4 shadow-2xl shadow-[#F81819]/20" 
                   : "bg-gradient-to-br from-white/[0.08] to-white/[0.02] border border-white/10"
               }`}
               data-testid={`card-pricing-${tier.name.toLowerCase()}`}
             >
               {tier.badge && (
                 <div className="absolute top-4 right-4">
-                  <span className="bg-black text-[#D7FE51] text-xs font-bold px-3 py-1.5 rounded-full">
+                  <span className="bg-black text-[#F81819] text-xs font-bold px-3 py-1.5 rounded-full">
                     {tier.badge}
                   </span>
                 </div>
@@ -965,7 +965,7 @@ function PricingSection() {
                 <div className="space-y-3 mb-8">
                   {tier.features.map((feature, i) => (
                     <div key={i} className="flex items-center gap-3">
-                      <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? 'text-black' : 'text-[#D7FE51]'}`} />
+                      <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? 'text-black' : 'text-[#F81819]'}`} />
                       <span className={`text-sm ${tier.highlighted ? 'text-black/80' : 'text-white/70'}`}>
                         {feature}
                       </span>
@@ -978,8 +978,8 @@ function PricingSection() {
                     size="lg"
                     className={`w-full py-6 rounded-2xl font-semibold ${
                       tier.highlighted 
-                        ? "bg-black text-[#D7FE51] hover:bg-black/90" 
-                        : "bg-[#D7FE51] text-black hover:bg-[#C4E946]"
+                        ? "bg-black text-[#F81819] hover:bg-black/90" 
+                        : "bg-[#F81819] text-black hover:bg-[#E01617]"
                     }`}
                   >
                     Get Started
@@ -1003,7 +1003,7 @@ function PricingSection() {
             <span className="text-white/30">→</span>
             <span className="text-white">$100 × 0.65% + $1.50</span>
             <span className="text-white/30">=</span>
-            <span className="text-[#D7FE51] font-bold text-lg">$2.15 total</span>
+            <span className="text-[#F81819] font-bold text-lg">$2.15 total</span>
           </div>
         </motion.div>
       </div>
@@ -1023,7 +1023,7 @@ function PrivacySection() {
 
   return (
     <section id="privacy" className="py-32 md:py-48 bg-black relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-tr from-[#D7FE51]/5 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#F81819]/5 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -1032,14 +1032,14 @@ function PrivacySection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
-              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+            <span className="inline-flex items-center gap-2 text-[#F81819] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#F81819]" />
               Technology
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]">
               Privacy By
               <br />
-              <span className="text-[#D7FE51]">Design</span>
+              <span className="text-[#F81819]">Design</span>
             </h2>
             <p className="text-xl text-white/50 leading-relaxed mb-10 max-w-lg">
               Advanced cryptographic protocols protect your identity while enabling seamless spending worldwide.
@@ -1053,9 +1053,9 @@ function PrivacySection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-4 p-4 bg-white/[0.03] rounded-2xl border border-white/5 hover:border-[#D7FE51]/20 transition-colors group"
+                  className="flex items-start gap-4 p-4 bg-white/[0.03] rounded-2xl border border-white/5 hover:border-[#F81819]/20 transition-colors group"
                 >
-                  <div className="w-10 h-10 bg-[#D7FE51] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 bg-[#F81819] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <feature.icon className="w-5 h-5 text-black" />
                   </div>
                   <div>
@@ -1080,7 +1080,7 @@ function PrivacySection() {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="absolute -top-4 -right-4 bg-[#D7FE51] rounded-2xl p-4 shadow-xl shadow-[#D7FE51]/20"
+              className="absolute -top-4 -right-4 bg-[#F81819] rounded-2xl p-4 shadow-xl shadow-[#F81819]/20"
             >
               <ShieldCheck className="w-8 h-8 text-black" />
             </motion.div>
@@ -1090,7 +1090,7 @@ function PrivacySection() {
               transition={{ duration: 5, repeat: Infinity, delay: 0.5 }}
               className="absolute -bottom-4 -left-4 bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/20"
             >
-              <Lock className="w-8 h-8 text-[#D7FE51]" />
+              <Lock className="w-8 h-8 text-[#F81819]" />
             </motion.div>
           </motion.div>
         </div>
@@ -1110,7 +1110,7 @@ function FAQSection() {
 
   return (
     <section id="faq" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-[#F81819]/5 via-transparent to-transparent" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
@@ -1120,23 +1120,23 @@ function FAQSection() {
             viewport={{ once: true }}
             className="lg:col-span-4"
           >
-            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
-              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+            <span className="inline-flex items-center gap-2 text-[#F81819] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#F81819]" />
               FAQ
             </span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Got <span className="text-[#D7FE51]">Questions?</span>
+              Got <span className="text-[#F81819]">Questions?</span>
             </h2>
             <p className="text-lg text-white/50 mb-8">
               Everything you need to know about EtheraPay
             </p>
             
             <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.02] rounded-3xl p-6 border border-white/10">
-              <MessageCircle className="w-10 h-10 text-[#D7FE51] mb-4" />
+              <MessageCircle className="w-10 h-10 text-[#F81819] mb-4" />
               <h4 className="font-bold text-white mb-2">Still have questions?</h4>
               <p className="text-sm text-white/50 mb-4">Our team is here to help you get started</p>
               <a href="https://x.com/EtheraPay" target="_blank" rel="noopener noreferrer">
-                <Button size="sm" className="bg-[#D7FE51] text-black hover:bg-[#C4E946] rounded-xl">
+                <Button size="sm" className="bg-[#F81819] text-black hover:bg-[#E01617] rounded-xl">
                   Contact Us
                 </Button>
               </a>
@@ -1157,9 +1157,9 @@ function FAQSection() {
                     value={`item-${index}`}
                     className="border-none bg-gradient-to-br from-white/[0.06] to-white/[0.02] rounded-2xl overflow-hidden"
                   >
-                    <AccordionTrigger className="text-left hover:no-underline px-6 py-5 [&[data-state=open]]:bg-[#D7FE51]/10" data-testid={`accordion-faq-${index}`}>
+                    <AccordionTrigger className="text-left hover:no-underline px-6 py-5 [&[data-state=open]]:bg-[#F81819]/10" data-testid={`accordion-faq-${index}`}>
                       <div className="flex items-center gap-4 flex-1">
-                        <span className="text-[#D7FE51] font-bold text-lg">0{index + 1}</span>
+                        <span className="text-[#F81819] font-bold text-lg">0{index + 1}</span>
                         <span className="font-semibold text-white">{faq.q}</span>
                       </div>
                     </AccordionTrigger>
@@ -1191,8 +1191,8 @@ function Footer() {
               Convert digital assets to spendable virtual cards with complete privacy. Self-custody until you spend.
             </p>
             
-            <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full text-sm">
-              <div className="w-2 h-2 rounded-full bg-[#D7FE51] animate-pulse" />
+            <div className="inline-flex items-center gap-2 bg-[#F81819]/10 text-[#F81819] px-4 py-2 rounded-full text-sm">
+              <div className="w-2 h-2 rounded-full bg-[#F81819] animate-pulse" />
               All systems operational
             </div>
           </div>
@@ -1203,7 +1203,7 @@ function Footer() {
                 <h4 className="font-semibold text-white mb-4">Product</h4>
                 <ul className="space-y-3">
                   {["Starter Card", "Premium Card", "Enterprise", "API Docs"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#F81819] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
@@ -1211,7 +1211,7 @@ function Footer() {
                 <h4 className="font-semibold text-white mb-4">Company</h4>
                 <ul className="space-y-3">
                   {["About", "Careers", "Blog", "Press Kit"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#F81819] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
@@ -1219,7 +1219,7 @@ function Footer() {
                 <h4 className="font-semibold text-white mb-4">Resources</h4>
                 <ul className="space-y-3">
                   {["How It Works", "ZK Technology", "Security", "FAQ"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#F81819] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
@@ -1227,7 +1227,7 @@ function Footer() {
                 <h4 className="font-semibold text-white mb-4">Legal</h4>
                 <ul className="space-y-3">
                   {["Privacy", "Terms", "Cookies", "Compliance"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#D7FE51] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#F81819] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
@@ -1237,8 +1237,8 @@ function Footer() {
 
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <a href="https://x.com/EtheraPay" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#D7FE51]/10 transition-colors group">
-              <svg className="w-5 h-5 text-white/50 group-hover:text-[#D7FE51]" viewBox="0 0 24 24" fill="currentColor">
+            <a href="https://x.com/EtheraPay" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#F81819]/10 transition-colors group">
+              <svg className="w-5 h-5 text-white/50 group-hover:text-[#F81819]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
