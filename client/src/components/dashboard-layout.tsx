@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import spendlyLogo from "@assets/Frame_1171275070_1767892819937.png";
+import spendlyLogo from "@assets/Frame_1171275070_1767954871661.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [

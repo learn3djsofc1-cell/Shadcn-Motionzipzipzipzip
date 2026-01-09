@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield, Zap, CreditCard, Globe } from "lucide-react";
 import { z } from "zod";
-import spendlyLogo from "@assets/Frame_1171275070_1767892819937.png";
+import spendlyLogo from "@assets/Frame_1171275070_1767954871661.png";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 

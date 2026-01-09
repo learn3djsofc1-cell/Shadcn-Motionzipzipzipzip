@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, CreditCard, Globe } from "lucide-react";
 import { z } from "zod";
-import spendlyLogo from "@assets/Frame_1171275070_1767892819937.png";
+import spendlyLogo from "@assets/Frame_1171275070_1767954871661.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
