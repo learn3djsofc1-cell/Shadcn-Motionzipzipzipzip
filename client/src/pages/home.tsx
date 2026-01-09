@@ -88,7 +88,7 @@ function TechAnimation() {
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#000000]/20 to-[#000000]/5 backdrop-blur-sm border border-[#000000]/30"
+            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#F81819]/20 to-[#F81819]/5 backdrop-blur-sm border border-[#F81819]/30"
             style={{
               left: `${15 + (i % 3) * 30}%`,
               top: `${20 + Math.floor(i / 3) * 35}%`,
@@ -106,12 +106,12 @@ function TechAnimation() {
             }}
           >
             <div className="w-full h-full flex items-center justify-center">
-              {i === 0 && <Shield className="w-8 h-8 text-[#000000]" />}
-              {i === 1 && <Lock className="w-8 h-8 text-[#000000]" />}
-              {i === 2 && <Zap className="w-8 h-8 text-[#000000]" />}
-              {i === 3 && <CreditCard className="w-8 h-8 text-[#000000]" />}
-              {i === 4 && <KeyRound className="w-8 h-8 text-[#000000]" />}
-              {i === 5 && <Wallet className="w-8 h-8 text-[#000000]" />}
+              {i === 0 && <Shield className="w-8 h-8 text-[#F81819]" />}
+              {i === 1 && <Lock className="w-8 h-8 text-[#F81819]" />}
+              {i === 2 && <Zap className="w-8 h-8 text-[#F81819]" />}
+              {i === 3 && <CreditCard className="w-8 h-8 text-[#F81819]" />}
+              {i === 4 && <KeyRound className="w-8 h-8 text-[#F81819]" />}
+              {i === 5 && <Wallet className="w-8 h-8 text-[#F81819]" />}
             </div>
           </motion.div>
         ))}
