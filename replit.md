@@ -15,12 +15,12 @@ The frontend is built with React 18 and TypeScript, utilizing Wouter for routing
 
 **Dark Mode Theme**: The application uses a dark theme with:
 - **Primary Background**: Black (#000000)
-- **Primary Accent**: Neon Green (#D7FE51)
-- **Secondary Accent Shades**: #C4E946, #A8D435
+- **Primary Accent**: Red (#F81819)
+- **Secondary Accent Shades**: #E01617, #C91415
 - **Card Backgrounds**: Dark gray (#111111) with white/10 borders
 - **Text**: White with opacity variations (100%, 80%, 70%, 60%)
 
-Auth pages (Login/Signup) feature solid black backgrounds with dark card containers. The dashboard uses dark sidebar navigation with neon green accents. Virtual cards use dark gradients with neon green highlights.
+Auth pages (Login/Signup) feature solid black backgrounds with dark card containers. The dashboard uses dark sidebar navigation with red accents. Virtual cards use dark gradients with red highlights.
 
 ### Technical Implementations
 - **Frontend**: React 18, TypeScript, Wouter, TanStack React Query, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod.
