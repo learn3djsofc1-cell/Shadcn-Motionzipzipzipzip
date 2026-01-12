@@ -31,7 +31,7 @@ function FloatingCard({ delay = 0 }: { delay?: number }) {
         repeat: Infinity,
         ease: "easeInOut"
       }}
-      className="absolute w-48 h-28 rounded-xl bg-gradient-to-br from-[#F81819]/20 to-[#F81819]/5 border border-[#F81819]/30 backdrop-blur-sm"
+      className="absolute w-48 h-28 rounded-xl bg-gradient-to-br from-[#6366f1]/20 to-[#6366f1]/5 border border-[#6366f1]/30 backdrop-blur-sm"
       style={{
         left: `${20 + delay * 15}%`,
         top: `${30 + delay * 10}%`,
@@ -40,7 +40,7 @@ function FloatingCard({ delay = 0 }: { delay?: number }) {
     >
       <div className="p-3">
         <div className="flex items-center gap-2 mb-2">
-          <div className="w-6 h-4 bg-[#F81819]/40 rounded" />
+          <div className="w-6 h-4 bg-[#6366f1]/40 rounded" />
           <div className="flex-1 h-2 bg-white/10 rounded" />
         </div>
         <div className="h-2 bg-white/5 rounded w-3/4 mb-1" />
@@ -91,7 +91,7 @@ export default function LoginPage() {
         {/* Background Grid Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(#F81819 1px, transparent 1px), linear-gradient(90deg, #F81819 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(90deg, #6366f1 1px, transparent 1px)`,
             backgroundSize: '50px 50px'
           }} />
         </div>
@@ -108,7 +108,7 @@ export default function LoginPage() {
             opacity: [0.3, 0.5, 0.3]
           }}
           transition={{ duration: 5, repeat: Infinity }}
-          className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#F81819]/20 rounded-full blur-3xl"
+          className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#6366f1]/20 rounded-full blur-3xl"
         />
 
         {/* Content */}
@@ -126,7 +126,7 @@ export default function LoginPage() {
             <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
               Crypto to Card,
               <br />
-              <span className="text-[#F81819]">Instantly.</span>
+              <span className="text-[#6366f1]">Instantly.</span>
             </h1>
 
             <p className="text-white/70 text-lg mb-10 max-w-md">
@@ -143,8 +143,8 @@ export default function LoginPage() {
                   transition={{ delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#F81819]/10 flex items-center justify-center">
-                    <feature.icon className="w-5 h-5 text-[#F81819]" />
+                  <div className="w-10 h-10 rounded-lg bg-[#6366f1]/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-[#6366f1]" />
                   </div>
                   <span className="text-white/80">{feature.text}</span>
                 </motion.div>
@@ -178,8 +178,8 @@ export default function LoginPage() {
           <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
             <CardContent className="pt-6">
               <div className="flex justify-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-[#F81819]/10 flex items-center justify-center">
-                  <Shield className="w-8 h-8 text-[#F81819]" />
+                <div className="w-16 h-16 rounded-full bg-[#6366f1]/10 flex items-center justify-center">
+                  <Shield className="w-8 h-8 text-[#6366f1]" />
                 </div>
               </div>
 
@@ -193,10 +193,10 @@ export default function LoginPage() {
                         <FormLabel className="text-white/80">ZK ID</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#F81819]/60" />
+                            <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6366f1]/60" />
                             <Input 
                               placeholder="zk_xxxx..." 
-                              className="pl-10 bg-black border-[#F81819]/50 text-white placeholder:text-white/40 focus:border-[#F81819] focus:ring-[#F81819]"
+                              className="pl-10 bg-black border-[#6366f1]/50 text-white placeholder:text-white/40 focus:border-[#6366f1] focus:ring-[#6366f1]"
                               data-testid="input-zkid"
                               {...field} 
                             />
@@ -215,17 +215,17 @@ export default function LoginPage() {
                         <FormLabel className="text-white/80">Password</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#F81819]/60" />
+                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6366f1]/60" />
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Enter your password" 
-                              className="pl-10 pr-10 bg-black border-[#F81819]/50 text-white placeholder:text-white/40 focus:border-[#F81819] focus:ring-[#F81819]"
+                              className="pl-10 pr-10 bg-black border-[#6366f1]/50 text-white placeholder:text-white/40 focus:border-[#6366f1] focus:ring-[#6366f1]"
                               data-testid="input-password"
                               {...field} 
                             />
                             <button
                               type="button"
-                              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#F81819]"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6366f1]"
                               onClick={() => setShowPassword(!showPassword)}
                               data-testid="button-toggle-password"
                             >
@@ -240,7 +240,7 @@ export default function LoginPage() {
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-[#F81819] hover:bg-[#E01617] text-black font-semibold py-6" 
+                    className="w-full bg-[#6366f1] hover:bg-[#4f46e5] text-black font-semibold py-6" 
                     disabled={isLoggingIn}
                     data-testid="button-login"
                   >
@@ -253,7 +253,7 @@ export default function LoginPage() {
               <div className="mt-6 text-center">
                 <p className="text-sm text-gray-500">
                   Don't have an account?{" "}
-                  <Link href="/signup" className="text-[#F81819] font-medium hover:underline" data-testid="link-signup">
+                  <Link href="/signup" className="text-[#6366f1] font-medium hover:underline" data-testid="link-signup">
                     Create one
                   </Link>
                 </p>

@@ -38,7 +38,7 @@ function FloatingCard({ delay = 0 }: { delay?: number }) {
         repeat: Infinity,
         ease: "easeInOut"
       }}
-      className="absolute w-48 h-28 rounded-xl bg-gradient-to-br from-[#F81819]/20 to-[#F81819]/5 border border-[#F81819]/30 backdrop-blur-sm"
+      className="absolute w-48 h-28 rounded-xl bg-gradient-to-br from-[#6366f1]/20 to-[#6366f1]/5 border border-[#6366f1]/30 backdrop-blur-sm"
       style={{
         left: `${20 + delay * 15}%`,
         top: `${30 + delay * 10}%`,
@@ -47,7 +47,7 @@ function FloatingCard({ delay = 0 }: { delay?: number }) {
     >
       <div className="p-3">
         <div className="flex items-center gap-2 mb-2">
-          <div className="w-6 h-4 bg-[#F81819]/40 rounded" />
+          <div className="w-6 h-4 bg-[#6366f1]/40 rounded" />
           <div className="flex-1 h-2 bg-white/10 rounded" />
         </div>
         <div className="h-2 bg-white/5 rounded w-3/4 mb-1" />
@@ -117,8 +117,8 @@ export default function SignupPage() {
         >
           <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
             <CardContent className="pt-6 text-center">
-              <div className="w-16 h-16 bg-[#F81819]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-[#F81819]" />
+              <div className="w-16 h-16 bg-[#6366f1]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-8 h-8 text-[#6366f1]" />
               </div>
               
               <h1 className="text-2xl font-bold mb-2 text-white" data-testid="text-success-title">Account Created!</h1>
@@ -126,14 +126,14 @@ export default function SignupPage() {
                 Your unique ZK ID has been generated. Save it securely - you'll need it to log in.
               </p>
 
-              <div className="bg-[#F81819]/5 border-2 border-[#F81819] rounded-lg p-4 mb-6">
+              <div className="bg-[#6366f1]/5 border-2 border-[#6366f1] rounded-lg p-4 mb-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <Shield className="w-5 h-5 text-[#F81819]" />
-                  <span className="text-sm font-medium text-[#F81819]">Your ZK ID</span>
+                  <Shield className="w-5 h-5 text-[#6366f1]" />
+                  <span className="text-sm font-medium text-[#6366f1]">Your ZK ID</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <code 
-                    className="flex-1 bg-black rounded px-3 py-2 text-sm font-mono break-all text-left border border-[#F81819]/50 text-white"
+                    className="flex-1 bg-black rounded px-3 py-2 text-sm font-mono break-all text-left border border-[#6366f1]/50 text-white"
                     data-testid="text-zkid"
                   >
                     {generatedZkId}
@@ -142,22 +142,22 @@ export default function SignupPage() {
                     variant="outline" 
                     size="icon"
                     onClick={copyZkId}
-                    className="border-[#F81819] text-[#F81819] hover:bg-[#F81819]/10"
+                    className="border-[#6366f1] text-[#6366f1] hover:bg-[#6366f1]/10"
                     data-testid="button-copy-zkid"
                   >
-                    {copied ? <CheckCircle2 className="w-4 h-4 text-[#F81819]" /> : <Copy className="w-4 h-4" />}
+                    {copied ? <CheckCircle2 className="w-4 h-4 text-[#6366f1]" /> : <Copy className="w-4 h-4" />}
                   </Button>
                 </div>
               </div>
 
-              <div className="bg-[#F81819]/10 border border-[#F81819]/30 rounded-lg p-4 mb-6 text-left">
-                <p className="text-sm text-[#F81819]">
+              <div className="bg-[#6366f1]/10 border border-[#6366f1]/30 rounded-lg p-4 mb-6 text-left">
+                <p className="text-sm text-[#6366f1]">
                   <strong>Important:</strong> Save your ZK ID somewhere safe. This is your only way to access your account. We cannot recover it for you.
                 </p>
               </div>
 
               <Button 
-                className="w-full bg-[#F81819] hover:bg-[#E01617] text-black font-semibold py-6" 
+                className="w-full bg-[#6366f1] hover:bg-[#4f46e5] text-black font-semibold py-6" 
                 onClick={goToDashboard}
                 data-testid="button-go-dashboard"
               >
@@ -178,7 +178,7 @@ export default function SignupPage() {
         {/* Background Grid Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(#F81819 1px, transparent 1px), linear-gradient(90deg, #F81819 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(#6366f1 1px, transparent 1px), linear-gradient(90deg, #6366f1 1px, transparent 1px)`,
             backgroundSize: '50px 50px'
           }} />
         </div>
@@ -195,7 +195,7 @@ export default function SignupPage() {
             opacity: [0.3, 0.5, 0.3]
           }}
           transition={{ duration: 5, repeat: Infinity }}
-          className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#F81819]/20 rounded-full blur-3xl"
+          className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#6366f1]/20 rounded-full blur-3xl"
         />
 
         {/* Content */}
@@ -213,7 +213,7 @@ export default function SignupPage() {
             <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
               Start Your
               <br />
-              <span className="text-[#F81819]">Privacy Journey</span>
+              <span className="text-[#6366f1]">Privacy Journey</span>
             </h1>
 
             <p className="text-white/70 text-lg mb-10 max-w-md">
@@ -230,8 +230,8 @@ export default function SignupPage() {
                   transition={{ delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#F81819]/10 flex items-center justify-center">
-                    <feature.icon className="w-5 h-5 text-[#F81819]" />
+                  <div className="w-10 h-10 rounded-lg bg-[#6366f1]/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-[#6366f1]" />
                   </div>
                   <span className="text-white/80">{feature.text}</span>
                 </motion.div>
@@ -265,8 +265,8 @@ export default function SignupPage() {
           <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
             <CardContent className="pt-6">
               <div className="flex justify-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-[#F81819]/10 flex items-center justify-center">
-                  <Sparkles className="w-8 h-8 text-[#F81819]" />
+                <div className="w-16 h-16 rounded-full bg-[#6366f1]/10 flex items-center justify-center">
+                  <Sparkles className="w-8 h-8 text-[#6366f1]" />
                 </div>
               </div>
 
@@ -280,17 +280,17 @@ export default function SignupPage() {
                         <FormLabel className="text-white/80">Password</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#F81819]/60" />
+                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6366f1]/60" />
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Create a strong password" 
-                              className="pl-10 pr-10 bg-black border-[#F81819]/50 text-white placeholder:text-white/40 focus:border-[#F81819] focus:ring-[#F81819]"
+                              className="pl-10 pr-10 bg-black border-[#6366f1]/50 text-white placeholder:text-white/40 focus:border-[#6366f1] focus:ring-[#6366f1]"
                               data-testid="input-password"
                               {...field} 
                             />
                             <button
                               type="button"
-                              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#F81819]"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6366f1]"
                               onClick={() => setShowPassword(!showPassword)}
                               data-testid="button-toggle-password"
                             >
@@ -311,11 +311,11 @@ export default function SignupPage() {
                         <FormLabel className="text-white/80">Confirm Password</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#F81819]/60" />
+                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6366f1]/60" />
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Confirm your password" 
-                              className="pl-10 bg-black border-[#F81819]/50 text-white placeholder:text-white/40 focus:border-[#F81819] focus:ring-[#F81819]"
+                              className="pl-10 bg-black border-[#6366f1]/50 text-white placeholder:text-white/40 focus:border-[#6366f1] focus:ring-[#6366f1]"
                               data-testid="input-confirm-password"
                               {...field} 
                             />
@@ -328,7 +328,7 @@ export default function SignupPage() {
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-[#F81819] hover:bg-[#E01617] text-black font-semibold py-6" 
+                    className="w-full bg-[#6366f1] hover:bg-[#4f46e5] text-black font-semibold py-6" 
                     disabled={isSigningUp}
                     data-testid="button-signup"
                   >
@@ -341,7 +341,7 @@ export default function SignupPage() {
               <div className="mt-6 text-center">
                 <p className="text-sm text-white/60">
                   Already have an account?{" "}
-                  <Link href="/login" className="text-[#F81819] font-medium hover:underline" data-testid="link-login">
+                  <Link href="/login" className="text-[#6366f1] font-medium hover:underline" data-testid="link-login">
                     Sign in
                   </Link>
                 </p>

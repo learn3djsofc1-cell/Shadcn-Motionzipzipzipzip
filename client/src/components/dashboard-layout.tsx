@@ -90,14 +90,14 @@ function DashboardSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      className={isActive ? "bg-[#F81819]/10 text-[#F81819] hover:bg-[#F81819]/15" : "text-white/70 hover:bg-white/5 hover:text-white"}
+                      className={isActive ? "bg-[#6366f1]/10 text-[#6366f1] hover:bg-[#6366f1]/15" : "text-white/70 hover:bg-white/5 hover:text-white"}
                     >
                       <Link 
                         href={item.url} 
                         onClick={handleNavClick}
                         data-testid={`link-${item.title.toLowerCase()}`}
                       >
-                        <item.icon className={`w-4 h-4 ${isActive ? "text-[#F81819]" : ""}`} />
+                        <item.icon className={`w-4 h-4 ${isActive ? "text-[#6366f1]" : ""}`} />
                         <span>{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
@@ -114,7 +114,7 @@ function DashboardSidebar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="w-full justify-start gap-2 px-2 hover:bg-white/5 text-white" data-testid="button-user-menu">
               <Avatar className="w-8 h-8">
-                <AvatarFallback className="bg-[#F81819] text-black text-sm">
+                <AvatarFallback className="bg-[#6366f1] text-black text-sm">
                   <KeyRound className="w-4 h-4" />
                 </AvatarFallback>
               </Avatar>
@@ -156,7 +156,7 @@ function DashboardHeader({ children }: { children: React.ReactNode }) {
     <div className="flex-1 flex flex-col">
       <header className="h-16 border-b border-white/10 bg-black flex items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-4">
-          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-white/60 hover:text-[#F81819]" />
+          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-white/60 hover:text-[#6366f1]" />
           <h1 className="text-lg font-semibold hidden sm:block text-white" data-testid="text-page-title">
             {menuItems.find(item => 
               item.url === location || 
@@ -165,7 +165,7 @@ function DashboardHeader({ children }: { children: React.ReactNode }) {
           </h1>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="text-white/60 hover:text-[#F81819] hover:bg-[#F81819]/10" data-testid="button-notifications">
+          <Button variant="ghost" size="icon" className="text-white/60 hover:text-[#6366f1] hover:bg-[#6366f1]/10" data-testid="button-notifications">
             <Bell className="w-5 h-5" />
           </Button>
         </div>

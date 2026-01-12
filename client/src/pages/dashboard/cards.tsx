@@ -95,7 +95,7 @@ function VirtualCardDisplay({
           ? "bg-gradient-to-br from-gray-400 to-gray-600"
           : isMastercard 
             ? "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-white/10"
-            : "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-[#F81819]/30"
+            : "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-[#6366f1]/30"
       }`}>
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50" />
         
@@ -187,7 +187,7 @@ function VirtualCardDisplay({
             variant="ghost" 
             size="icon"
             onClick={onToggleDetails}
-            className="h-9 w-9 rounded-xl hover:bg-[#F81819]/10 hover:text-[#F81819]"
+            className="h-9 w-9 rounded-xl hover:bg-[#6366f1]/10 hover:text-[#6366f1]"
           >
             {showDetails ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </Button>
@@ -326,7 +326,7 @@ export default function CardsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-[#F81819]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
       </div>
     );
   }
@@ -341,7 +341,7 @@ export default function CardsPage() {
         <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button 
-              className="bg-[#F81819] hover:bg-[#E01617] text-black rounded-xl h-11 px-5" 
+              className="bg-[#6366f1] hover:bg-[#4f46e5] text-black rounded-xl h-11 px-5" 
               disabled={!canCreateMore}
             >
               <Plus className="w-4 h-4 mr-2" />
@@ -379,7 +379,7 @@ export default function CardsPage() {
                       onClick={() => setNewCardType(type)}
                       className={`relative p-4 rounded-xl border-2 transition-all ${
                         newCardType === type && !disabled
-                          ? "border-[#F81819] bg-[#F81819]/5"
+                          ? "border-[#6366f1] bg-[#6366f1]/5"
                           : disabled
                           ? "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed"
                           : "border-gray-200 hover:border-gray-300"
@@ -389,7 +389,7 @@ export default function CardsPage() {
                       <p className="font-medium text-sm text-left">{label}</p>
                       <p className="text-xs text-white/60 text-left">{wallet} Wallet</p>
                       {newCardType === type && !disabled && (
-                        <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#F81819]" />
+                        <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#6366f1]" />
                       )}
                       {disabled && (
                         <Badge className="absolute top-2 right-2 text-xs bg-white/10 text-white/60">Created</Badge>
@@ -404,7 +404,7 @@ export default function CardsPage() {
                 Cancel
               </Button>
               <Button 
-                className="bg-[#F81819] hover:bg-[#E01617] text-black rounded-xl" 
+                className="bg-[#6366f1] hover:bg-[#4f46e5] text-black rounded-xl" 
                 onClick={handleCreateCard}
                 disabled={createCardMutation.isPending}
               >
@@ -416,11 +416,11 @@ export default function CardsPage() {
         </Dialog>
       </div>
 
-      <Card className="border-0 shadow-sm bg-[#F81819]/5 rounded-2xl">
+      <Card className="border-0 shadow-sm bg-[#6366f1]/5 rounded-2xl">
         <CardContent className="p-5">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F81819]/10 flex items-center justify-center flex-shrink-0">
-              <Info className="w-5 h-5 text-[#F81819]" />
+            <div className="w-10 h-10 rounded-xl bg-[#6366f1]/10 flex items-center justify-center flex-shrink-0">
+              <Info className="w-5 h-5 text-[#6366f1]" />
             </div>
             <div>
               <p className="font-semibold text-white">How It Works</p>
@@ -445,7 +445,7 @@ export default function CardsPage() {
                 Create your first virtual card to start making payments anywhere cards are accepted.
               </p>
               <Button 
-                className="bg-[#F81819] hover:bg-[#E01617] text-black rounded-xl h-11 px-6" 
+                className="bg-[#6366f1] hover:bg-[#4f46e5] text-black rounded-xl h-11 px-6" 
                 onClick={() => setCreateDialogOpen(true)}
               >
                 <Plus className="w-4 h-4 mr-2" />
@@ -478,12 +478,12 @@ export default function CardsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               onClick={() => setCreateDialogOpen(true)}
-              className="aspect-[1.6/1] rounded-2xl border-2 border-dashed border-[#F81819]/30 flex flex-col items-center justify-center cursor-pointer hover:border-[#F81819] hover:bg-[#F81819]/5 transition-all group"
+              className="aspect-[1.6/1] rounded-2xl border-2 border-dashed border-[#6366f1]/30 flex flex-col items-center justify-center cursor-pointer hover:border-[#6366f1] hover:bg-[#6366f1]/5 transition-all group"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#F81819]/10 flex items-center justify-center mb-3 group-hover:bg-[#F81819]/20 transition-colors">
-                <Plus className="w-7 h-7 text-[#F81819]" />
+              <div className="w-14 h-14 rounded-2xl bg-[#6366f1]/10 flex items-center justify-center mb-3 group-hover:bg-[#6366f1]/20 transition-colors">
+                <Plus className="w-7 h-7 text-[#6366f1]" />
               </div>
-              <p className="font-medium text-[#F81819]">Add New Card</p>
+              <p className="font-medium text-[#6366f1]">Add New Card</p>
               <p className="text-sm text-white/40">
                 {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"}
               </p>

@@ -92,7 +92,7 @@ export default function DashboardOverview() {
     <div className="space-y-8 max-w-6xl mx-auto">
       {isNewUser ? (
         <motion.div {...fadeIn}>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F81819] via-[#E01617] to-[#C91415] p-8 md:p-12">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#6366f1] via-[#4f46e5] to-[#4338ca] p-8 md:p-12">
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#111]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#111]/5 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2" />
             
@@ -113,7 +113,7 @@ export default function DashboardOverview() {
               
               <div className="flex flex-wrap gap-4">
                 <Link href="/dashboard/topup">
-                  <Button size="lg" className="bg-[#111] text-[#F81819] hover:bg-[#111]/90 rounded-xl px-6 h-12 font-semibold shadow-lg">
+                  <Button size="lg" className="bg-[#111] text-[#6366f1] hover:bg-[#111]/90 rounded-xl px-6 h-12 font-semibold shadow-lg">
                     <Wallet className="w-5 h-5 mr-2" />
                     Create First Wallet
                   </Button>
@@ -124,7 +124,7 @@ export default function DashboardOverview() {
         </motion.div>
       ) : (
         <motion.div {...fadeIn}>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F81819] via-[#E01617] to-[#C91415] p-6 md:p-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#6366f1] via-[#4f46e5] to-[#4338ca] p-6 md:p-8">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#111]/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
             
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -154,7 +154,7 @@ export default function DashboardOverview() {
               
               <div className="flex gap-3">
                 <Link href="/dashboard/topup">
-                  <Button className="bg-[#111] text-[#F81819] hover:bg-[#111]/90 rounded-xl h-11 px-5 font-semibold">
+                  <Button className="bg-[#111] text-[#6366f1] hover:bg-[#111]/90 rounded-xl h-11 px-5 font-semibold">
                     <Plus className="w-4 h-4 mr-2" />
                     Top Up
                   </Button>
@@ -183,12 +183,12 @@ export default function DashboardOverview() {
                 key={item.step}
                 className={`relative p-5 rounded-2xl border-2 transition-all ${
                   item.active 
-                    ? "border-[#F81819] bg-[#F81819]/5" 
+                    ? "border-[#6366f1] bg-[#6366f1]/5" 
                     : "border-white/10 bg-[#111]"
                 }`}
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${
-                  item.active ? "bg-[#F81819] text-white" : "bg-white/10 text-white/40"
+                  item.active ? "bg-[#6366f1] text-white" : "bg-white/10 text-white/40"
                 }`}>
                   <item.icon className="w-5 h-5" />
                 </div>
@@ -199,7 +199,7 @@ export default function DashboardOverview() {
                   {item.desc}
                 </p>
                 <div className={`absolute top-4 right-4 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                  item.active ? "bg-[#F81819] text-white" : "bg-white/10 text-white/40"
+                  item.active ? "bg-[#6366f1] text-white" : "bg-white/10 text-white/40"
                 }`}>
                   {item.step}
                 </div>
@@ -211,7 +211,7 @@ export default function DashboardOverview() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Active Cards", value: activeCardsCount, icon: CreditCard, color: "bg-[#F81819]", loading: isLoadingCards },
+          { label: "Active Cards", value: activeCardsCount, icon: CreditCard, color: "bg-[#6366f1]", loading: isLoadingCards },
           { label: "Wallets", value: walletsData?.wallets?.length || 0, icon: Wallet, color: "bg-blue-500", loading: isLoadingWallets },
           { label: "This Month", value: "$0", icon: TrendingUp, color: "bg-orange-500", loading: false },
           { label: "Transactions", value: "0", icon: ArrowUpRight, color: "bg-emerald-500", loading: false },
@@ -243,7 +243,7 @@ export default function DashboardOverview() {
               <div className="flex items-center justify-between mb-6">
                 <h3 className="font-semibold text-white text-lg">Your Wallets</h3>
                 <Link href="/dashboard/topup">
-                  <Button variant="ghost" size="sm" className="text-[#F81819] hover:bg-[#F81819]/10 rounded-lg">
+                  <Button variant="ghost" size="sm" className="text-[#6366f1] hover:bg-[#6366f1]/10 rounded-lg">
                     Manage <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
@@ -251,7 +251,7 @@ export default function DashboardOverview() {
               
               {isLoadingWallets ? (
                 <div className="flex justify-center py-12">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#F81819]" />
+                  <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
                 </div>
               ) : !hasWallets ? (
                 <div className="text-center py-12">
@@ -260,7 +260,7 @@ export default function DashboardOverview() {
                   </div>
                   <p className="text-white/60 mb-4">No wallets yet</p>
                   <Link href="/dashboard/topup">
-                    <Button className="bg-[#F81819] hover:bg-[#E01617] rounded-xl">
+                    <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl">
                       <Plus className="w-4 h-4 mr-2" />
                       Create Wallet
                     </Button>
@@ -312,7 +312,7 @@ export default function DashboardOverview() {
               <div className="flex items-center justify-between mb-6">
                 <h3 className="font-semibold text-white text-lg">Virtual Cards</h3>
                 <Link href="/dashboard/cards">
-                  <Button variant="ghost" size="sm" className="text-[#F81819] hover:bg-[#F81819]/10 rounded-lg">
+                  <Button variant="ghost" size="sm" className="text-[#6366f1] hover:bg-[#6366f1]/10 rounded-lg">
                     View All <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
@@ -320,7 +320,7 @@ export default function DashboardOverview() {
               
               {isLoadingCards ? (
                 <div className="flex justify-center py-12">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#F81819]" />
+                  <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
                 </div>
               ) : cards.length === 0 ? (
                 <div className="text-center py-12">
@@ -333,7 +333,7 @@ export default function DashboardOverview() {
                   </p>
                   {!isNewUser && (
                     <Link href="/dashboard/cards">
-                      <Button className="bg-[#F81819] hover:bg-[#E01617] rounded-xl">
+                      <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl">
                         <Plus className="w-4 h-4 mr-2" />
                         Create Card
                       </Button>
@@ -350,7 +350,7 @@ export default function DashboardOverview() {
                       <div className="flex items-center gap-4">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                           card.cardType === "visa" 
-                            ? "bg-gradient-to-br from-[#F81819] to-[#C91415]" 
+                            ? "bg-gradient-to-br from-[#6366f1] to-[#4338ca]" 
                             : "bg-gradient-to-br from-[#6B21A8] to-[#4C1D95]"
                         }`}>
                           <CreditCard className="w-6 h-6 text-white" />
@@ -373,17 +373,17 @@ export default function DashboardOverview() {
       </div>
 
       <motion.div {...fadeIn} transition={{ delay: 0.3 }}>
-        <Card className="border-0 shadow-sm bg-gradient-to-r from-[#F81819]/10 to-[#C91415]/10 rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-sm bg-gradient-to-r from-[#6366f1]/10 to-[#4338ca]/10 rounded-2xl overflow-hidden">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#F81819] flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#6366f1] flex items-center justify-center flex-shrink-0">
                   <Shield className="w-6 h-6 text-white" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold text-white">Upgrade Your Limits</h3>
-                    <Badge className="bg-[#F81819] text-white text-xs">Basic</Badge>
+                    <Badge className="bg-[#6366f1] text-white text-xs">Basic</Badge>
                   </div>
                   <p className="text-sm text-white/70">
                     Complete verification to unlock higher spending limits up to $25,000/month
@@ -391,7 +391,7 @@ export default function DashboardOverview() {
                 </div>
               </div>
               <Link href="/dashboard/settings">
-                <Button className="bg-[#F81819] hover:bg-[#E01617] rounded-xl whitespace-nowrap">
+                <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl whitespace-nowrap">
                   <Zap className="w-4 h-4 mr-2" />
                   Verify Now
                 </Button>
