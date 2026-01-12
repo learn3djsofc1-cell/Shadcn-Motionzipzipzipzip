@@ -59,7 +59,7 @@ export default function TransactionsPage() {
     const iconClass = "w-5 h-5";
     switch (type) {
       case "payment":
-        return <ArrowUpRight className={`${iconClass} text-red-500`} />;
+        return <ArrowUpRight className={`${iconClass} text-indigo-500`} />;
       case "topup":
         return <ArrowDownLeft className={`${iconClass} text-emerald-500`} />;
       case "refund":
@@ -73,7 +73,7 @@ export default function TransactionsPage() {
     const styles = {
       completed: "bg-emerald-100 text-emerald-700",
       pending: "bg-amber-100 text-amber-700",
-      failed: "bg-red-100 text-red-700",
+      failed: "bg-indigo-100 text-indigo-700",
     };
     return (
       <Badge className={styles[status as keyof typeof styles] || "bg-white/10 text-gray-700"}>
@@ -165,7 +165,7 @@ export default function TransactionsPage() {
                 >
                   <div className="flex items-center gap-4">
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                      tx.type === "payment" ? "bg-red-100" :
+                      tx.type === "payment" ? "bg-indigo-100" :
                       tx.type === "topup" ? "bg-emerald-100" : "bg-blue-100"
                     }`}>
                       {getTypeIcon(tx.type)}
@@ -183,7 +183,7 @@ export default function TransactionsPage() {
                   <div className="text-right flex items-center gap-4">
                     {getStatusBadge(tx.status)}
                     <p className={`font-semibold text-lg ${
-                      tx.type === "payment" ? "text-red-600" : "text-emerald-600"
+                      tx.type === "payment" ? "text-indigo-600" : "text-emerald-600"
                     }`}>
                       {tx.type === "payment" ? "-" : "+"}${Math.abs(tx.amount).toFixed(2)}
                     </p>
@@ -204,7 +204,7 @@ export default function TransactionsPage() {
             <div className="space-y-6 py-4">
               <div className="flex items-center gap-4">
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
-                  selectedTransaction.type === "payment" ? "bg-red-100" :
+                  selectedTransaction.type === "payment" ? "bg-indigo-100" :
                   selectedTransaction.type === "topup" ? "bg-emerald-100" : "bg-blue-100"
                 }`}>
                   {getTypeIcon(selectedTransaction.type)}
@@ -219,7 +219,7 @@ export default function TransactionsPage() {
                 <div className="p-4 rounded-xl bg-white/5">
                   <p className="text-sm text-white/60 mb-1">Amount</p>
                   <p className={`font-semibold text-xl ${
-                    selectedTransaction.type === "payment" ? "text-red-600" : "text-emerald-600"
+                    selectedTransaction.type === "payment" ? "text-indigo-600" : "text-emerald-600"
                   }`}>
                     {selectedTransaction.type === "payment" ? "-" : "+"}
                     ${Math.abs(selectedTransaction.amount).toFixed(2)}

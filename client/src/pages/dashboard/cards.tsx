@@ -205,7 +205,7 @@ function VirtualCardDisplay({
             size="icon"
             onClick={onDelete}
             disabled={isUpdating}
-            className="h-9 w-9 rounded-xl hover:bg-red-50 hover:text-red-600"
+            className="h-9 w-9 rounded-xl hover:bg-indigo-50 hover:text-indigo-600"
           >
             <Trash2 className="w-4 h-4" />
           </Button>

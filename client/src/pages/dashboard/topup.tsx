@@ -464,10 +464,10 @@ export default function TopUpPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-red-50 border border-red-200">
+            <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
               <div className="flex gap-3">
-                <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />
-                <p className="text-sm text-red-700">
+                <AlertCircle className="w-5 h-5 text-indigo-600 flex-shrink-0" />
+                <p className="text-sm text-indigo-700">
                   <strong>Never share</strong> your private key. Anyone with it can access your funds.
                 </p>
               </div>

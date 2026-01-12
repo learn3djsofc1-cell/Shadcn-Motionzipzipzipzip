@@ -138,7 +138,7 @@ function DashboardSidebar() {
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-white/10" />
-            <DropdownMenuItem className="text-red-400 focus:bg-red-500/10" onClick={handleLogout} data-testid="menu-item-logout">
+            <DropdownMenuItem className="text-indigo-400 focus:bg-indigo-500/10" onClick={handleLogout} data-testid="menu-item-logout">
               <LogOut className="w-4 h-4 mr-2" />
               Sign Out
             </DropdownMenuItem>
