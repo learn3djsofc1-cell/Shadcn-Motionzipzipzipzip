@@ -188,18 +188,18 @@ export default function DashboardOverview() {
                 }`}
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${
-                  item.active ? "bg-[#6366f1] text-white" : "bg-white/10 text-white/40"
+                  item.active ? "bg-[#6366f1] text-[#DFDFD6]" : "bg-white/10 text-[#98989F]"
                 }`}>
                   <item.icon className="w-5 h-5" />
                 </div>
-                <p className={`font-semibold ${item.active ? "text-white" : "text-white/40"}`}>
+                <p className={`font-semibold ${item.active ? "text-[#DFDFD6]" : "text-[#98989F]"}`}>
                   {item.title}
                 </p>
-                <p className={`text-sm ${item.active ? "text-white/60" : "text-gray-300"}`}>
+                <p className={`text-sm ${item.active ? "text-[#98989F]" : "text-gray-300"}`}>
                   {item.desc}
                 </p>
                 <div className={`absolute top-4 right-4 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                  item.active ? "bg-[#6366f1] text-white" : "bg-white/10 text-white/40"
+                  item.active ? "bg-[#6366f1] text-[#DFDFD6]" : "bg-white/10 text-[#98989F]"
                 }`}>
                   {item.step}
                 </div>
@@ -221,13 +221,13 @@ export default function DashboardOverview() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-white/60 text-sm font-medium">{stat.label}</p>
-                    <p className="text-2xl font-bold text-white mt-1">
+                    <p className="text-[#98989F] text-sm font-medium">{stat.label}</p>
+                    <p className="text-2xl font-bold text-[#DFDFD6] mt-1">
                       {stat.loading ? <Loader2 className="w-5 h-5 animate-spin" /> : stat.value}
                     </p>
                   </div>
                   <div className={`w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
-                    <stat.icon className="w-5 h-5 text-white" />
+                    <stat.icon className="w-5 h-5 text-[#DFDFD6]" />
                   </div>
                 </div>
               </CardContent>
@@ -241,7 +241,7 @@ export default function DashboardOverview() {
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="font-semibold text-white text-lg">Your Wallets</h3>
+                <h3 className="font-semibold text-[#DFDFD6] text-lg">Your Wallets</h3>
                 <Link href="/dashboard/topup">
                   <Button variant="ghost" size="sm" className="text-[#6366f1] hover:bg-[#6366f1]/10 rounded-lg">
                     Manage <ChevronRight className="w-4 h-4 ml-1" />
@@ -256,9 +256,9 @@ export default function DashboardOverview() {
               ) : !hasWallets ? (
                 <div className="text-center py-12">
                   <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-4">
-                    <Wallet className="w-8 h-8 text-white/40" />
+                    <Wallet className="w-8 h-8 text-[#98989F]" />
                   </div>
-                  <p className="text-white/60 mb-4">No wallets yet</p>
+                  <p className="text-[#98989F] mb-4">No wallets yet</p>
                   <Link href="/dashboard/topup">
                     <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl">
                       <Plus className="w-4 h-4 mr-2" />
@@ -283,17 +283,17 @@ export default function DashboardOverview() {
                             {isSol ? <SiSolana className="w-6 h-6" /> : <SiEthereum className="w-6 h-6" />}
                           </div>
                           <div>
-                            <p className="font-semibold text-white">{wallet.currency}</p>
-                            <p className="text-sm text-white/60 font-mono">
+                            <p className="font-semibold text-[#DFDFD6]">{wallet.currency}</p>
+                            <p className="text-sm text-[#98989F] font-mono">
                               {wallet.address.slice(0, 6)}...{wallet.address.slice(-4)}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-semibold text-white">
+                          <p className="font-semibold text-[#DFDFD6]">
                             ${(balance?.usdValue || 0).toFixed(2)}
                           </p>
-                          <p className="text-sm text-white/60">
+                          <p className="text-sm text-[#98989F]">
                             {(balance?.balance || 0).toFixed(4)} {wallet.currency}
                           </p>
                         </div>
@@ -310,7 +310,7 @@ export default function DashboardOverview() {
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="font-semibold text-white text-lg">Virtual Cards</h3>
+                <h3 className="font-semibold text-[#DFDFD6] text-lg">Virtual Cards</h3>
                 <Link href="/dashboard/cards">
                   <Button variant="ghost" size="sm" className="text-[#6366f1] hover:bg-[#6366f1]/10 rounded-lg">
                     View All <ChevronRight className="w-4 h-4 ml-1" />
@@ -325,10 +325,10 @@ export default function DashboardOverview() {
               ) : cards.length === 0 ? (
                 <div className="text-center py-12">
                   <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-4">
-                    <CreditCard className="w-8 h-8 text-white/40" />
+                    <CreditCard className="w-8 h-8 text-[#98989F]" />
                   </div>
-                  <p className="text-white/60 mb-1">No cards created</p>
-                  <p className="text-sm text-white/40 mb-4">
+                  <p className="text-[#98989F] mb-1">No cards created</p>
+                  <p className="text-sm text-[#98989F] mb-4">
                     {isNewUser ? "Create a wallet first" : "Create your first card"}
                   </p>
                   {!isNewUser && (
@@ -353,14 +353,14 @@ export default function DashboardOverview() {
                             ? "bg-gradient-to-br from-[#6366f1] to-[#4338ca]" 
                             : "bg-gradient-to-br from-[#6B21A8] to-[#4C1D95]"
                         }`}>
-                          <CreditCard className="w-6 h-6 text-white" />
+                          <CreditCard className="w-6 h-6 text-[#DFDFD6]" />
                         </div>
                         <div>
-                          <p className="font-semibold text-white">{card.name}</p>
-                          <p className="text-sm text-white/60">•••• {card.last4}</p>
+                          <p className="font-semibold text-[#DFDFD6]">{card.name}</p>
+                          <p className="text-sm text-[#98989F]">•••• {card.last4}</p>
                         </div>
                       </div>
-                      <Badge className={card.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-white/10 text-white/70"}>
+                      <Badge className={card.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-white/10 text-[#98989F]"}>
                         {card.status}
                       </Badge>
                     </div>
@@ -378,14 +378,14 @@ export default function DashboardOverview() {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#6366f1] flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-6 h-6 text-white" />
+                  <Shield className="w-6 h-6 text-[#DFDFD6]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-white">Upgrade Your Limits</h3>
-                    <Badge className="bg-[#6366f1] text-white text-xs">Basic</Badge>
+                    <h3 className="font-semibold text-[#DFDFD6]">Upgrade Your Limits</h3>
+                    <Badge className="bg-[#6366f1] text-[#DFDFD6] text-xs">Basic</Badge>
                   </div>
-                  <p className="text-sm text-white/70">
+                  <p className="text-sm text-[#98989F]">
                     Complete verification to unlock higher spending limits up to $25,000/month
                   </p>
                 </div>

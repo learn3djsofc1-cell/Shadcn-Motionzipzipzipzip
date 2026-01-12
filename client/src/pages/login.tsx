@@ -120,16 +120,16 @@ export default function LoginPage() {
           >
             <Link href="/" className="inline-flex items-center gap-3 mb-8">
               <img src={spendlyLogo} alt="Spendly" className="w-12 h-12" />
-              <span className="text-2xl font-bold text-white">Spendly</span>
+              <span className="text-2xl font-bold text-[#DFDFD6]">Spendly</span>
             </Link>
 
-            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-4xl xl:text-5xl font-bold text-[#DFDFD6] mb-6 leading-tight">
               Crypto to Card,
               <br />
               <span className="text-[#6366f1]">Instantly.</span>
             </h1>
 
-            <p className="text-white/70 text-lg mb-10 max-w-md">
+            <p className="text-[#98989F] text-lg mb-10 max-w-md">
               Convert your cryptocurrency into virtual payment cards with complete privacy. 
               No custody, no tracking, just sovereign spending.
             </p>
@@ -146,7 +146,7 @@ export default function LoginPage() {
                   <div className="w-10 h-10 rounded-lg bg-[#6366f1]/10 flex items-center justify-center">
                     <feature.icon className="w-5 h-5 text-[#6366f1]" />
                   </div>
-                  <span className="text-white/80">{feature.text}</span>
+                  <span className="text-[#DFDFD6]">{feature.text}</span>
                 </motion.div>
               ))}
             </div>
@@ -166,13 +166,13 @@ export default function LoginPage() {
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
               <img src={spendlyLogo} alt="Spendly" className="w-10 h-10" />
-              <span className="text-xl font-bold text-white">Spendly</span>
+              <span className="text-xl font-bold text-[#DFDFD6]">Spendly</span>
             </Link>
           </div>
 
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2 text-white" data-testid="text-login-title">Welcome Back</h1>
-            <p className="text-white/70">Enter your ZK ID to access your account</p>
+            <h1 className="text-3xl font-bold mb-2 text-[#DFDFD6]" data-testid="text-login-title">Welcome Back</h1>
+            <p className="text-[#98989F]">Enter your ZK ID to access your account</p>
           </div>
 
           <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
@@ -190,13 +190,13 @@ export default function LoginPage() {
                     name="zkId"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white/80">ZK ID</FormLabel>
+                        <FormLabel className="text-[#DFDFD6]">ZK ID</FormLabel>
                         <FormControl>
                           <div className="relative">
                             <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6366f1]/60" />
                             <Input 
                               placeholder="zk_xxxx..." 
-                              className="pl-10 bg-black border-[#6366f1]/50 text-white placeholder:text-white/40 focus:border-[#6366f1] focus:ring-[#6366f1]"
+                              className="pl-10 bg-black border-[#6366f1]/50 text-[#DFDFD6] placeholder:text-[#98989F] focus:border-[#6366f1] focus:ring-[#6366f1]"
                               data-testid="input-zkid"
                               {...field} 
                             />
@@ -212,14 +212,14 @@ export default function LoginPage() {
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-white/80">Password</FormLabel>
+                        <FormLabel className="text-[#DFDFD6]">Password</FormLabel>
                         <FormControl>
                           <div className="relative">
                             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#6366f1]/60" />
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Enter your password" 
-                              className="pl-10 pr-10 bg-black border-[#6366f1]/50 text-white placeholder:text-white/40 focus:border-[#6366f1] focus:ring-[#6366f1]"
+                              className="pl-10 pr-10 bg-black border-[#6366f1]/50 text-[#DFDFD6] placeholder:text-[#98989F] focus:border-[#6366f1] focus:ring-[#6366f1]"
                               data-testid="input-password"
                               {...field} 
                             />
@@ -261,8 +261,8 @@ export default function LoginPage() {
             </CardContent>
           </Card>
 
-          <p className="text-center text-sm text-white/60 mt-6">
-            <Link href="/" className="hover:text-white hover:underline transition-colors" data-testid="link-back-home">
+          <p className="text-center text-sm text-[#98989F] mt-6">
+            <Link href="/" className="hover:text-[#DFDFD6] hover:underline transition-colors" data-testid="link-back-home">
               Back to home
             </Link>
           </p>

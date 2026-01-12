@@ -256,22 +256,22 @@ function Navigation() {
               className="w-8 h-8 rounded-full"
             />
             <span className={`text-lg font-semibold transition-colors ${
-              isScrolled ? "text-foreground" : "text-white"
+              isScrolled ? "text-foreground" : "text-[#DFDFD6]"
             }`}>Spendly</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className={`text-sm transition-colors ${
-              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
             }`} data-testid="link-features">Features</a>
             <a href="#how-it-works" className={`text-sm transition-colors ${
-              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
             }`} data-testid="link-how-it-works">How It Works</a>
             <a href="#pricing" className={`text-sm transition-colors ${
-              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
             }`} data-testid="link-pricing">Pricing</a>
             <a href="#faq" className={`text-sm transition-colors ${
-              isScrolled ? "text-white/60 hover:text-foreground" : "text-white/80 hover:text-white"
+              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
             }`} data-testid="link-faq">FAQ</a>
           </div>
 
@@ -282,7 +282,7 @@ function Navigation() {
                 variant="ghost"
                 className={isScrolled 
                   ? "text-foreground" 
-                  : "text-white hover:bg-black/10"
+                  : "text-[#DFDFD6] hover:bg-black/10"
                 } 
                 data-testid="button-login"
               >
@@ -304,7 +304,7 @@ function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className={`md:hidden ${isScrolled ? "" : "text-white hover:bg-black/10"}`}
+            className={`md:hidden ${isScrolled ? "" : "text-[#DFDFD6] hover:bg-black/10"}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             data-testid="button-mobile-menu"
             aria-label="Toggle menu"
@@ -324,7 +324,7 @@ function Navigation() {
             <div className="flex flex-col gap-1">
               <a 
                 href="#features" 
-                className="text-white/70 hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-features-mobile"
               >
@@ -332,7 +332,7 @@ function Navigation() {
               </a>
               <a 
                 href="#how-it-works" 
-                className="text-white/70 hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-how-it-works-mobile"
               >
@@ -340,7 +340,7 @@ function Navigation() {
               </a>
               <a 
                 href="#pricing" 
-                className="text-white/70 hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-pricing-mobile"
               >
@@ -348,7 +348,7 @@ function Navigation() {
               </a>
               <a 
                 href="#faq" 
-                className="text-white/70 hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-faq-mobile"
               >
@@ -356,7 +356,7 @@ function Navigation() {
               </a>
               <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-white/10">
                 <Link href="/signup">
-                  <Button className="w-full bg-[#6366f1] text-white hover:bg-[#4f46e5]" data-testid="button-get-started-mobile">
+                  <Button className="w-full bg-[#6366f1] text-[#DFDFD6] hover:bg-[#4f46e5]" data-testid="button-get-started-mobile">
                     Get Started
                   </Button>
                 </Link>
@@ -518,7 +518,7 @@ function HeroSection() {
 
                 <motion.h1
                   variants={fadeInUp}
-                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] mb-8 text-white"
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] mb-8 text-[#DFDFD6]"
                 >
                   Spend Crypto
                   <br />
@@ -527,7 +527,7 @@ function HeroSection() {
 
                 <motion.p
                   variants={fadeInUp}
-                  className="text-xl md:text-2xl text-white/60 leading-relaxed mb-10 max-w-xl"
+                  className="text-xl md:text-2xl text-[#98989F] leading-relaxed mb-10 max-w-xl"
                 >
                   Transform digital assets into virtual cards with complete privacy. Self-custody until you spend.
                 </motion.p>
@@ -549,7 +549,7 @@ function HeroSection() {
                   className="mt-6 flex items-center gap-3 bg-black/50 border border-[#6366f1]/30 rounded-xl px-4 py-3"
                 >
                   <span className="text-[#6366f1] text-sm font-semibold">CA:</span>
-                  <code className="text-white/80 text-sm font-mono">4CLiyNLaRTrWqYE6FCvN4FDRKBm9fBnNAMrQdhXsc42p</code>
+                  <code className="text-[#DFDFD6] text-sm font-mono">4CLiyNLaRTrWqYE6FCvN4FDRKBm9fBnNAMrQdhXsc42p</code>
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText("4CLiyNLaRTrWqYE6FCvN4FDRKBm9fBnNAMrQdhXsc42p");
@@ -577,19 +577,19 @@ function HeroSection() {
                     <div className="w-full aspect-[1.6/1] bg-gradient-to-br from-[#6366f1]/20 to-[#6366f1]/5 backdrop-blur-xl rounded-3xl border border-[#6366f1]/30 p-8 shadow-2xl shadow-[#6366f1]/10">
                       <div className="flex justify-between items-start mb-8">
                         <div className="w-16 h-10 bg-gradient-to-r from-[#6366f1] to-[#4338ca] rounded-lg" />
-                        <div className="text-white/40 text-sm font-mono tracking-wider">VIRTUAL</div>
+                        <div className="text-[#98989F] text-sm font-mono tracking-wider">VIRTUAL</div>
                       </div>
-                      <div className="text-white/70 font-mono text-2xl tracking-[0.3em] mb-6">
+                      <div className="text-[#98989F] font-mono text-2xl tracking-[0.3em] mb-6">
                         •••• •••• •••• 4242
                       </div>
                       <div className="flex justify-between items-end">
                         <div>
                           <div className="text-white/30 text-xs mb-1">CARDHOLDER</div>
-                          <div className="text-white text-lg font-medium">SPENDLY USER</div>
+                          <div className="text-[#DFDFD6] text-lg font-medium">SPENDLY USER</div>
                         </div>
                         <div className="text-right">
                           <div className="text-white/30 text-xs mb-1">EXPIRES</div>
-                          <div className="text-white text-lg font-medium">12/28</div>
+                          <div className="text-[#DFDFD6] text-lg font-medium">12/28</div>
                         </div>
                       </div>
                     </div>
@@ -626,15 +626,15 @@ function HeroSection() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center md:text-left">
                 <div className="text-3xl md:text-4xl font-bold text-[#6366f1]">10K</div>
-                <div className="text-sm text-white/50 mt-1">Volume Processed</div>
+                <div className="text-sm text-[#98989F] mt-1">Volume Processed</div>
               </div>
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-white">8</div>
-                <div className="text-sm text-white/50 mt-1">Regions Active</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#DFDFD6]">8</div>
+                <div className="text-sm text-[#98989F] mt-1">Regions Active</div>
               </div>
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-white">30s</div>
-                <div className="text-sm text-white/50 mt-1">Avg. Setup</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#DFDFD6]">30s</div>
+                <div className="text-sm text-[#98989F] mt-1">Avg. Setup</div>
               </div>
             </div>
           </div>
@@ -676,7 +676,7 @@ function AboutSection() {
               <br />
               <span className="text-[#6366f1]">Your Rules</span>
             </h2>
-            <p className="text-xl text-white/60 leading-relaxed mb-10">
+            <p className="text-xl text-[#98989F] leading-relaxed mb-10">
               Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity.
             </p>
             
@@ -709,7 +709,7 @@ function AboutSection() {
                     <item.icon className={`${item.size === 'large' ? 'w-8 h-8' : 'w-6 h-6'} text-black`} />
                   </div>
                   <h3 className={`${item.size === 'large' ? 'text-2xl mb-3' : 'text-lg mb-2'} font-bold text-white`}>{item.label}</h3>
-                  <p className={`${item.size === 'large' ? 'text-lg' : 'text-sm'} text-white/50`}>{item.desc}</p>
+                  <p className={`${item.size === 'large' ? 'text-lg' : 'text-sm'} text-[#98989F]`}>{item.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -751,7 +751,7 @@ function FeaturesDetailSection() {
               Built for <span className="text-[#6366f1]">Power Users</span>
             </h2>
           </div>
-          <p className="text-lg text-white/50 max-w-md">
+          <p className="text-lg text-[#98989F] max-w-md">
             Every feature designed for convenience and complete control over your digital assets
           </p>
         </motion.div>
@@ -775,7 +775,7 @@ function FeaturesDetailSection() {
                 <h3 className={`${feature.size === 'large' ? 'text-2xl' : 'text-xl'} font-bold mb-4 text-white`} data-testid={`text-feature-title-${index}`}>
                   {feature.title}
                 </h3>
-                <p className="text-white/50 leading-relaxed flex-1" data-testid={`text-feature-desc-${index}`}>
+                <p className="text-[#98989F] leading-relaxed flex-1" data-testid={`text-feature-desc-${index}`}>
                   {feature.description}
                 </p>
                 <div className="mt-6 flex items-center gap-2 text-[#6366f1] opacity-0 group-hover:opacity-100 transition-opacity">
@@ -844,8 +844,8 @@ function StatsSection() {
                     <step.icon className="w-8 h-8 text-black" />
                   </div>
                   <div className="text-[#6366f1] text-sm font-bold mb-2">Step {step.num}</div>
-                  <h4 className="text-white text-lg font-bold mb-2">{step.title}</h4>
-                  <p className="text-white/50 text-sm">{step.desc}</p>
+                  <h4 className="text-[#DFDFD6] text-lg font-bold mb-2">{step.title}</h4>
+                  <p className="text-[#98989F] text-sm">{step.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -872,10 +872,10 @@ function StatsSection() {
                 <stat.icon className="w-7 h-7 text-black" />
               </div>
               <div className="flex items-baseline justify-center gap-1 mb-2">
-                <span className="text-5xl md:text-6xl font-bold text-white" data-testid={`text-stat-value-${index}`}>{stat.value}</span>
+                <span className="text-5xl md:text-6xl font-bold text-[#DFDFD6]" data-testid={`text-stat-value-${index}`}>{stat.value}</span>
                 <span className="text-3xl font-bold text-[#6366f1]">{stat.suffix}</span>
               </div>
-              <div className="text-white/50 font-medium" data-testid={`text-stat-label-${index}`}>
+              <div className="text-[#98989F] font-medium" data-testid={`text-stat-label-${index}`}>
                 {stat.label}
               </div>
             </motion.div>
@@ -935,7 +935,7 @@ function PricingSection() {
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
             Pay Only When You <span className="text-[#6366f1]">Convert</span>
           </h2>
-          <p className="text-xl text-white/50 max-w-2xl mx-auto">
+          <p className="text-xl text-[#98989F] max-w-2xl mx-auto">
             No subscriptions. No hidden fees. Simple per-card pricing.
           </p>
         </motion.div>
@@ -965,22 +965,22 @@ function PricingSection() {
               )}
 
               <div className={`p-8 ${tier.highlighted ? 'pt-12' : ''}`}>
-                <h3 className={`text-2xl font-bold mb-6 ${tier.highlighted ? 'text-black' : 'text-white'}`}>
+                <h3 className={`text-2xl font-bold mb-6 ${tier.highlighted ? 'text-black' : 'text-[#DFDFD6]'}`}>
                   {tier.name}
                 </h3>
                 
                 <div className="mb-6">
                   <div className="flex items-baseline gap-1">
-                    <span className={`text-5xl font-bold ${tier.highlighted ? 'text-black' : 'text-white'}`}>
+                    <span className={`text-5xl font-bold ${tier.highlighted ? 'text-black' : 'text-[#DFDFD6]'}`}>
                       {tier.fee}
                     </span>
                     {tier.feeExtra && (
-                      <span className={`text-lg ${tier.highlighted ? 'text-black/60' : 'text-white/50'}`}>
+                      <span className={`text-lg ${tier.highlighted ? 'text-black/60' : 'text-[#98989F]'}`}>
                         {tier.feeExtra}
                       </span>
                     )}
                   </div>
-                  <p className={`text-sm mt-2 ${tier.highlighted ? 'text-black/60' : 'text-white/40'}`}>
+                  <p className={`text-sm mt-2 ${tier.highlighted ? 'text-black/60' : 'text-[#98989F]'}`}>
                     per card • up to {tier.limit}
                   </p>
                 </div>
@@ -989,7 +989,7 @@ function PricingSection() {
                   {tier.features.map((feature, i) => (
                     <div key={i} className="flex items-center gap-3">
                       <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? 'text-black' : 'text-[#6366f1]'}`} />
-                      <span className={`text-sm ${tier.highlighted ? 'text-black/80' : 'text-white/70'}`}>
+                      <span className={`text-sm ${tier.highlighted ? 'text-black/80' : 'text-[#98989F]'}`}>
                         {feature}
                       </span>
                     </div>
@@ -1021,10 +1021,10 @@ function PricingSection() {
           className="mt-16 flex justify-center"
         >
           <div className="bg-white/5 backdrop-blur rounded-2xl px-8 py-4 border border-white/10 inline-flex items-center gap-4 flex-wrap justify-center">
-            <span className="text-white/50">Example:</span>
-            <span className="text-white">$100 card</span>
+            <span className="text-[#98989F]">Example:</span>
+            <span className="text-[#DFDFD6]">$100 card</span>
             <span className="text-white/30">→</span>
-            <span className="text-white">$100 × 0.65% + $1.50</span>
+            <span className="text-[#DFDFD6]">$100 × 0.65% + $1.50</span>
             <span className="text-white/30">=</span>
             <span className="text-[#6366f1] font-bold text-lg">$2.15 total</span>
           </div>
@@ -1065,7 +1065,7 @@ function PrivacySection() {
               <br />
               <span className="text-[#6366f1]">Design</span>
             </h2>
-            <p className="text-xl text-white/50 leading-relaxed mb-10 max-w-lg">
+            <p className="text-xl text-[#98989F] leading-relaxed mb-10 max-w-lg">
               Advanced cryptographic protocols protect your identity while enabling seamless spending worldwide.
             </p>
             
@@ -1083,8 +1083,8 @@ function PrivacySection() {
                     <feature.icon className="w-5 h-5 text-black" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-white text-sm mb-1">{feature.title}</h4>
-                    <p className="text-xs text-white/40">{feature.desc}</p>
+                    <h4 className="font-semibold text-[#DFDFD6] text-sm mb-1">{feature.title}</h4>
+                    <p className="text-xs text-[#98989F]">{feature.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -1152,14 +1152,14 @@ function FAQSection() {
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
               Got <span className="text-[#6366f1]">Questions?</span>
             </h2>
-            <p className="text-lg text-white/50 mb-8">
+            <p className="text-lg text-[#98989F] mb-8">
               Everything you need to know about Spendly
             </p>
             
             <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.02] rounded-3xl p-6 border border-white/10">
               <MessageCircle className="w-10 h-10 text-[#6366f1] mb-4" />
-              <h4 className="font-bold text-white mb-2">Still have questions?</h4>
-              <p className="text-sm text-white/50 mb-4">Our team is here to help you get started</p>
+              <h4 className="font-bold text-[#DFDFD6] mb-2">Still have questions?</h4>
+              <p className="text-sm text-[#98989F] mb-4">Our team is here to help you get started</p>
               <a href="https://x.com/SpendlyX" target="_blank" rel="noopener noreferrer">
                 <Button size="sm" className="bg-[#6366f1] text-black hover:bg-[#4f46e5] rounded-xl">
                   Contact Us
@@ -1185,10 +1185,10 @@ function FAQSection() {
                     <AccordionTrigger className="text-left hover:no-underline px-6 py-5 [&[data-state=open]]:bg-[#6366f1]/10" data-testid={`accordion-faq-${index}`}>
                       <div className="flex items-center gap-4 flex-1">
                         <span className="text-[#6366f1] font-bold text-lg">0{index + 1}</span>
-                        <span className="font-semibold text-white">{faq.q}</span>
+                        <span className="font-semibold text-[#DFDFD6]">{faq.q}</span>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="text-white/60 px-6 pb-5 pl-16 leading-relaxed">
+                    <AccordionContent className="text-[#98989F] px-6 pb-5 pl-16 leading-relaxed">
                       {faq.a}
                     </AccordionContent>
                   </AccordionItem>
@@ -1211,9 +1211,9 @@ function Footer() {
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-6">
               <img src={spendlyLogo} alt="Spendly" className="w-12 h-12 rounded-xl" />
-              <span className="text-2xl font-bold text-white">Spendly</span>
+              <span className="text-2xl font-bold text-[#DFDFD6]">Spendly</span>
             </div>
-            <p className="text-white/50 mb-6 max-w-sm">
+            <p className="text-[#98989F] mb-6 max-w-sm">
               Convert digital assets to spendable virtual cards with complete privacy. Self-custody until you spend.
             </p>
             
@@ -1226,34 +1226,34 @@ function Footer() {
           <div className="lg:col-span-7">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div>
-                <h4 className="font-semibold text-white mb-4">Product</h4>
+                <h4 className="font-semibold text-[#DFDFD6] mb-4">Product</h4>
                 <ul className="space-y-3">
                   {["Starter Card", "Premium Card", "Enterprise", "API Docs"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-4">Company</h4>
+                <h4 className="font-semibold text-[#DFDFD6] mb-4">Company</h4>
                 <ul className="space-y-3">
                   {["About", "Careers", "Blog", "Press Kit"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-4">Resources</h4>
+                <h4 className="font-semibold text-[#DFDFD6] mb-4">Resources</h4>
                 <ul className="space-y-3">
                   {["How It Works", "ZK Technology", "Security", "FAQ"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-white mb-4">Legal</h4>
+                <h4 className="font-semibold text-[#DFDFD6] mb-4">Legal</h4>
                 <ul className="space-y-3">
                   {["Privacy", "Terms", "Cookies", "Compliance"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-white/50 hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
@@ -1264,13 +1264,13 @@ function Footer() {
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <a href="https://x.com/SpendlyX" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#6366f1]/10 transition-colors group">
-              <svg className="w-5 h-5 text-white/50 group-hover:text-[#6366f1]" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-5 h-5 text-[#98989F] group-hover:text-[#6366f1]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
           </div>
           
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-[#98989F]">
             © 2026 Spendly. All rights reserved.
           </p>
         </div>

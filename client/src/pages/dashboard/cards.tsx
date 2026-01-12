@@ -101,7 +101,7 @@ function VirtualCardDisplay({
         
         {isFrozen && (
           <div className="absolute top-4 left-4 z-10">
-            <Badge className="bg-[#111]/20 text-white backdrop-blur-sm">
+            <Badge className="bg-[#111]/20 text-[#DFDFD6] backdrop-blur-sm">
               <Snowflake className="w-3 h-3 mr-1" />
               Frozen
             </Badge>
@@ -110,7 +110,7 @@ function VirtualCardDisplay({
 
         <div className="relative z-10 h-full flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2 text-white/60 text-xs">
+            <div className="flex items-center gap-2 text-[#98989F] text-xs">
               <Wallet className="w-4 h-4" />
               <span>{card.walletCurrency} Wallet</span>
             </div>
@@ -120,15 +120,15 @@ function VirtualCardDisplay({
                 <div className="w-6 h-6 rounded-full bg-[#F79E1B] opacity-90"></div>
               </div>
             ) : (
-              <SiVisa className="w-14 h-8 text-white" />
+              <SiVisa className="w-14 h-8 text-[#DFDFD6]" />
             )}
           </div>
 
           <div className="space-y-4">
             <div>
-              <p className="text-white/50 text-xs mb-1">Card Number</p>
+              <p className="text-[#98989F] text-xs mb-1">Card Number</p>
               <div className="flex items-center gap-2">
-                <p className="font-mono text-white text-lg tracking-widest">
+                <p className="font-mono text-[#DFDFD6] text-lg tracking-widest">
                   {showDetails 
                     ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() 
                     : `•••• •••• •••• ${card.last4}`
@@ -139,7 +139,7 @@ function VirtualCardDisplay({
                     className="w-6 h-6 rounded-full bg-[#111]/10 flex items-center justify-center hover:bg-[#111]/20 transition-colors"
                     onClick={() => onCopy(card.fullNumber, "Card number")}
                   >
-                    <Copy className="w-3 h-3 text-white" />
+                    <Copy className="w-3 h-3 text-[#DFDFD6]" />
                   </button>
                 )}
               </div>
@@ -147,13 +147,13 @@ function VirtualCardDisplay({
 
             <div className="flex gap-8">
               <div>
-                <p className="text-white/50 text-xs mb-1">Expiry</p>
-                <p className="font-mono text-white">{card.expiry}</p>
+                <p className="text-[#98989F] text-xs mb-1">Expiry</p>
+                <p className="font-mono text-[#DFDFD6]">{card.expiry}</p>
               </div>
               <div>
-                <p className="text-white/50 text-xs mb-1">CVV</p>
+                <p className="text-[#98989F] text-xs mb-1">CVV</p>
                 <div className="flex items-center gap-2">
-                  <p className="font-mono text-white">
+                  <p className="font-mono text-[#DFDFD6]">
                     {showDetails ? card.cvv : "•••"}
                   </p>
                   {showDetails && (
@@ -161,7 +161,7 @@ function VirtualCardDisplay({
                       className="w-6 h-6 rounded-full bg-[#111]/10 flex items-center justify-center hover:bg-[#111]/20 transition-colors"
                       onClick={() => onCopy(card.cvv, "CVV")}
                     >
-                      <Copy className="w-3 h-3 text-white" />
+                      <Copy className="w-3 h-3 text-[#DFDFD6]" />
                     </button>
                   )}
                 </div>
@@ -173,12 +173,12 @@ function VirtualCardDisplay({
 
       <div className="mt-4 flex items-center justify-between">
         <div>
-          <p className="font-semibold text-white">{card.name}</p>
-          <p className="text-sm text-white/60">
+          <p className="font-semibold text-[#DFDFD6]">{card.name}</p>
+          <p className="text-sm text-[#98989F]">
             {isLoadingBalance ? (
               <Loader2 className="w-3 h-3 animate-spin inline" />
             ) : (
-              <span className="font-medium text-white">${(walletBalance ?? 0).toFixed(2)}</span>
+              <span className="font-medium text-[#DFDFD6]">${(walletBalance ?? 0).toFixed(2)}</span>
             )} available
           </p>
         </div>
@@ -335,8 +335,8 @@ export default function CardsPage() {
     <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Virtual Cards</h1>
-          <p className="text-white/60">Create and manage your virtual payment cards</p>
+          <h1 className="text-2xl font-bold text-[#DFDFD6]">Virtual Cards</h1>
+          <p className="text-[#98989F]">Create and manage your virtual payment cards</p>
         </div>
         <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
@@ -387,12 +387,12 @@ export default function CardsPage() {
                     >
                       <Icon className="w-10 h-6 mb-2" />
                       <p className="font-medium text-sm text-left">{label}</p>
-                      <p className="text-xs text-white/60 text-left">{wallet} Wallet</p>
+                      <p className="text-xs text-[#98989F] text-left">{wallet} Wallet</p>
                       {newCardType === type && !disabled && (
                         <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#6366f1]" />
                       )}
                       {disabled && (
-                        <Badge className="absolute top-2 right-2 text-xs bg-white/10 text-white/60">Created</Badge>
+                        <Badge className="absolute top-2 right-2 text-xs bg-white/10 text-[#98989F]">Created</Badge>
                       )}
                     </button>
                   ))}
@@ -423,8 +423,8 @@ export default function CardsPage() {
               <Info className="w-5 h-5 text-[#6366f1]" />
             </div>
             <div>
-              <p className="font-semibold text-white">How It Works</p>
-              <p className="text-sm text-white/70 mt-1">
+              <p className="font-semibold text-[#DFDFD6]">How It Works</p>
+              <p className="text-sm text-[#98989F] mt-1">
                 <strong>Visa</strong> cards use your SOL wallet balance. <strong>Mastercard</strong> cards use your ETH wallet balance. 
                 You can create one of each (max 2 cards).
               </p>
@@ -438,10 +438,10 @@ export default function CardsPage() {
           <CardContent className="py-16">
             <div className="flex flex-col items-center justify-center text-center max-w-sm mx-auto">
               <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
-                <CreditCard className="w-10 h-10 text-white/40" />
+                <CreditCard className="w-10 h-10 text-[#98989F]" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-white">No cards yet</h3>
-              <p className="text-white/60 mb-6">
+              <h3 className="text-xl font-semibold mb-2 text-[#DFDFD6]">No cards yet</h3>
+              <p className="text-[#98989F] mb-6">
                 Create your first virtual card to start making payments anywhere cards are accepted.
               </p>
               <Button 
@@ -484,7 +484,7 @@ export default function CardsPage() {
                 <Plus className="w-7 h-7 text-[#6366f1]" />
               </div>
               <p className="font-medium text-[#6366f1]">Add New Card</p>
-              <p className="text-sm text-white/40">
+              <p className="text-sm text-[#98989F]">
                 {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"}
               </p>
             </motion.button>
