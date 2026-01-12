@@ -47,7 +47,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import spendlyLogo from "@assets/Frame_1171275070_1767954871661.png";
+import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -251,13 +251,13 @@ function Navigation() {
         <div className="flex items-center justify-between gap-4 h-16 md:h-20">
           <a href="#" className="flex items-center gap-2" data-testid="link-logo">
             <img 
-              src={spendlyLogo} 
-              alt="Spendly" 
+              src={swyftpayLogo} 
+              alt="SwyftPay" 
               className="w-8 h-8 rounded-full"
             />
             <span className={`text-lg font-semibold transition-colors ${
               isScrolled ? "text-foreground" : "text-[#DFDFD6]"
-            }`}>Spendly</span>
+            }`}>SwyftPay</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
@@ -585,7 +585,7 @@ function HeroSection() {
                       <div className="flex justify-between items-end">
                         <div>
                           <div className="text-white/30 text-xs mb-1">CARDHOLDER</div>
-                          <div className="text-[#DFDFD6] text-lg font-medium">SPENDLY USER</div>
+                          <div className="text-[#DFDFD6] text-lg font-medium">SWYFTPAY USER</div>
                         </div>
                         <div className="text-right">
                           <div className="text-white/30 text-xs mb-1">EXPIRES</div>
@@ -669,7 +669,7 @@ function AboutSection() {
           >
             <span className="inline-flex items-center gap-2 text-[#6366f1] text-sm font-semibold uppercase tracking-wider mb-6">
               <div className="w-8 h-[2px] bg-[#6366f1]" />
-              Why Spendly
+              Why SwyftPay
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]" data-testid="text-about-headline">
               Your Crypto,
@@ -1153,14 +1153,14 @@ function FAQSection() {
               Got <span className="text-[#6366f1]">Questions?</span>
             </h2>
             <p className="text-lg text-[#98989F] mb-8">
-              Everything you need to know about Spendly
+              Everything you need to know about SwyftPay
             </p>
             
             <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.02] rounded-3xl p-6 border border-white/10">
               <MessageCircle className="w-10 h-10 text-[#6366f1] mb-4" />
               <h4 className="font-bold text-[#DFDFD6] mb-2">Still have questions?</h4>
               <p className="text-sm text-[#98989F] mb-4">Our team is here to help you get started</p>
-              <a href="https://x.com/SpendlyX" target="_blank" rel="noopener noreferrer">
+              <a href="https://x.com/SwyftPayX" target="_blank" rel="noopener noreferrer">
                 <Button size="sm" className="bg-[#6366f1] text-black hover:bg-[#4f46e5] rounded-xl">
                   Contact Us
                 </Button>
@@ -1210,8 +1210,8 @@ function Footer() {
         <div className="py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-6">
-              <img src={spendlyLogo} alt="Spendly" className="w-12 h-12 rounded-xl" />
-              <span className="text-2xl font-bold text-[#DFDFD6]">Spendly</span>
+              <img src={swyftpayLogo} alt="SwyftPay" className="w-12 h-12 rounded-xl" />
+              <span className="text-2xl font-bold text-[#DFDFD6]">SwyftPay</span>
             </div>
             <p className="text-[#98989F] mb-6 max-w-sm">
               Convert digital assets to spendable virtual cards with complete privacy. Self-custody until you spend.
@@ -1263,7 +1263,7 @@ function Footer() {
 
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <a href="https://x.com/SpendlyX" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#6366f1]/10 transition-colors group">
+            <a href="https://x.com/SwyftPayX" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#6366f1]/10 transition-colors group">
               <svg className="w-5 h-5 text-[#98989F] group-hover:text-[#6366f1]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
@@ -1271,7 +1271,7 @@ function Footer() {
           </div>
           
           <p className="text-sm text-[#98989F]">
-            © 2026 Spendly. All rights reserved.
+            © 2026 SwyftPay. All rights reserved.
           </p>
         </div>
       </div>

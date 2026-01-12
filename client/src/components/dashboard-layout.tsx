@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import spendlyLogo from "@assets/Frame_1171275070_1767954871661.png";
+import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -70,11 +70,11 @@ function DashboardSidebar() {
       <SidebarHeader className="p-4 border-b border-white/10">
         <Link href="/" className="flex items-center gap-2" data-testid="link-dashboard-logo">
           <img 
-            src={spendlyLogo} 
-            alt="Spendly" 
+            src={swyftpayLogo} 
+            alt="SwyftPay" 
             className="w-8 h-8"
           />
-          <span className="font-semibold text-[#DFDFD6]">Spendly</span>
+          <span className="font-semibold text-[#DFDFD6]">SwyftPay</span>
         </Link>
       </SidebarHeader>
 

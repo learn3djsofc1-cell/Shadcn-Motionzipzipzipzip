@@ -101,7 +101,7 @@ export default function DashboardOverview() {
                 <div className="w-10 h-10 rounded-full bg-black/20 flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-black" />
                 </div>
-                <span className="text-black/80 font-medium">Welcome to Spendly</span>
+                <span className="text-black/80 font-medium">Welcome to SwyftPay</span>
               </div>
               
               <h1 className="text-3xl md:text-4xl font-bold text-black mb-3">

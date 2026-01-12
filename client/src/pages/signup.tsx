@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, CreditCard, Globe } from "lucide-react";
 import { z } from "zod";
-import spendlyLogo from "@assets/Frame_1171275070_1767954871661.png";
+import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
@@ -206,8 +206,8 @@ export default function SignupPage() {
             transition={{ duration: 0.8 }}
           >
             <Link href="/" className="inline-flex items-center gap-3 mb-8">
-              <img src={spendlyLogo} alt="Spendly" className="w-12 h-12" />
-              <span className="text-2xl font-bold text-[#DFDFD6]">Spendly</span>
+              <img src={swyftpayLogo} alt="SwyftPay" className="w-12 h-12" />
+              <span className="text-2xl font-bold text-[#DFDFD6]">SwyftPay</span>
             </Link>
 
             <h1 className="text-4xl xl:text-5xl font-bold text-[#DFDFD6] mb-6 leading-tight">
@@ -252,8 +252,8 @@ export default function SignupPage() {
           {/* Mobile Logo */}
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
-              <img src={spendlyLogo} alt="Spendly" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#DFDFD6]">Spendly</span>
+              <img src={swyftpayLogo} alt="SwyftPay" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#DFDFD6]">SwyftPay</span>
             </Link>
           </div>
 
