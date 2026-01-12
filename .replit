@@ -38,3 +38,8 @@ externalPort = 80
 
 [userenv.shared]
 WALLET_ENCRYPTION_KEY = "229da03d3d6e9d005475261f70d46012eb902b18c636d5549eb1b33e5fa6a1fc"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["node", "dist/index.cjs"]
