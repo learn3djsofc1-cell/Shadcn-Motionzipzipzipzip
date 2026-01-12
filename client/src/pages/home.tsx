@@ -52,6 +52,36 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
 
+function BlueGlow({ position = "center", intensity = "medium" }: { position?: "center" | "top" | "bottom" | "left" | "right" | "top-right" | "top-left" | "bottom-right" | "bottom-left"; intensity?: "low" | "medium" | "high" }) {
+  const positionClasses = {
+    "center": "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
+    "top": "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2",
+    "bottom": "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2",
+    "left": "top-1/2 left-0 -translate-x-1/2 -translate-y-1/2",
+    "right": "top-1/2 right-0 translate-x-1/2 -translate-y-1/2",
+    "top-right": "top-0 right-0 translate-x-1/4 -translate-y-1/4",
+    "top-left": "top-0 left-0 -translate-x-1/4 -translate-y-1/4",
+    "bottom-right": "bottom-0 right-0 translate-x-1/4 translate-y-1/4",
+    "bottom-left": "bottom-0 left-0 -translate-x-1/4 translate-y-1/4",
+  };
+  
+  const intensityClasses = {
+    "low": "opacity-20",
+    "medium": "opacity-40",
+    "high": "opacity-60",
+  };
+
+  return (
+    <div 
+      className={`absolute ${positionClasses[position]} ${intensityClasses[intensity]} w-[600px] h-[600px] md:w-[800px] md:h-[800px] pointer-events-none`}
+      style={{
+        background: "radial-gradient(circle, rgba(99,102,241,0.8) 0%, rgba(99,102,241,0.4) 25%, rgba(99,102,241,0.1) 50%, transparent 70%)",
+        filter: "blur(60px)",
+      }}
+    />
+  );
+}
+
 function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fallback: ReactNode; [key: string]: any }) {
   const [webGLSupported, setWebGLSupported] = useState<boolean | null>(null);
   
@@ -464,6 +494,7 @@ function HeroSection() {
   return (
     <section className="relative min-h-screen bg-black overflow-hidden">
       <MovingLinesBackground />
+      <BlueGlow position="center" intensity="high" />
       
       <div className="absolute inset-0 bg-gradient-to-b from-[#6366f1]/5 via-transparent to-black/50" />
       
@@ -624,6 +655,7 @@ function AboutSection() {
 
   return (
     <section id="features" className="py-32 md:py-48 bg-black relative overflow-hidden">
+      <BlueGlow position="top-right" intensity="medium" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#6366f1]/10 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
@@ -699,7 +731,8 @@ function FeaturesDetailSection() {
   ];
 
   return (
-    <section className="py-32 md:py-48 bg-[#050505] relative">
+    <section className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
+      <BlueGlow position="bottom-left" intensity="medium" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#6366f1]/5 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
@@ -770,6 +803,7 @@ function StatsSection() {
   return (
     <section id="how-it-works" className="py-32 md:py-48 bg-black relative overflow-hidden">
       <div className="absolute inset-0 bg-[#6366f1]" />
+      <BlueGlow position="center" intensity="high" />
       <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.03)_25%,rgba(0,0,0,0.03)_50%,transparent_50%,transparent_75%,rgba(0,0,0,0.03)_75%)] bg-[length:60px_60px]" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
@@ -883,6 +917,7 @@ function PricingSection() {
 
   return (
     <section id="pricing" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
+      <BlueGlow position="center" intensity="medium" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#6366f1]/5 via-transparent to-transparent" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
@@ -1011,6 +1046,7 @@ function PrivacySection() {
 
   return (
     <section id="privacy" className="py-32 md:py-48 bg-black relative overflow-hidden">
+      <BlueGlow position="right" intensity="medium" />
       <div className="absolute inset-0 bg-gradient-to-tr from-[#6366f1]/5 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
@@ -1098,6 +1134,7 @@ function FAQSection() {
 
   return (
     <section id="faq" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
+      <BlueGlow position="bottom" intensity="medium" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-[#6366f1]/5 via-transparent to-transparent" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
@@ -1167,7 +1204,8 @@ function FAQSection() {
 
 function Footer() {
   return (
-    <footer className="bg-black border-t border-white/10">
+    <footer className="bg-black border-t border-white/10 relative overflow-hidden">
+      <BlueGlow position="top-left" intensity="low" />
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
