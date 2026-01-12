@@ -544,21 +544,6 @@ function HeroSection() {
                   </Link>
                 </motion.div>
 
-                <motion.div
-                  variants={fadeInUp}
-                  className="mt-6 flex items-center gap-3 bg-black/50 border border-[#6366f1]/30 rounded-xl px-4 py-3"
-                >
-                  <span className="text-[#6366f1] text-sm font-semibold">CA:</span>
-                  <code className="text-[#DFDFD6] text-sm font-mono">4CLiyNLaRTrWqYE6FCvN4FDRKBm9fBnNAMrQdhXsc42p</code>
-                  <button
-                    onClick={() => {
-                      navigator.clipboard.writeText("4CLiyNLaRTrWqYE6FCvN4FDRKBm9fBnNAMrQdhXsc42p");
-                    }}
-                    className="text-[#6366f1] hover:text-[#4f46e5] transition-colors"
-                  >
-                    <Copy className="w-4 h-4" />
-                  </button>
-                </motion.div>
               </motion.div>
 
               <motion.div
@@ -1160,7 +1145,7 @@ function FAQSection() {
               <MessageCircle className="w-10 h-10 text-[#6366f1] mb-4" />
               <h4 className="font-bold text-[#DFDFD6] mb-2">Still have questions?</h4>
               <p className="text-sm text-[#98989F] mb-4">Our team is here to help you get started</p>
-              <a href="https://x.com/SwyftPayX" target="_blank" rel="noopener noreferrer">
+              <a href="https://x.com/GetSwyftPay" target="_blank" rel="noopener noreferrer">
                 <Button size="sm" className="bg-[#6366f1] text-black hover:bg-[#4f46e5] rounded-xl">
                   Contact Us
                 </Button>
@@ -1263,7 +1248,7 @@ function Footer() {
 
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <a href="https://x.com/SwyftPayX" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#6366f1]/10 transition-colors group">
+            <a href="https://x.com/GetSwyftPay" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#6366f1]/10 transition-colors group">
               <svg className="w-5 h-5 text-[#98989F] group-hover:text-[#6366f1]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>

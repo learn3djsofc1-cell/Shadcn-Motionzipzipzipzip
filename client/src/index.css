@@ -42,8 +42,8 @@
   --chart-3: 200 75% 55%;
   --chart-4: 280 70% 60%;
   --chart-5: 170 65% 50%;
-  --font-sans: 'Chakra Petch', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.00);

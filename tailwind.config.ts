@@ -83,10 +83,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["'Chakra Petch'", "var(--font-sans)"],
-        serif: ["'Chakra Petch'", "var(--font-serif)"],
+        sans: ["'Inter'", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["'Inter'", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)"],
-        chakra: ["'Chakra Petch'", "sans-serif"],
+        inter: ["'Inter'", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {
