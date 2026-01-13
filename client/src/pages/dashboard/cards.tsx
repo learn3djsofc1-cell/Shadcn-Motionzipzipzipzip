@@ -99,20 +99,19 @@ function VirtualCardDisplay({
       }`}>
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50" />
         
-        {isFrozen && (
-          <div className="absolute top-4 left-4 z-10">
-            <Badge className="bg-black text-[#D7FE51] backdrop-blur-sm border border-[#D7FE51]/30">
-              <Snowflake className="w-3 h-3 mr-1" />
-              Frozen
-            </Badge>
-          </div>
-        )}
-
         <div className="relative z-10 h-full flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <div className={`flex items-center gap-2 text-xs ${isFrozen ? "text-white" : "text-[#666666]"}`}>
-              <Wallet className="w-4 h-4" />
-              <span>{card.walletCurrency} Wallet</span>
+            <div className="flex items-center gap-2">
+              {isFrozen && (
+                <Badge className="bg-black text-[#D7FE51] backdrop-blur-sm border border-[#D7FE51]/30">
+                  <Snowflake className="w-3 h-3 mr-1" />
+                  Frozen
+                </Badge>
+              )}
+              <div className={`flex items-center gap-2 text-xs ${isFrozen ? "text-white" : "text-[#666666]"}`}>
+                <Wallet className="w-4 h-4" />
+                <span>{card.walletCurrency} Wallet</span>
+              </div>
             </div>
             {isMastercard ? (
               <div className="flex items-center">
