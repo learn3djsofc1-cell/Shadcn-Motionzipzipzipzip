@@ -117,26 +117,8 @@ export default function SettingsPage() {
         <p className="text-white/50 mt-1">Manage your account and preferences</p>
       </div>
 
-      <div className="flex flex-wrap gap-2 lg:hidden mb-6">
-        {navItems.map((item) => (
-          <motion.button
-            key={item.id}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setActiveSection(item.id)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
-              activeSection === item.id
-                ? "bg-[#D7FE51] text-black"
-                : "bg-white/5 text-white/70 border border-white/10"
-            }`}
-          >
-            <item.icon className="w-4 h-4" />
-            {item.label}
-          </motion.button>
-        ))}
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <div className="hidden lg:block lg:col-span-1">
+        <div className="lg:col-span-1">
           <Card className="border border-white/10 bg-[#111] rounded-2xl sticky top-6">
             <CardContent className="p-2">
               {navItems.map((item) => (
@@ -151,7 +133,7 @@ export default function SettingsPage() {
                   }`}
                 >
                   <item.icon className="w-5 h-5" />
-                  <div className="flex-1">
+                  <div className="flex-1 hidden sm:block lg:block">
                     <p className="font-medium">{item.label}</p>
                     <p className={`text-xs ${activeSection === item.id ? "text-black/60" : "text-white/40"}`}>
                       {item.desc}
