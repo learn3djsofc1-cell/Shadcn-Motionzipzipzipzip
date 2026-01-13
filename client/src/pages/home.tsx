@@ -722,7 +722,7 @@ function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
           <div className="text-white/40 text-sm">
-            © 2025 NeonTap. All rights reserved.
+            © 2026 NeonTap. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
             <a href="https://x.com/NeonTapApp" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#D7FE51] transition-colors">
