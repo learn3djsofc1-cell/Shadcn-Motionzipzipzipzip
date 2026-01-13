@@ -132,14 +132,14 @@ export default function SettingsPage() {
                       : "text-white/70 hover:bg-white/5"
                   }`}
                 >
-                  <item.icon className="w-5 h-5" />
-                  <div className="flex-1 hidden sm:block lg:block">
-                    <p className="font-medium">{item.label}</p>
-                    <p className={`text-xs ${activeSection === item.id ? "text-black/60" : "text-white/40"}`}>
+                  <item.icon className="w-5 h-5 flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium truncate">{item.label}</p>
+                    <p className={`text-xs truncate ${activeSection === item.id ? "text-black/60" : "text-white/40"}`}>
                       {item.desc}
                     </p>
                   </div>
-                  <ChevronRight className={`w-4 h-4 ${activeSection === item.id ? "text-black/60" : "text-white/30"}`} />
+                  <ChevronRight className={`w-4 h-4 flex-shrink-0 ${activeSection === item.id ? "text-black/60" : "text-white/30"}`} />
                 </motion.button>
               ))}
             </CardContent>
