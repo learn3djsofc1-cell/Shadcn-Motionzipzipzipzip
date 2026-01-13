@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -220,6 +220,7 @@ export default function CardsPage() {
   const [newCardName, setNewCardName] = useState("");
   const [newCardType, setNewCardType] = useState<"visa" | "mastercard">("visa");
   const [updatingCardId, setUpdatingCardId] = useState<string | null>(null);
+  const freezeInProgressRef = useRef<Set<string>>(new Set());
   const { toast } = useToast();
 
   const { data: cardsData, isLoading } = useQuery<{ cards: VirtualCard[] }>({
@@ -269,17 +270,18 @@ export default function CardsPage() {
 
   const updateStatusMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      setUpdatingCardId(id);
       const response = await apiRequest("PATCH", `/api/cards/${id}/status`, { status });
       return response.json();
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["/api/cards"] });
       toast({ title: variables.status === "frozen" ? "Card frozen" : "Card unfrozen" });
+      freezeInProgressRef.current.delete(variables.id);
       setUpdatingCardId(null);
     },
-    onError: () => {
+    onError: (_, variables) => {
       toast({ title: "Failed to update card", variant: "destructive" });
+      freezeInProgressRef.current.delete(variables.id);
       setUpdatingCardId(null);
     },
   });
@@ -324,11 +326,15 @@ export default function CardsPage() {
     toast({ title: `${label} copied` });
   };
 
-  const handleFreeze = (card: VirtualCard) => {
-    if (updatingCardId) return;
+  const handleFreeze = useCallback((card: VirtualCard) => {
+    if (freezeInProgressRef.current.has(card.id)) {
+      return;
+    }
+    freezeInProgressRef.current.add(card.id);
+    setUpdatingCardId(card.id);
     const newStatus = card.status === "frozen" ? "active" : "frozen";
     updateStatusMutation.mutate({ id: card.id, status: newStatus });
-  };
+  }, [updateStatusMutation]);
 
   if (isLoading) {
     return (
