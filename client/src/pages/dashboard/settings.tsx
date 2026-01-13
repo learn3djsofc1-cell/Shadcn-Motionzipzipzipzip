@@ -219,7 +219,7 @@ export default function SettingsPage() {
                     <p className="text-sm text-[#666666]">Browser session</p>
                   </div>
                 </div>
-                <Badge className="bg-emerald-100 text-emerald-700">Active</Badge>
+                <Badge className="bg-[#D7FE51]/20 text-[#D7FE51]">Active</Badge>
               </div>
             </CardContent>
           </Card>
@@ -247,7 +247,7 @@ export default function SettingsPage() {
                       level.current 
                         ? "border-[#D7FE51] bg-[#D7FE51]/5" 
                         : level.completed 
-                        ? "border-emerald-200 bg-emerald-50"
+                        ? "border-[#D7FE51]/30 bg-[#D7FE51]/10"
                         : "border-white/10 bg-[#111]"
                     }`}
                   >
@@ -257,7 +257,7 @@ export default function SettingsPage() {
                           <h4 className="font-semibold text-[#D7FE51]">{level.name}</h4>
                           {level.current && <Badge className="bg-[#D7FE51] text-xs">Current</Badge>}
                           {level.completed && !level.current && (
-                            <Badge className="bg-emerald-100 text-emerald-700 text-xs">
+                            <Badge className="bg-[#D7FE51]/20 text-[#D7FE51] text-xs">
                               <CheckCircle2 className="w-3 h-3 mr-1" />
                               Done
                             </Badge>
@@ -274,7 +274,7 @@ export default function SettingsPage() {
                               key={i}
                               className={`text-xs px-2 py-1 rounded-lg ${
                                 level.completed 
-                                  ? "bg-emerald-100 text-emerald-700" 
+                                  ? "bg-[#D7FE51]/20 text-[#D7FE51]" 
                                   : "bg-white/10 text-[#666666]"
                               }`}
                             >

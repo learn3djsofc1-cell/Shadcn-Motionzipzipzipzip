@@ -58,18 +58,18 @@ const cryptoOptions: CryptoOption[] = [
     name: "Solana",
     symbol: "SOL",
     network: "Solana",
-    icon: <SiSolana className="w-7 h-7" />,
-    color: "#9945FF",
-    bgColor: "bg-purple-100",
+    icon: <img src="/solana-logo.png" alt="Solana" className="w-7 h-7 object-contain" />,
+    color: "#D7FE51",
+    bgColor: "bg-transparent",
   },
   {
     id: "ETH",
     name: "Ethereum",
     symbol: "ETH",
     network: "Ethereum",
-    icon: <SiEthereum className="w-7 h-7" />,
-    color: "#627EEA",
-    bgColor: "bg-blue-100",
+    icon: <img src="/ethereum-logo.png" alt="Ethereum" className="w-7 h-7 object-contain" />,
+    color: "#D7FE51",
+    bgColor: "bg-transparent",
   },
 ];
 
@@ -198,7 +198,7 @@ export default function TopUpPage() {
                         <div className="flex items-center gap-2 mb-1">
                           <p className="font-semibold text-[#D7FE51]">{crypto.symbol}</p>
                           {hasWallet && (
-                            <Badge className="bg-emerald-100 text-emerald-700 text-xs">Active</Badge>
+                            <Badge className="bg-[#D7FE51]/20 text-[#D7FE51] text-xs">Active</Badge>
                           )}
                         </div>
                         <p className="text-sm text-[#666666]">{crypto.network} Network</p>
@@ -255,12 +255,12 @@ export default function TopUpPage() {
                           <p className="text-sm text-[#666666]">≈ ${currentBalance.usdValue.toFixed(2)} USD</p>
                         </div>
                       )}
-                      <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                      <div className="p-4 rounded-xl bg-[#D7FE51]/10 border border-[#D7FE51]/30">
                         <div className="flex gap-3">
-                          <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                          <AlertCircle className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
                           <div className="text-sm">
-                            <p className="font-medium text-amber-800">Important</p>
-                            <p className="text-amber-700">
+                            <p className="font-medium text-[#D7FE51]">Important</p>
+                            <p className="text-[#D7FE51]/80">
                               Only send {selectedCrypto.symbol} on {selectedCrypto.network}. Other tokens may be lost.
                             </p>
                           </div>
@@ -464,10 +464,10 @@ export default function TopUpPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div className="p-4 rounded-xl bg-[#D7FE51]/10 border border-[#D7FE51]/30">
               <div className="flex gap-3">
-                <AlertCircle className="w-5 h-5 text-indigo-600 flex-shrink-0" />
-                <p className="text-sm text-indigo-700">
+                <AlertCircle className="w-5 h-5 text-[#D7FE51] flex-shrink-0" />
+                <p className="text-sm text-[#D7FE51]">
                   <strong>Never share</strong> your private key. Anyone with it can access your funds.
                 </p>
               </div>

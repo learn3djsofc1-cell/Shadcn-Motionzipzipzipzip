@@ -196,7 +196,7 @@ function VirtualCardDisplay({
             size="icon"
             onClick={onFreeze}
             disabled={isUpdating}
-            className="h-9 w-9 rounded-xl hover:bg-blue-50 hover:text-blue-600"
+            className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
           >
             <Snowflake className="w-4 h-4" />
           </Button>
@@ -205,7 +205,7 @@ function VirtualCardDisplay({
             size="icon"
             onClick={onDelete}
             disabled={isUpdating}
-            className="h-9 w-9 rounded-xl hover:bg-indigo-50 hover:text-indigo-600"
+            className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
           >
             <Trash2 className="w-4 h-4" />
           </Button>

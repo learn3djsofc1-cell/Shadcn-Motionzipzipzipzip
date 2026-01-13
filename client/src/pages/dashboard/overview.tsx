@@ -188,9 +188,9 @@ export default function DashboardOverview() {
                 }`}
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${
-                  item.active ? "bg-[#D7FE51] text-[#D7FE51]" : "bg-white/10 text-[#666666]"
+                  item.active ? "bg-[#D7FE51]" : "bg-white/10"
                 }`}>
-                  <item.icon className="w-5 h-5" />
+                  <item.icon className={`w-5 h-5 ${item.active ? "text-black" : "text-[#666666]"}`} />
                 </div>
                 <p className={`font-semibold ${item.active ? "text-[#D7FE51]" : "text-[#666666]"}`}>
                   {item.title}
@@ -199,7 +199,7 @@ export default function DashboardOverview() {
                   {item.desc}
                 </p>
                 <div className={`absolute top-4 right-4 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                  item.active ? "bg-[#D7FE51] text-[#D7FE51]" : "bg-white/10 text-[#666666]"
+                  item.active ? "bg-[#D7FE51] text-black" : "bg-white/10 text-[#666666]"
                 }`}>
                   {item.step}
                 </div>
@@ -212,9 +212,9 @@ export default function DashboardOverview() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: "Active Cards", value: activeCardsCount, icon: CreditCard, color: "bg-[#D7FE51]", loading: isLoadingCards },
-          { label: "Wallets", value: walletsData?.wallets?.length || 0, icon: Wallet, color: "bg-blue-500", loading: isLoadingWallets },
-          { label: "This Month", value: "$0", icon: TrendingUp, color: "bg-orange-500", loading: false },
-          { label: "Transactions", value: "0", icon: ArrowUpRight, color: "bg-emerald-500", loading: false },
+          { label: "Wallets", value: walletsData?.wallets?.length || 0, icon: Wallet, color: "bg-[#D7FE51]", loading: isLoadingWallets },
+          { label: "This Month", value: "$0", icon: TrendingUp, color: "bg-[#D7FE51]", loading: false },
+          { label: "Transactions", value: "0", icon: ArrowUpRight, color: "bg-[#D7FE51]", loading: false },
         ].map((stat, i) => (
           <motion.div key={stat.label} {...fadeIn} transition={{ delay: 0.1 + i * 0.05 }}>
             <Card className="border-0 shadow-sm bg-[#111] rounded-2xl overflow-hidden">
@@ -227,7 +227,7 @@ export default function DashboardOverview() {
                     </p>
                   </div>
                   <div className={`w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
-                    <stat.icon className="w-5 h-5 text-[#D7FE51]" />
+                    <stat.icon className="w-5 h-5 text-black" />
                   </div>
                 </div>
               </CardContent>
@@ -277,10 +277,12 @@ export default function DashboardOverview() {
                         className="flex items-center justify-between p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
                       >
                         <div className="flex items-center gap-4">
-                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                            isSol ? "bg-purple-100 text-purple-600" : "bg-blue-100 text-blue-600"
-                          }`}>
-                            {isSol ? <SiSolana className="w-6 h-6" /> : <SiEthereum className="w-6 h-6" />}
+                          <div className="w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden">
+                            <img 
+                              src={isSol ? "/solana-logo.png" : "/ethereum-logo.png"} 
+                              alt={isSol ? "Solana" : "Ethereum"} 
+                              className="w-10 h-10 object-contain"
+                            />
                           </div>
                           <div>
                             <p className="font-semibold text-[#D7FE51]">{wallet.currency}</p>
@@ -350,17 +352,17 @@ export default function DashboardOverview() {
                       <div className="flex items-center gap-4">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                           card.cardType === "visa" 
-                            ? "bg-gradient-to-br from-[#D7FE51] to-[#a5c93f]" 
-                            : "bg-gradient-to-br from-[#6B21A8] to-[#4C1D95]"
+                            ? "bg-[#D7FE51]" 
+                            : "bg-[#D7FE51]/50"
                         }`}>
-                          <CreditCard className="w-6 h-6 text-[#D7FE51]" />
+                          <CreditCard className="w-6 h-6 text-black" />
                         </div>
                         <div>
                           <p className="font-semibold text-[#D7FE51]">{card.name}</p>
                           <p className="text-sm text-[#666666]">•••• {card.last4}</p>
                         </div>
                       </div>
-                      <Badge className={card.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-white/10 text-[#666666]"}>
+                      <Badge className={card.status === "active" ? "bg-[#D7FE51]/20 text-[#D7FE51]" : "bg-white/10 text-[#666666]"}>
                         {card.status}
                       </Badge>
                     </div>
@@ -378,12 +380,12 @@ export default function DashboardOverview() {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-6 h-6 text-[#D7FE51]" />
+                  <Shield className="w-6 h-6 text-black" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold text-[#D7FE51]">Upgrade Your Limits</h3>
-                    <Badge className="bg-[#D7FE51] text-[#D7FE51] text-xs">Basic</Badge>
+                    <Badge className="bg-[#D7FE51] text-black text-xs">Basic</Badge>
                   </div>
                   <p className="text-sm text-[#666666]">
                     Complete verification to unlock higher spending limits up to $25,000/month
