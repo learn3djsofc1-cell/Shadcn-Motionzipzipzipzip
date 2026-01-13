@@ -120,7 +120,7 @@ function VirtualCardDisplay({
                 <div className="w-6 h-6 rounded-full bg-[#F79E1B] opacity-90"></div>
               </div>
             ) : (
-              <SiVisa className="w-14 h-8 text-[#D7FE51]" />
+              <SiVisa className="w-14 h-8 text-white" />
             )}
           </div>
 
