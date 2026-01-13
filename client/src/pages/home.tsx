@@ -217,38 +217,38 @@ function HeroSection() {
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 pointer-events-none" />
           
-          <div className="relative bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-3xl border border-white/10 p-8 shadow-2xl">
-            <div className="grid grid-cols-2 gap-6">
+          <div className="relative bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-3xl border border-white/10 p-4 sm:p-8 shadow-2xl overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-6 border border-[#D7FE51]/30"
+                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-4 sm:p-6 border border-[#D7FE51]/30 overflow-hidden"
               >
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-2">
-                    <Wallet className="w-5 h-5 text-[#D7FE51]" />
-                    <span className="text-white/60 text-sm">SOL Wallet</span>
+                <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Wallet className="w-4 sm:w-5 h-4 sm:h-5 text-[#D7FE51] flex-shrink-0" />
+                    <span className="text-white/60 text-xs sm:text-sm truncate">SOL Wallet</span>
                   </div>
-                  <div className="text-xs text-[#D7FE51] bg-[#D7FE51]/10 px-2 py-1 rounded-full">Active</div>
+                  <div className="text-[10px] sm:text-xs text-[#D7FE51] bg-[#D7FE51]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</div>
                 </div>
-                <div className="text-2xl font-bold text-white mb-1">2.847 SOL</div>
-                <div className="text-sm text-white/40">≈ $403.21</div>
+                <div className="text-xl sm:text-2xl font-bold text-white mb-1">2.847 SOL</div>
+                <div className="text-xs sm:text-sm text-white/40">≈ $403.21</div>
               </motion.div>
 
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-6 border border-white/10"
+                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-4 sm:p-6 border border-white/10 overflow-hidden"
               >
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-2">
-                    <CreditCard className="w-5 h-5 text-[#D7FE51]" />
-                    <span className="text-white/60 text-sm">Virtual Card</span>
+                <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <CreditCard className="w-4 sm:w-5 h-4 sm:h-5 text-[#D7FE51] flex-shrink-0" />
+                    <span className="text-white/60 text-xs sm:text-sm truncate">Virtual Card</span>
                   </div>
-                  <div className="text-xs text-white/40">VISA</div>
+                  <div className="text-[10px] sm:text-xs text-white/40 flex-shrink-0">VISA</div>
                 </div>
-                <div className="text-lg font-mono text-white/80 mb-1">•••• 4242</div>
-                <div className="text-sm text-white/40">Ready to spend</div>
+                <div className="text-base sm:text-lg font-mono text-white/80 mb-1">•••• 4242</div>
+                <div className="text-xs sm:text-sm text-white/40">Ready to spend</div>
               </motion.div>
             </div>
           </div>
