@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,7 +7,6 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Shield,
   Smartphone,
@@ -16,9 +15,14 @@ import {
   User,
   Bell,
   Lock,
-  Zap,
-  Camera,
   KeyRound,
+  Eye,
+  EyeOff,
+  ChevronRight,
+  Fingerprint,
+  Globe,
+  AlertTriangle,
+  Loader2,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
@@ -63,12 +67,16 @@ const verificationLevels: VerificationLevel[] = [
   },
 ];
 
+type SettingsSection = "profile" | "security" | "verification" | "notifications";
+
 export default function SettingsPage() {
+  const [activeSection, setActiveSection] = useState<SettingsSection>("profile");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [pushNotifications, setPushNotifications] = useState(true);
   const [transactionAlerts, setTransactionAlerts] = useState(true);
   const [marketingEmails, setMarketingEmails] = useState(false);
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
+  const [showZkId, setShowZkId] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
 
@@ -84,272 +92,393 @@ export default function SettingsPage() {
     });
   };
 
+  const navItems = [
+    { id: "profile" as const, label: "Profile", icon: User, desc: "Personal information" },
+    { id: "security" as const, label: "Security", icon: Lock, desc: "Password & 2FA" },
+    { id: "verification" as const, label: "Verification", icon: Shield, desc: "Increase limits" },
+    { id: "notifications" as const, label: "Notifications", icon: Bell, desc: "Alert preferences" },
+  ];
+
+  const currentLevel = verificationLevels.find(l => l.current);
+  const completedSteps = verificationLevels.filter(l => l.completed).length;
+
   return (
-    <div className="space-y-8 max-w-4xl mx-auto">
+    <div className="space-y-8 max-w-6xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-white">Settings</h1>
-        <p className="text-white/50">Manage your account preferences</p>
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D7FE51]/10 border border-[#D7FE51]/20 mb-3"
+        >
+          <Lock className="w-3.5 h-3.5 text-[#D7FE51]" />
+          <span className="text-xs text-[#D7FE51] font-medium">Privacy Settings</span>
+        </motion.div>
+        <h1 className="text-3xl font-bold text-white">Settings</h1>
+        <p className="text-white/50 mt-1">Manage your account and preferences</p>
       </div>
 
-      <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="bg-white/10 p-1 rounded-xl h-auto flex flex-wrap gap-1">
-          <TabsTrigger value="profile" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
-            <User className="w-4 h-4" />
-            Profile
-          </TabsTrigger>
-          <TabsTrigger value="security" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
-            <Lock className="w-4 h-4" />
-            Security
-          </TabsTrigger>
-          <TabsTrigger value="verification" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
-            <Shield className="w-4 h-4" />
-            Verification
-          </TabsTrigger>
-          <TabsTrigger value="notifications" className="data-[state=active]:bg-[#111] data-[state=active]:shadow-sm rounded-lg px-4 py-2.5 gap-2">
-            <Bell className="w-4 h-4" />
-            Notifications
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="profile" className="space-y-6">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-[#D7FE51] mb-6">Profile Information</h3>
-              
-              <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
-                <div className="relative">
-                  <Avatar className="w-24 h-24">
-                    <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#a5c93f] text-black text-3xl">
-                      <KeyRound className="w-10 h-10 text-black" />
-                    </AvatarFallback>
-                  </Avatar>
-                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#D7FE51] text-black flex items-center justify-center shadow-lg hover:bg-[#b8d946] transition-colors">
-                    <Camera className="w-4 h-4 text-black" />
-                  </button>
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-[#D7FE51] mb-1">Your ZK ID</p>
-                  <p className="font-mono text-sm text-[#666666] bg-white/5 px-3 py-2 rounded-lg break-all">
-                    {user?.zkId || "Not logged in"}
-                  </p>
-                  <p className="text-xs text-[#666666] mt-2">This is your unique privacy-preserving identifier</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div className="space-y-2">
-                  <Label className="text-[#D7FE51]">Display Name</Label>
-                  <Input placeholder="Enter display name" className="rounded-xl h-12 bg-black border border-white/20 text-[#D7FE51] placeholder:text-[#666666]" />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[#D7FE51]">Email (optional)</Label>
-                  <Input type="email" placeholder="For notifications only" className="rounded-xl h-12 bg-black border border-white/20 text-[#D7FE51] placeholder:text-[#666666]" />
-                </div>
-              </div>
-
-              <Button className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-6" onClick={handleSaveProfile}>
-                Save Changes
-              </Button>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="security" className="space-y-6">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-[#D7FE51] mb-6">Two-Factor Authentication</h3>
-              
-              <div className="flex items-center justify-between p-4 rounded-xl bg-white/5">
-                <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    twoFactorEnabled ? "bg-[#D7FE51]/10 border border-[#D7FE51]" : "bg-transparent border border-[#D7FE51]"
-                  }`}>
-                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-[#D7FE51]"}`} />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-[#D7FE51]">Authenticator App</p>
-                    <p className="text-sm text-[#666666]">
-                      {twoFactorEnabled ? "2FA is active" : "Add extra security to your account"}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="lg:col-span-1">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl sticky top-6">
+            <CardContent className="p-2">
+              {navItems.map((item) => (
+                <motion.button
+                  key={item.id}
+                  whileHover={{ x: 4 }}
+                  onClick={() => setActiveSection(item.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all ${
+                    activeSection === item.id
+                      ? "bg-[#D7FE51] text-black"
+                      : "text-white/70 hover:bg-white/5"
+                  }`}
+                >
+                  <item.icon className="w-5 h-5" />
+                  <div className="flex-1 hidden sm:block lg:block">
+                    <p className="font-medium">{item.label}</p>
+                    <p className={`text-xs ${activeSection === item.id ? "text-black/60" : "text-white/40"}`}>
+                      {item.desc}
                     </p>
                   </div>
-                </div>
-                <Switch 
-                  checked={twoFactorEnabled} 
-                  onCheckedChange={handleEnable2FA}
-                />
-              </div>
+                  <ChevronRight className={`w-4 h-4 ${activeSection === item.id ? "text-black/60" : "text-white/30"}`} />
+                </motion.button>
+              ))}
             </CardContent>
           </Card>
+        </div>
 
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-[#D7FE51] mb-6">Change Password</h3>
-              
-              <div className="space-y-4 max-w-md">
-                <div className="space-y-2">
-                  <Label className="text-[#D7FE51]">Current Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-[#D7FE51]" />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[#D7FE51]">New Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-[#D7FE51]" />
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-[#D7FE51]">Confirm Password</Label>
-                  <Input type="password" className="rounded-xl h-12 bg-black border border-white/20 text-[#D7FE51]" />
-                </div>
-                <Button variant="outline" className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10">
-                  Update Password
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-[#D7FE51] mb-6">Active Sessions</h3>
-              
-              <div className="p-4 rounded-xl bg-white/5 flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
-                    <Smartphone className="w-5 h-5 text-[#D7FE51]" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-[#D7FE51]">Current Device</p>
-                    <p className="text-sm text-[#666666]">Browser session</p>
-                  </div>
-                </div>
-                <Badge className="bg-[#D7FE51]/20 text-[#D7FE51]">Active</Badge>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="verification" className="space-y-6">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h3 className="font-semibold text-[#D7FE51]">Verification Tiers</h3>
-                  <p className="text-sm text-[#666666]">Unlock higher limits with verification</p>
-                </div>
-                <Badge className="bg-[#D7FE51] text-[#D7FE51]">Basic Tier</Badge>
-              </div>
-              
-              <div className="space-y-4">
-                {verificationLevels.map((level, index) => (
-                  <motion.div
-                    key={level.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className={`p-5 rounded-2xl border-2 transition-all ${
-                      level.current 
-                        ? "border-[#D7FE51] bg-[#D7FE51]/5" 
-                        : level.completed 
-                        ? "border-[#D7FE51]/30 bg-[#D7FE51]/10"
-                        : "border-white/10 bg-[#111]"
-                    }`}
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h4 className="font-semibold text-[#D7FE51]">{level.name}</h4>
-                          {level.current && <Badge className="bg-[#D7FE51] text-xs">Current</Badge>}
-                          {level.completed && !level.current && (
-                            <Badge className="bg-[#D7FE51]/20 text-[#D7FE51] text-xs">
-                              <CheckCircle2 className="w-3 h-3 mr-1" />
-                              Done
-                            </Badge>
-                          )}
-                        </div>
-                        <p className="text-sm text-[#666666] mb-3">{level.description}</p>
-                        <div className="flex items-center gap-4 text-sm">
-                          <span className="text-[#666666]">Limit:</span>
-                          <span className="font-semibold text-[#D7FE51]">{level.limit}</span>
-                        </div>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {level.requirements.map((req, i) => (
-                            <span
-                              key={i}
-                              className={`text-xs px-2 py-1 rounded-lg ${
-                                level.completed 
-                                  ? "bg-[#D7FE51]/20 text-[#D7FE51]" 
-                                  : "bg-white/10 text-[#666666]"
-                              }`}
-                            >
-                              {level.completed && <CheckCircle2 className="w-3 h-3 inline mr-1" />}
-                              {req}
-                            </span>
-                          ))}
+        <div className="lg:col-span-3">
+          <AnimatePresence mode="wait">
+            {activeSection === "profile" && (
+              <motion.div
+                key="profile"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-6"
+              >
+                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-white mb-6">Profile Information</h3>
+                    
+                    <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
+                      <div className="relative">
+                        <Avatar className="w-24 h-24 border-2 border-[#D7FE51]/30">
+                          <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#a5c93f] text-black text-3xl">
+                            <KeyRound className="w-10 h-10" />
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#D7FE51] flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4 text-black" />
                         </div>
                       </div>
-                      {!level.completed && (
-                        <Button 
-                          className={level.current 
-                            ? "border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10" 
-                            : "bg-[#D7FE51] hover:bg-[#b8d946]"
-                          }
-                          variant={level.current ? "outline" : "default"}
+                      <div className="flex-1 space-y-4">
+                        <div>
+                          <p className="text-white/50 text-sm mb-2">Your ZK ID</p>
+                          <div className="flex items-center gap-2">
+                            <div className="flex-1 font-mono text-sm text-[#D7FE51] bg-black/50 px-4 py-3 rounded-xl break-all">
+                              {showZkId ? (user?.zkId || "Not logged in") : "••••••••••••••••••••••••••••••••"}
+                            </div>
+                            <button
+                              onClick={() => setShowZkId(!showZkId)}
+                              className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+                            >
+                              {showZkId ? <EyeOff className="w-4 h-4 text-white/50" /> : <Eye className="w-4 h-4 text-white/50" />}
+                            </button>
+                          </div>
+                          <p className="text-xs text-white/40 mt-2">Your unique privacy-preserving identifier</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                      <div className="space-y-2">
+                        <Label className="text-white/70">Display Name</Label>
+                        <Input 
+                          placeholder="Enter display name" 
+                          className="h-12 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30" 
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-white/70">Email (optional)</Label>
+                        <Input 
+                          type="email" 
+                          placeholder="For notifications only" 
+                          className="h-12 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30" 
+                        />
+                      </div>
+                    </div>
+
+                    <Button 
+                      onClick={handleSaveProfile}
+                      className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-6 font-semibold"
+                    >
+                      Save Changes
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {activeSection === "security" && (
+              <motion.div
+                key="security"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-6"
+              >
+                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-white mb-6">Security Center</h3>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className={`p-5 rounded-2xl border-2 transition-all cursor-pointer ${
+                          twoFactorEnabled 
+                            ? "border-[#D7FE51] bg-[#D7FE51]/5" 
+                            : "border-white/10 bg-white/5 hover:border-white/20"
+                        }`}
+                        onClick={handleEnable2FA}
+                      >
+                        <div className="flex items-start justify-between mb-3">
+                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                            twoFactorEnabled ? "bg-[#D7FE51]/20" : "bg-white/10"
+                          }`}>
+                            <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-white/50"}`} />
+                          </div>
+                          <Switch checked={twoFactorEnabled} />
+                        </div>
+                        <h4 className="font-semibold text-white mb-1">Two-Factor Auth</h4>
+                        <p className="text-sm text-white/50">
+                          {twoFactorEnabled ? "Active protection" : "Add extra security"}
+                        </p>
+                      </motion.div>
+
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className="p-5 rounded-2xl border-2 border-white/10 bg-white/5 hover:border-white/20 transition-all cursor-pointer"
+                      >
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                            <Fingerprint className="w-6 h-6 text-white/50" />
+                          </div>
+                          <Badge className="bg-white/10 text-white/50">Coming</Badge>
+                        </div>
+                        <h4 className="font-semibold text-white mb-1">Biometric Login</h4>
+                        <p className="text-sm text-white/50">Face ID / Touch ID</p>
+                      </motion.div>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/5 flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
+                          <Globe className="w-5 h-5 text-[#D7FE51]" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-white">Current Device</p>
+                          <p className="text-sm text-white/40">Browser session</p>
+                        </div>
+                      </div>
+                      <Badge className="bg-[#D7FE51]/10 text-[#D7FE51] border border-[#D7FE51]/20">Active</Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-white mb-6">Change Password</h3>
+                    
+                    <div className="space-y-4 max-w-md">
+                      <div className="space-y-2">
+                        <Label className="text-white/70">Current Password</Label>
+                        <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-white/70">New Password</Label>
+                        <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-white/70">Confirm Password</Label>
+                        <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
+                      </div>
+                      <Button variant="outline" className="rounded-xl border-white/10 text-white hover:bg-[#D7FE51]/10 hover:text-[#D7FE51] hover:border-[#D7FE51]/30">
+                        Update Password
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {activeSection === "verification" && (
+              <motion.div
+                key="verification"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-6"
+              >
+                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-6">
+                      <div>
+                        <h3 className="text-xl font-bold text-white">Verification Ladder</h3>
+                        <p className="text-white/50 text-sm">Unlock higher spending limits</p>
+                      </div>
+                      <Badge className="bg-[#D7FE51] text-black font-semibold px-3 py-1">
+                        {currentLevel?.name} Tier
+                      </Badge>
+                    </div>
+
+                    <div className="mb-8">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-white/50 text-sm">Progress</span>
+                        <span className="text-[#D7FE51] font-medium">{completedSteps}/{verificationLevels.length}</span>
+                      </div>
+                      <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${(completedSteps / verificationLevels.length) * 100}%` }}
+                          className="h-full bg-gradient-to-r from-[#D7FE51] to-[#a5c93f] rounded-full"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="relative">
+                      <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-white/10" />
+                      <div className="space-y-4">
+                        {verificationLevels.map((level, index) => (
+                          <motion.div
+                            key={level.id}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className={`relative pl-14 p-5 rounded-2xl transition-all ${
+                              level.current 
+                                ? "bg-[#D7FE51]/5 border-2 border-[#D7FE51]" 
+                                : level.completed 
+                                ? "bg-[#D7FE51]/5 border border-[#D7FE51]/30"
+                                : "bg-white/5 border border-white/10"
+                            }`}
+                          >
+                            <div className={`absolute left-4 top-6 w-5 h-5 rounded-full flex items-center justify-center ${
+                              level.completed ? "bg-[#D7FE51]" : "bg-white/20"
+                            }`}>
+                              {level.completed ? (
+                                <CheckCircle2 className="w-3 h-3 text-black" />
+                              ) : (
+                                <span className="text-xs text-white/50">{index + 1}</span>
+                              )}
+                            </div>
+
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                              <div>
+                                <div className="flex items-center gap-2 mb-1">
+                                  <h4 className="font-bold text-white">{level.name}</h4>
+                                  {level.current && <Badge className="bg-[#D7FE51] text-black text-xs">Current</Badge>}
+                                </div>
+                                <p className="text-sm text-white/50 mb-2">{level.description}</p>
+                                <p className="text-[#D7FE51] font-semibold">{level.limit}</p>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                  {level.requirements.map((req, i) => (
+                                    <span
+                                      key={i}
+                                      className={`text-xs px-2.5 py-1 rounded-lg ${
+                                        level.completed 
+                                          ? "bg-[#D7FE51]/20 text-[#D7FE51]" 
+                                          : "bg-white/10 text-white/50"
+                                      }`}
+                                    >
+                                      {level.completed && <CheckCircle2 className="w-3 h-3 inline mr-1" />}
+                                      {req}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                              {!level.completed && (
+                                <Button 
+                                  className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl font-semibold"
+                                >
+                                  Upgrade
+                                  <ArrowRight className="w-4 h-4 ml-2" />
+                                </Button>
+                              )}
+                            </div>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
+                  <CardContent className="p-5">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
+                        <Shield className="w-6 h-6 text-black" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-[#D7FE51] mb-1">Zero-Knowledge Verification</h3>
+                        <p className="text-sm text-white/50">
+                          We use selective disclosure - you prove what's needed without revealing full documents. Your privacy is protected at every step.
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+
+            {activeSection === "notifications" && (
+              <motion.div
+                key="notifications"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                className="space-y-6"
+              >
+                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl font-bold text-white mb-6">Notification Preferences</h3>
+                    
+                    <div className="space-y-2">
+                      {[
+                        { id: "email", label: "Email Notifications", desc: "Receive updates via email", icon: Bell, state: emailNotifications, setter: setEmailNotifications },
+                        { id: "push", label: "Push Notifications", desc: "Browser push notifications", icon: Smartphone, state: pushNotifications, setter: setPushNotifications },
+                        { id: "tx", label: "Transaction Alerts", desc: "Get notified for every transaction", icon: AlertTriangle, state: transactionAlerts, setter: setTransactionAlerts },
+                        { id: "marketing", label: "Marketing Updates", desc: "News and promotional offers", icon: Globe, state: marketingEmails, setter: setMarketingEmails },
+                      ].map((item, index) => (
+                        <motion.div
+                          key={item.id}
+                          whileHover={{ x: 4 }}
+                          className={`flex items-center justify-between p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer ${
+                            index < 3 ? "border-b border-white/5" : ""
+                          }`}
+                          onClick={() => item.setter(!item.state)}
                         >
-                          {level.current ? "Upgrade" : "Verify"}
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </Button>
-                      )}
+                          <div className="flex items-center gap-4">
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                              item.state ? "bg-[#D7FE51]/10" : "bg-white/5"
+                            }`}>
+                              <item.icon className={`w-5 h-5 ${item.state ? "text-[#D7FE51]" : "text-white/40"}`} />
+                            </div>
+                            <div>
+                              <p className="font-medium text-white">{item.label}</p>
+                              <p className="text-sm text-white/40">{item.desc}</p>
+                            </div>
+                          </div>
+                          <Switch checked={item.state} onCheckedChange={item.setter} />
+                        </motion.div>
+                      ))}
                     </div>
-                  </motion.div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-0 shadow-sm bg-gradient-to-r from-[#D7FE51]/10 to-[#a5c93f]/10 rounded-2xl">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-6 h-6 text-black" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-[#D7FE51] mb-1">Zero-Knowledge Verification</h3>
-                  <p className="text-sm text-[#666666]">
-                    We use selective disclosure - you prove what's needed without revealing full documents. Your privacy is protected.
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="notifications" className="space-y-6">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-[#D7FE51] mb-6">Notification Preferences</h3>
-              
-              <div className="space-y-1">
-                {[
-                  { id: "email", label: "Email Notifications", desc: "Receive updates via email", state: emailNotifications, setter: setEmailNotifications },
-                  { id: "push", label: "Push Notifications", desc: "Browser push notifications", state: pushNotifications, setter: setPushNotifications },
-                  { id: "tx", label: "Transaction Alerts", desc: "Get notified for every transaction", state: transactionAlerts, setter: setTransactionAlerts },
-                  { id: "marketing", label: "Marketing Updates", desc: "News and promotional offers", state: marketingEmails, setter: setMarketingEmails },
-                ].map((item, index) => (
-                  <div
-                    key={item.id}
-                    className={`flex items-center justify-between p-4 rounded-xl hover:bg-white/5 transition-colors ${
-                      index < 3 ? "border-b border-white/10" : ""
-                    }`}
-                  >
-                    <div>
-                      <p className="font-medium text-[#D7FE51]">{item.label}</p>
-                      <p className="text-sm text-[#666666]">{item.desc}</p>
-                    </div>
-                    <Switch checked={item.state} onCheckedChange={item.setter} />
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
     </div>
   );
 }

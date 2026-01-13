@@ -1,30 +1,32 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
   Copy,
-  AlertCircle,
   CheckCircle2,
   Wallet,
-  RefreshCw,
-  Plus,
   Loader2,
   Key,
   QrCode,
-  ArrowRight,
-  Info,
+  Shield,
+  Lock,
+  Sparkles,
+  ChevronRight,
+  ChevronLeft,
+  Eye,
+  EyeOff,
+  Zap,
+  AlertTriangle,
 } from "lucide-react";
-import { SiSolana, SiEthereum } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -47,9 +49,7 @@ interface CryptoOption {
   name: string;
   symbol: string;
   network: string;
-  icon: React.ReactNode;
   color: string;
-  bgColor: string;
 }
 
 const cryptoOptions: CryptoOption[] = [
@@ -57,23 +57,19 @@ const cryptoOptions: CryptoOption[] = [
     id: "SOL",
     name: "Solana",
     symbol: "SOL",
-    network: "Solana",
-    icon: <img src="/solana-logo.png" alt="Solana" className="w-7 h-7 object-contain" />,
-    color: "#D7FE51",
-    bgColor: "bg-transparent",
+    network: "Solana Network",
+    color: "#9945FF",
   },
   {
     id: "ETH",
     name: "Ethereum",
     symbol: "ETH",
-    network: "Ethereum",
-    icon: <img src="/ethereum-logo.png" alt="Ethereum" className="w-7 h-7 object-contain" />,
-    color: "#D7FE51",
-    bgColor: "bg-transparent",
+    network: "Ethereum Mainnet",
+    color: "#627EEA",
   },
 ];
 
-const quickAmounts = [50, 100, 150, 200, 250];
+const quickAmounts = [50, 100, 200, 500];
 
 interface BalanceData {
   totalUsd: number;
@@ -82,11 +78,14 @@ interface BalanceData {
 }
 
 export default function TopUpPage() {
-  const [selectedCrypto, setSelectedCrypto] = useState<CryptoOption>(cryptoOptions[0]);
+  const [step, setStep] = useState(1);
+  const [selectedCrypto, setSelectedCrypto] = useState<CryptoOption | null>(null);
   const [amount, setAmount] = useState("");
   const [showPrivateKeyDialog, setShowPrivateKeyDialog] = useState(false);
   const [generatedPrivateKey, setGeneratedPrivateKey] = useState("");
   const [privateKeyCopied, setPrivateKeyCopied] = useState(false);
+  const [showPrivateKey, setShowPrivateKey] = useState(false);
+  const [addressCopied, setAddressCopied] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -110,7 +109,7 @@ export default function TopUpPage() {
   });
 
   const getCryptoAmount = (usdAmount: number): string => {
-    if (!balanceData?.prices) return "...";
+    if (!balanceData?.prices || !selectedCrypto) return "...";
     const price = selectedCrypto.id === "SOL" ? balanceData.prices.sol : balanceData.prices.eth;
     if (!price || price === 0) return "...";
     const cryptoAmount = usdAmount / price;
@@ -118,13 +117,13 @@ export default function TopUpPage() {
   };
 
   const { data: qrCodeData, isLoading: isLoadingQR } = useQuery<QRCodeData>({
-    queryKey: ["/api/wallets", selectedCrypto.id, "qrcode"],
+    queryKey: ["/api/wallets", selectedCrypto?.id, "qrcode"],
     queryFn: async () => {
-      const response = await fetch(`/api/wallets/${selectedCrypto.id}/qrcode`, { credentials: "include" });
+      const response = await fetch(`/api/wallets/${selectedCrypto?.id}/qrcode`, { credentials: "include" });
       if (!response.ok) return null;
       return response.json();
     },
-    enabled: !!walletsData?.wallets?.some(w => w.currency === selectedCrypto.id),
+    enabled: !!selectedCrypto && !!walletsData?.wallets?.some(w => w.currency === selectedCrypto.id),
   });
 
   const createWalletMutation = useMutation({
@@ -136,7 +135,7 @@ export default function TopUpPage() {
       queryClient.invalidateQueries({ queryKey: ["/api/wallets"] });
       setGeneratedPrivateKey(data.privateKey);
       setShowPrivateKeyDialog(true);
-      toast({ title: `${selectedCrypto.symbol} wallet created!` });
+      toast({ title: `${selectedCrypto?.symbol} wallet created!` });
     },
     onError: (error: any) => {
       toast({ 
@@ -147,13 +146,15 @@ export default function TopUpPage() {
     },
   });
 
-  const currentWallet = walletsData?.wallets?.find(w => w.currency === selectedCrypto.id);
-  const currentBalance = balanceData?.balances?.find(b => b.currency === selectedCrypto.id);
+  const currentWallet = selectedCrypto ? walletsData?.wallets?.find(w => w.currency === selectedCrypto.id) : null;
+  const currentBalance = selectedCrypto ? balanceData?.balances?.find(b => b.currency === selectedCrypto.id) : null;
 
   const handleCopyAddress = () => {
     if (currentWallet) {
       navigator.clipboard.writeText(currentWallet.address);
+      setAddressCopied(true);
       toast({ title: "Address copied!" });
+      setTimeout(() => setAddressCopied(false), 2000);
     }
   };
 
@@ -164,339 +165,525 @@ export default function TopUpPage() {
     setTimeout(() => setPrivateKeyCopied(false), 2000);
   };
 
+  const handleSelectCrypto = (crypto: CryptoOption) => {
+    setSelectedCrypto(crypto);
+    const hasWallet = walletsData?.wallets?.some(w => w.currency === crypto.id);
+    if (hasWallet) {
+      setStep(2);
+    }
+  };
+
+  const handleCreateWallet = () => {
+    if (selectedCrypto) {
+      createWalletMutation.mutate(selectedCrypto.id);
+    }
+  };
+
+  const steps = [
+    { num: 1, label: "Select Asset" },
+    { num: 2, label: "Deposit" },
+    { num: 3, label: "Confirm" },
+  ];
+
   return (
-    <div className="space-y-8 max-w-5xl mx-auto">
+    <div className="space-y-8 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-white">Top Up</h1>
-        <p className="text-white/50">Add funds to your account using cryptocurrency</p>
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D7FE51]/10 border border-[#D7FE51]/20 mb-3"
+        >
+          <Shield className="w-3.5 h-3.5 text-[#D7FE51]" />
+          <span className="text-xs text-[#D7FE51] font-medium">Non-Custodial Deposits</span>
+        </motion.div>
+        <h1 className="text-3xl font-bold text-white">Top Up</h1>
+        <p className="text-white/50 mt-1">Add crypto to your privacy-protected wallet</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-3 space-y-6">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
-            <CardContent className="p-0">
-              <div className="p-6 border-b border-white/10">
-                <h3 className="font-semibold text-[#D7FE51] mb-4">Select Currency</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  {cryptoOptions.map((crypto) => {
-                    const hasWallet = walletsData?.wallets?.some(w => w.currency === crypto.id);
-                    const isSelected = selectedCrypto.id === crypto.id;
-                    return (
-                      <motion.button
-                        key={crypto.id}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => setSelectedCrypto(crypto)}
-                        className={`relative p-5 rounded-2xl border-2 text-left transition-all ${
-                          isSelected
-                            ? "border-[#D7FE51] bg-[#D7FE51]/5"
-                            : "border-white/10 hover:border-white/20 bg-[#111]"
-                        }`}
-                      >
-                        <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-3 ${crypto.bgColor}`} style={{ color: crypto.color }}>
-                          {crypto.icon}
-                        </div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <p className="font-semibold text-[#D7FE51]">{crypto.symbol}</p>
-                          {hasWallet && (
-                            <Badge className="bg-[#D7FE51]/20 text-[#D7FE51] text-xs">Active</Badge>
-                          )}
-                        </div>
-                        <p className="text-sm text-[#666666]">{crypto.network} Network</p>
-                        {isSelected && (
-                          <CheckCircle2 className="absolute top-4 right-4 w-6 h-6 text-[#D7FE51]" />
-                        )}
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
+      <div className="flex items-center justify-center gap-2 sm:gap-4 mb-8">
+        {steps.map((s, i) => (
+          <div key={s.num} className="flex items-center">
+            <motion.div
+              initial={false}
+              animate={{
+                backgroundColor: step >= s.num ? "#D7FE51" : "rgba(255,255,255,0.1)",
+                scale: step === s.num ? 1.1 : 1,
+              }}
+              className="flex items-center gap-2 px-4 py-2 rounded-full"
+            >
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${
+                step >= s.num ? "bg-black text-[#D7FE51]" : "bg-white/10 text-white/50"
+              }`}>
+                {step > s.num ? <CheckCircle2 className="w-4 h-4" /> : s.num}
+              </span>
+              <span className={`text-sm font-medium hidden sm:block ${
+                step >= s.num ? "text-black" : "text-white/50"
+              }`}>
+                {s.label}
+              </span>
+            </motion.div>
+            {i < steps.length - 1 && (
+              <div className={`w-8 sm:w-12 h-0.5 mx-2 ${step > s.num ? "bg-[#D7FE51]" : "bg-white/10"}`} />
+            )}
+          </div>
+        ))}
+      </div>
 
-              <div className="p-6">
-                <h3 className="font-semibold text-[#D7FE51] mb-4">Deposit Address</h3>
-                {isLoadingWallets ? (
-                  <div className="flex justify-center py-12">
-                    <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
-                  </div>
-                ) : currentWallet ? (
-                  <div className="flex flex-col md:flex-row gap-6">
-                    <div className="w-40 h-40 bg-[#111] border-2 border-white/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0 overflow-hidden flex-shrink-0">
-                      {isLoadingQR ? (
-                        <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
-                      ) : qrCodeData?.qrCode ? (
-                        <img src={qrCodeData.qrCode} alt="QR Code" className="w-full h-full" />
-                      ) : (
-                        <QrCode className="w-16 h-16 text-white/30" />
-                      )}
-                    </div>
-                    <div className="flex-1 space-y-4">
-                      <div>
-                        <p className="text-sm text-[#666666] mb-2">Wallet Address</p>
-                        <div className="flex gap-2">
-                          <Input
-                            value={currentWallet.address}
-                            readOnly
-                            className="font-mono text-sm bg-black border border-white/20 text-[#D7FE51] rounded-xl"
-                          />
-                          <Button 
-                            variant="outline" 
-                            onClick={handleCopyAddress} 
-                            className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4"
-                          >
-                            <Copy className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                      {currentBalance && (
-                        <div className="p-4 rounded-xl bg-white/5">
-                          <p className="text-sm text-[#666666] mb-1">Current Balance</p>
-                          <p className="text-xl font-bold text-[#D7FE51]">
-                            {currentBalance.balance.toFixed(6)} {selectedCrypto.symbol}
-                          </p>
-                          <p className="text-sm text-[#666666]">≈ ${currentBalance.usdValue.toFixed(2)} USD</p>
-                        </div>
-                      )}
-                      <div className="p-4 rounded-xl bg-[#D7FE51]/10 border border-[#D7FE51]/30">
-                        <div className="flex gap-3">
-                          <AlertCircle className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
-                          <div className="text-sm">
-                            <p className="font-medium text-[#D7FE51]">Important</p>
-                            <p className="text-[#D7FE51]/80">
-                              Only send {selectedCrypto.symbol} on {selectedCrypto.network}. Other tokens may be lost.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-center py-12"
+      <AnimatePresence mode="wait">
+        {step === 1 && (
+          <motion.div
+            key="step1"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-6"
+          >
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-bold text-white mb-2">Choose Your Asset</h2>
+              <p className="text-white/50">Select which cryptocurrency you want to deposit</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+              {cryptoOptions.map((crypto) => {
+                const hasWallet = walletsData?.wallets?.some(w => w.currency === crypto.id);
+                const balance = balanceData?.balances?.find(b => b.currency === crypto.id);
+                const isSelected = selectedCrypto?.id === crypto.id;
+
+                return (
+                  <motion.button
+                    key={crypto.id}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleSelectCrypto(crypto)}
+                    className={`relative p-6 rounded-2xl border-2 transition-all text-left ${
+                      isSelected
+                        ? "border-[#D7FE51] bg-[#D7FE51]/5"
+                        : "border-white/10 bg-[#111] hover:border-white/20"
+                    }`}
                   >
-                    <div className={`w-20 h-20 rounded-2xl ${selectedCrypto.bgColor} flex items-center justify-center mx-auto mb-4`} style={{ color: selectedCrypto.color }}>
-                      {selectedCrypto.icon}
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${crypto.color}20` }}>
+                        <img 
+                          src={crypto.id === "SOL" ? "/solana-logo.png" : "/ethereum-logo.png"} 
+                          alt={crypto.name} 
+                          className="w-8 h-8 object-contain" 
+                        />
+                      </div>
+                      {hasWallet && (
+                        <Badge className="bg-[#D7FE51]/10 text-[#D7FE51] border-[#D7FE51]/20">
+                          <Wallet className="w-3 h-3 mr-1" />
+                          Active
+                        </Badge>
+                      )}
                     </div>
-                    <h3 className="font-semibold text-[#D7FE51] mb-2">No {selectedCrypto.symbol} Wallet</h3>
-                    <p className="text-sm text-[#666666] mb-6 max-w-xs mx-auto">
-                      Create a wallet to start receiving {selectedCrypto.symbol} deposits
+                    <h3 className="text-xl font-bold text-white mb-1">{crypto.name}</h3>
+                    <p className="text-white/40 text-sm mb-3">{crypto.network}</p>
+                    {hasWallet && balance && (
+                      <div className="pt-3 border-t border-white/10">
+                        <p className="text-white/40 text-xs">Current Balance</p>
+                        <p className="text-[#D7FE51] font-bold">
+                          {balance.balance.toFixed(4)} {crypto.symbol}
+                        </p>
+                        <p className="text-white/50 text-sm">${balance.usdValue.toFixed(2)}</p>
+                      </div>
+                    )}
+                    {isSelected && (
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        className="absolute top-4 right-4"
+                      >
+                        <CheckCircle2 className="w-6 h-6 text-[#D7FE51]" />
+                      </motion.div>
+                    )}
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {selectedCrypto && !walletsData?.wallets?.some(w => w.currency === selectedCrypto.id) && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="max-w-2xl mx-auto"
+              >
+                <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-16 h-16 rounded-2xl bg-[#D7FE51]/10 flex items-center justify-center mx-auto mb-4">
+                      <Wallet className="w-8 h-8 text-[#D7FE51]" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-2">Create {selectedCrypto.symbol} Wallet</h3>
+                    <p className="text-white/50 mb-6">
+                      You need a wallet to receive {selectedCrypto.name} deposits. This creates a secure, non-custodial address.
                     </p>
-                    <Button 
-                      onClick={() => createWalletMutation.mutate(selectedCrypto.id)}
+                    <Button
+                      onClick={handleCreateWallet}
                       disabled={createWalletMutation.isPending}
-                      className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-6"
+                      className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-8 font-semibold"
                     >
                       {createWalletMutation.isPending ? (
-                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                        <Loader2 className="w-5 h-5 animate-spin mr-2" />
                       ) : (
-                        <Plus className="w-5 h-5 mr-2" />
+                        <Sparkles className="w-5 h-5 mr-2" />
                       )}
-                      Create {selectedCrypto.symbol} Wallet
+                      Create Wallet
                     </Button>
-                  </motion.div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )}
 
-        <div className="lg:col-span-2 space-y-6">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-[#D7FE51] mb-4">Quick Amount</h3>
-              <div className="grid grid-cols-3 gap-2 mb-4">
-                {quickAmounts.map((amt) => (
-                  <Button
-                    key={amt}
-                    variant={amount === String(amt) ? "default" : "outline"}
-                    className={`h-14 rounded-xl flex-col ${
-                      amount === String(amt) 
-                        ? "bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black" 
-                        : "border-white/20 hover:border-[#D7FE51] hover:text-[#D7FE51] text-white"
-                    }`}
-                    onClick={() => setAmount(String(amt))}
-                    disabled={isLoadingPrices}
-                  >
-                    <span className="font-bold">${amt}</span>
-                  </Button>
-                ))}
-              </div>
-              
-              <div className="relative mb-4">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#666666] font-medium">$</span>
-                <Input
-                  type="number"
-                  placeholder="Custom amount"
-                  className="pl-8 h-14 rounded-xl bg-black border border-white/20 text-[#D7FE51] placeholder:text-[#666666] text-lg font-medium"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                />
-              </div>
-
-              {amount && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  className="p-4 rounded-xl bg-[#D7FE51]/5 border border-[#D7FE51]/20"
+            {selectedCrypto && walletsData?.wallets?.some(w => w.currency === selectedCrypto.id) && (
+              <div className="flex justify-center">
+                <Button
+                  onClick={() => setStep(2)}
+                  className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-8 font-semibold"
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[#666666]">You send</span>
-                    <span className="font-bold text-[#D7FE51]">
-                      {getCryptoAmount(Number(amount))} {selectedCrypto.symbol}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#666666]">You receive</span>
-                    <span className="font-bold text-[#D7FE51]">${amount} USD</span>
-                  </div>
-                  {balanceData?.prices && (
-                    <div className="text-xs text-[#666666] mt-3 pt-3 border-t border-[#D7FE51]/10">
-                      1 {selectedCrypto.symbol} = ${(selectedCrypto.id === "SOL" 
-                        ? balanceData.prices.sol 
-                        : balanceData.prices.eth
-                      ).toFixed(2)} USD
-                    </div>
-                  )}
-                </motion.div>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="border border-white/10 bg-[#111] rounded-2xl">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-[#D7FE51]">My Wallets</h3>
-                <Button 
-                  variant="ghost" 
-                  size="icon"
-                  onClick={() => queryClient.invalidateQueries({ queryKey: ["/api/wallets"] })}
-                  className="h-8 w-8 rounded-lg text-[#D7FE51] hover:bg-[#D7FE51]/10"
-                >
-                  <RefreshCw className="w-4 h-4" />
+                  Continue to Deposit
+                  <ChevronRight className="w-5 h-5 ml-2" />
                 </Button>
               </div>
-              
-              {isLoadingWallets ? (
-                <div className="flex justify-center py-8">
-                  <Loader2 className="w-6 h-6 animate-spin text-[#D7FE51]" />
-                </div>
-              ) : !walletsData?.wallets?.length ? (
-                <div className="text-center py-8">
-                  <Wallet className="w-10 h-10 text-white/30 mx-auto mb-2" />
-                  <p className="text-sm text-[#666666]">No wallets yet</p>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {walletsData.wallets.map((wallet) => {
-                    const crypto = cryptoOptions.find(c => c.id === wallet.currency);
-                    const balance = balanceData?.balances?.find(b => b.currency === wallet.currency);
-                    return (
-                      <div 
-                        key={wallet.id}
-                        onClick={() => {
-                          const opt = cryptoOptions.find(c => c.id === wallet.currency);
-                          if (opt) setSelectedCrypto(opt);
-                        }}
-                        className={`flex items-center justify-between p-4 rounded-xl cursor-pointer transition-all ${
-                          selectedCrypto.id === wallet.currency 
-                            ? "bg-[#D7FE51]/5 border-2 border-[#D7FE51]" 
-                            : "bg-white/5 hover:bg-white/10 border-2 border-transparent"
+            )}
+          </motion.div>
+        )}
+
+        {step === 2 && selectedCrypto && (
+          <motion.div
+            key="step2"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-6"
+          >
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-bold text-white mb-2">Deposit {selectedCrypto.symbol}</h2>
+              <p className="text-white/50">Send crypto to your wallet address</p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${selectedCrypto.color}20` }}>
+                      <img 
+                        src={selectedCrypto.id === "SOL" ? "/solana-logo.png" : "/ethereum-logo.png"} 
+                        alt={selectedCrypto.name} 
+                        className="w-7 h-7 object-contain" 
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">{selectedCrypto.name}</h3>
+                      <p className="text-white/40 text-sm">{selectedCrypto.network}</p>
+                    </div>
+                  </div>
+
+                  <div className="mb-6">
+                    <label className="text-white/50 text-sm mb-2 block">Deposit Address</label>
+                    <div className="bg-black/50 rounded-xl p-4 break-all">
+                      <p className="font-mono text-white text-sm leading-relaxed">{currentWallet?.address}</p>
+                    </div>
+                    <Button
+                      onClick={handleCopyAddress}
+                      variant="outline"
+                      className="w-full mt-3 h-11 rounded-xl border-white/10 text-white hover:bg-[#D7FE51]/10 hover:text-[#D7FE51] hover:border-[#D7FE51]/30"
+                    >
+                      {addressCopied ? (
+                        <>
+                          <CheckCircle2 className="w-4 h-4 mr-2 text-[#D7FE51]" />
+                          Copied!
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 mr-2" />
+                          Copy Address
+                        </>
+                      )}
+                    </Button>
+                  </div>
+
+                  <div className="flex items-start gap-3 p-4 bg-[#D7FE51]/5 border border-[#D7FE51]/20 rounded-xl">
+                    <Shield className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
+                    <div className="text-sm">
+                      <p className="text-[#D7FE51] font-medium">Privacy Protected</p>
+                      <p className="text-white/50">Only send {selectedCrypto.symbol} on {selectedCrypto.network}. Other assets may be lost.</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
+                <CardContent className="p-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-bold text-white mb-4">Scan QR Code</h3>
+                    <AnimatePresence mode="wait">
+                      {isLoadingQR ? (
+                        <motion.div
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          className="w-48 h-48 mx-auto bg-white/5 rounded-2xl flex items-center justify-center"
+                        >
+                          <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
+                        </motion.div>
+                      ) : qrCodeData?.qrCode ? (
+                        <motion.div
+                          initial={{ opacity: 0, scale: 0.9 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          className="relative inline-block"
+                        >
+                          <div className="bg-white p-4 rounded-2xl">
+                            <img
+                              src={qrCodeData.qrCode}
+                              alt="QR Code"
+                              className="w-40 h-40"
+                            />
+                          </div>
+                          <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-xl bg-[#D7FE51] flex items-center justify-center">
+                            <QrCode className="w-5 h-5 text-black" />
+                          </div>
+                        </motion.div>
+                      ) : (
+                        <div className="w-48 h-48 mx-auto bg-white/5 rounded-2xl flex items-center justify-center">
+                          <QrCode className="w-12 h-12 text-white/20" />
+                        </div>
+                      )}
+                    </AnimatePresence>
+
+                    <div className="mt-6 space-y-3">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-white/40">Current Balance</span>
+                        <span className="text-white font-medium">
+                          {currentBalance?.balance.toFixed(4) ?? "0.0000"} {selectedCrypto.symbol}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-white/40">USD Value</span>
+                        <span className="text-[#D7FE51] font-bold">
+                          ${currentBalance?.usdValue.toFixed(2) ?? "0.00"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="max-w-4xl mx-auto">
+              <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-white mb-4">Quick Estimate</h3>
+                  <div className="flex flex-wrap gap-3 mb-4">
+                    {quickAmounts.map((amt) => (
+                      <motion.button
+                        key={amt}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setAmount(String(amt))}
+                        className={`px-5 py-3 rounded-xl font-bold transition-all ${
+                          amount === String(amt)
+                            ? "bg-[#D7FE51] text-black"
+                            : "bg-white/5 text-white border border-white/10 hover:border-[#D7FE51]/30"
                         }`}
                       >
-                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${crypto?.bgColor}`} style={{ color: crypto?.color }}>
-                            {crypto?.icon}
-                          </div>
-                          <div>
-                            <p className="font-semibold text-sm text-[#D7FE51]">{wallet.currency}</p>
-                            <p className="text-xs text-[#666666] font-mono">
-                              {wallet.address.slice(0, 6)}...{wallet.address.slice(-4)}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-semibold text-sm text-[#D7FE51]">
-                            ${(balance?.usdValue || 0).toFixed(2)}
-                          </p>
-                          <p className="text-xs text-[#666666]">
-                            {(balance?.balance || 0).toFixed(4)}
-                          </p>
-                        </div>
+                        ${amt}
+                      </motion.button>
+                    ))}
+                    <Input
+                      type="number"
+                      placeholder="Custom"
+                      value={quickAmounts.includes(Number(amount)) ? "" : amount}
+                      onChange={(e) => setAmount(e.target.value)}
+                      className="w-24 h-12 rounded-xl bg-black/50 border-white/10 text-white text-center"
+                    />
+                  </div>
+                  {amount && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="flex items-center justify-between p-4 bg-[#D7FE51]/5 border border-[#D7FE51]/20 rounded-xl"
+                    >
+                      <div>
+                        <p className="text-white/50 text-sm">You need to send approximately</p>
+                        <p className="text-2xl font-bold text-[#D7FE51]">
+                          {isLoadingPrices ? "..." : getCryptoAmount(Number(amount))} {selectedCrypto.symbol}
+                        </p>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                      <Zap className="w-8 h-8 text-[#D7FE51]" />
+                    </motion.div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
 
-          <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
-            <CardContent className="p-5">
-              <div className="flex items-start gap-3">
-                <Info className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
-                <div className="text-sm">
-                  <p className="font-medium text-[#D7FE51] mb-1">Deposit Limits</p>
-                  <p className="text-[#666666]">
-                    Basic: $250/card | Standard: $5,000/card | Enterprise: Custom
-                  </p>
-                </div>
+            <div className="flex justify-center gap-4">
+              <Button
+                onClick={() => setStep(1)}
+                variant="ghost"
+                className="h-12 px-6 rounded-xl text-white/70 hover:text-white hover:bg-white/5"
+              >
+                <ChevronLeft className="w-5 h-5 mr-2" />
+                Back
+              </Button>
+              <Button
+                onClick={() => setStep(3)}
+                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-8 font-semibold"
+              >
+                I've Sent the Crypto
+                <ChevronRight className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+
+        {step === 3 && selectedCrypto && (
+          <motion.div
+            key="step3"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            className="space-y-6"
+          >
+            <div className="text-center mb-8">
+              <div className="w-20 h-20 rounded-full bg-[#D7FE51]/10 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-10 h-10 text-[#D7FE51]" />
               </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+              <h2 className="text-2xl font-bold text-white mb-2">Deposit Initiated</h2>
+              <p className="text-white/50">Your {selectedCrypto.symbol} is on its way</p>
+            </div>
 
-      <Dialog open={showPrivateKeyDialog} onOpenChange={(open) => {
-        if (!open) {
-          setGeneratedPrivateKey("");
-          setPrivateKeyCopied(false);
-        }
-        setShowPrivateKeyDialog(open);
-      }}>
-        <DialogContent className="sm:max-w-lg rounded-2xl">
+            <div className="max-w-lg mx-auto space-y-4">
+              <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <CardContent className="p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-white/50">Asset</span>
+                    <div className="flex items-center gap-2">
+                      <img 
+                        src={selectedCrypto.id === "SOL" ? "/solana-logo.png" : "/ethereum-logo.png"} 
+                        alt={selectedCrypto.name} 
+                        className="w-5 h-5 object-contain" 
+                      />
+                      <span className="text-white font-medium">{selectedCrypto.name}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white/50">Network</span>
+                    <span className="text-white font-medium">{selectedCrypto.network}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white/50">Status</span>
+                    <Badge className="bg-yellow-500/10 text-yellow-500 border-yellow-500/20">
+                      <Loader2 className="w-3 h-3 mr-1 animate-spin" />
+                      Pending Confirmation
+                    </Badge>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
+                <CardContent className="p-5">
+                  <div className="flex items-start gap-3">
+                    <Lock className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
+                    <div className="text-sm">
+                      <p className="text-[#D7FE51] font-medium">Privacy Reminder</p>
+                      <p className="text-white/50">
+                        Your funds remain in your control until you issue a card. We never access your private keys.
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="text-center text-white/40 text-sm">
+                Deposits typically confirm within 2-5 minutes depending on network congestion.
+              </div>
+            </div>
+
+            <div className="flex justify-center gap-4">
+              <Button
+                onClick={() => setStep(2)}
+                variant="ghost"
+                className="h-12 px-6 rounded-xl text-white/70 hover:text-white hover:bg-white/5"
+              >
+                <ChevronLeft className="w-5 h-5 mr-2" />
+                Back
+              </Button>
+              <Button
+                onClick={() => { setStep(1); setSelectedCrypto(null); setAmount(""); }}
+                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-8 font-semibold"
+              >
+                Make Another Deposit
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <Dialog open={showPrivateKeyDialog} onOpenChange={setShowPrivateKeyDialog}>
+        <DialogContent className="sm:max-w-md bg-[#111] border-white/10">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
+            <DialogTitle className="text-white flex items-center gap-2">
               <Key className="w-5 h-5 text-[#D7FE51]" />
               Save Your Private Key
             </DialogTitle>
-            <DialogDescription>
-              This key grants access to your funds. Save it securely - we cannot recover it.
-            </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-[#D7FE51]/10 border border-[#D7FE51]/30">
-              <div className="flex gap-3">
-                <AlertCircle className="w-5 h-5 text-[#D7FE51] flex-shrink-0" />
-                <p className="text-sm text-[#D7FE51]">
-                  <strong>Never share</strong> your private key. Anyone with it can access your funds.
+          <div className="space-y-4 py-4">
+            <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+              <AlertTriangle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+              <div className="text-sm">
+                <p className="text-red-400 font-medium">Critical Security Notice</p>
+                <p className="text-white/50">
+                  This is the ONLY time you'll see this key. Save it securely. Anyone with this key controls your funds.
                 </p>
               </div>
             </div>
-            
-            <div className="p-4 rounded-xl bg-white/5">
-              <p className="text-sm text-[#666666] mb-2">Private Key</p>
-              <code className="text-xs font-mono break-all text-[#D7FE51]">{generatedPrivateKey}</code>
+
+            <div className="space-y-2">
+              <label className="text-white/50 text-sm">Private Key</label>
+              <div className="relative">
+                <div className="bg-black/50 rounded-xl p-4 pr-12 font-mono text-sm break-all">
+                  {showPrivateKey ? (
+                    <span className="text-[#D7FE51]">{generatedPrivateKey}</span>
+                  ) : (
+                    <span className="text-white/30">{"•".repeat(64)}</span>
+                  )}
+                </div>
+                <button
+                  onClick={() => setShowPrivateKey(!showPrivateKey)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center hover:bg-white/10"
+                >
+                  {showPrivateKey ? (
+                    <EyeOff className="w-4 h-4 text-white/50" />
+                  ) : (
+                    <Eye className="w-4 h-4 text-white/50" />
+                  )}
+                </button>
+              </div>
             </div>
 
-            <div className="flex gap-3">
-              <Button 
-                variant="outline" 
-                className="flex-1 rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10"
-                onClick={handleCopyPrivateKey}
-              >
-                {privateKeyCopied ? (
-                  <><CheckCircle2 className="w-4 h-4 mr-2" /> Copied!</>
-                ) : (
-                  <><Copy className="w-4 h-4 mr-2" /> Copy Key</>
-                )}
-              </Button>
-              <Button 
-                className="flex-1 bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl"
-                onClick={() => setShowPrivateKeyDialog(false)}
-              >
-                I've Saved It
-              </Button>
-            </div>
+            <Button
+              onClick={handleCopyPrivateKey}
+              className="w-full h-12 rounded-xl bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold"
+            >
+              {privateKeyCopied ? (
+                <>
+                  <CheckCircle2 className="w-5 h-5 mr-2" />
+                  Copied to Clipboard
+                </>
+              ) : (
+                <>
+                  <Copy className="w-5 h-5 mr-2" />
+                  Copy Private Key
+                </>
+              )}
+            </Button>
+
+            <Button
+              onClick={() => { setShowPrivateKeyDialog(false); setStep(2); }}
+              variant="ghost"
+              className="w-full h-12 rounded-xl text-white/70 hover:text-white hover:bg-white/5"
+            >
+              I've Saved It Securely
+            </Button>
           </div>
         </DialogContent>
       </Dialog>

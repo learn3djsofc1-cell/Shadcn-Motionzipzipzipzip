@@ -1,26 +1,10 @@
 import { useState, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Plus,
   CreditCard,
@@ -31,9 +15,13 @@ import {
   Trash2,
   Wallet,
   Loader2,
-  MoreHorizontal,
   CheckCircle2,
-  Info,
+  Shield,
+  Sparkles,
+  ChevronRight,
+  ChevronLeft,
+  Lock,
+  Zap,
 } from "lucide-react";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
@@ -60,7 +48,7 @@ interface BalanceData {
   prices: { sol: number; eth: number };
 }
 
-function VirtualCardDisplay({ 
+function Card3D({ 
   card, 
   showDetails, 
   onToggleDetails,
@@ -81,135 +69,439 @@ function VirtualCardDisplay({
   walletBalance?: number;
   isLoadingBalance?: boolean;
 }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useTransform(y, [-100, 100], [10, -10]);
+  const rotateY = useTransform(x, [-100, 100], [-10, 10]);
+
   const isMastercard = card.cardType === "mastercard";
   const isFrozen = card.status === "frozen";
-  
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    x.set(e.clientX - centerX);
+    y.set(e.clientY - centerY);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="group"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      className="perspective-1000"
     >
-      <div className={`relative aspect-[1.6/1] rounded-2xl p-6 overflow-hidden ${
-        isFrozen 
-          ? "bg-gradient-to-br from-gray-400 to-gray-600"
-          : isMastercard 
-            ? "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-white/10"
-            : "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-[#D7FE51]/30"
-      }`}>
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50" />
-        
-        <div className="relative z-10 h-full flex flex-col justify-between">
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2">
-              {isFrozen && (
-                <Badge className="bg-black text-[#D7FE51] backdrop-blur-sm border border-[#D7FE51]/30">
-                  <Snowflake className="w-3 h-3 mr-1" />
-                  Frozen
-                </Badge>
-              )}
-              <div className={`flex items-center gap-2 text-xs ${isFrozen ? "text-white" : "text-[#666666]"}`}>
-                <Wallet className="w-4 h-4" />
-                <span>{card.walletCurrency} Wallet</span>
-              </div>
-            </div>
-            {isMastercard ? (
-              <div className="flex items-center">
-                <div className="w-6 h-6 rounded-full bg-[#EB001B] -mr-2"></div>
-                <div className="w-6 h-6 rounded-full bg-[#F79E1B] opacity-90"></div>
-              </div>
-            ) : (
-              <SiVisa className="w-14 h-8 text-white" />
-            )}
+      <motion.div
+        style={{ rotateX, rotateY }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="transform-gpu transition-transform duration-200"
+      >
+        <div className={`relative aspect-[1.6/1] rounded-3xl p-6 overflow-hidden cursor-pointer ${
+          isFrozen 
+            ? "bg-gradient-to-br from-zinc-700 via-zinc-800 to-zinc-900"
+            : "bg-gradient-to-br from-[#111] via-[#0a0a0a] to-black"
+        } border ${isFrozen ? "border-zinc-600" : "border-[#D7FE51]/30"} shadow-2xl`}>
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#D7FE51]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#D7FE51]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
           </div>
-
-          <div className="space-y-4">
-            <div>
-              <p className="text-[#666666] text-xs mb-1">Card Number</p>
+          
+          <div className="relative z-10 h-full flex flex-col justify-between">
+            <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
-                <p className="font-mono text-[#D7FE51] text-lg tracking-widest">
-                  {showDetails 
-                    ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() 
-                    : `•••• •••• •••• ${card.last4}`
-                  }
-                </p>
-                {showDetails && (
-                  <button
-                    className="w-6 h-6 rounded-full bg-[#111]/10 flex items-center justify-center hover:bg-[#111]/20 transition-colors"
-                    onClick={() => onCopy(card.fullNumber, "Card number")}
-                  >
-                    <Copy className="w-3 h-3 text-[#D7FE51]" />
-                  </button>
-                )}
+                <AnimatePresence mode="wait">
+                  {isFrozen && (
+                    <motion.div
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      exit={{ scale: 0, rotate: 180 }}
+                    >
+                      <Badge className="bg-black/50 text-[#D7FE51] backdrop-blur-sm border border-[#D7FE51]/30">
+                        <Snowflake className="w-3 h-3 mr-1 animate-pulse" />
+                        Frozen
+                      </Badge>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                <div className="flex items-center gap-2 text-xs text-white/40">
+                  <Wallet className="w-4 h-4" />
+                  <span>{card.walletCurrency}</span>
+                </div>
               </div>
+              {isMastercard ? (
+                <div className="flex items-center">
+                  <div className="w-8 h-8 rounded-full bg-[#EB001B]" />
+                  <div className="w-8 h-8 rounded-full bg-[#F79E1B] -ml-3 mix-blend-multiply" />
+                </div>
+              ) : (
+                <SiVisa className="w-16 h-10 text-white" />
+              )}
             </div>
 
-            <div className="flex gap-8">
+            <div className="space-y-4">
               <div>
-                <p className="text-[#666666] text-xs mb-1">Expiry</p>
-                <p className="font-mono text-[#D7FE51]">{card.expiry}</p>
-              </div>
-              <div>
-                <p className="text-[#666666] text-xs mb-1">CVV</p>
-                <div className="flex items-center gap-2">
-                  <p className="font-mono text-[#D7FE51]">
-                    {showDetails ? card.cvv : "•••"}
+                <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Card Number</p>
+                <div className="flex items-center gap-3">
+                  <p className="font-mono text-white text-lg tracking-[0.25em]">
+                    {showDetails 
+                      ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() 
+                      : `•••• •••• •••• ${card.last4}`
+                    }
                   </p>
                   {showDetails && (
-                    <button
-                      className="w-6 h-6 rounded-full bg-[#111]/10 flex items-center justify-center hover:bg-[#111]/20 transition-colors"
-                      onClick={() => onCopy(card.cvv, "CVV")}
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="w-7 h-7 rounded-full bg-[#D7FE51]/10 flex items-center justify-center hover:bg-[#D7FE51]/20 transition-colors"
+                      onClick={(e) => { e.stopPropagation(); onCopy(card.fullNumber, "Card number"); }}
                     >
-                      <Copy className="w-3 h-3 text-[#D7FE51]" />
-                    </button>
+                      <Copy className="w-3.5 h-3.5 text-[#D7FE51]" />
+                    </motion.button>
                   )}
+                </div>
+              </div>
+
+              <div className="flex gap-10">
+                <div>
+                  <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Expiry</p>
+                  <p className="font-mono text-white">{card.expiry}</p>
+                </div>
+                <div>
+                  <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">CVV</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-mono text-white">
+                      {showDetails ? card.cvv : "•••"}
+                    </p>
+                    {showDetails && (
+                      <motion.button
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        className="w-6 h-6 rounded-full bg-[#D7FE51]/10 flex items-center justify-center"
+                        onClick={(e) => { e.stopPropagation(); onCopy(card.cvv, "CVV"); }}
+                      >
+                        <Copy className="w-3 h-3 text-[#D7FE51]" />
+                      </motion.button>
+                    )}
+                  </div>
+                </div>
+                <div className="ml-auto text-right">
+                  <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Available</p>
+                  <p className="font-semibold text-[#D7FE51]">
+                    {isLoadingBalance ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      `$${(walletBalance ?? 0).toFixed(2)}`
+                    )}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-5 flex items-center justify-between px-1">
         <div>
-          <p className="font-semibold text-[#D7FE51]">{card.name}</p>
-          <p className="text-sm text-[#666666]">
-            {isLoadingBalance ? (
-              <Loader2 className="w-3 h-3 animate-spin inline" />
-            ) : (
-              <span className="font-medium text-[#D7FE51]">${(walletBalance ?? 0).toFixed(2)}</span>
-            )} available
-          </p>
+          <p className="font-semibold text-white text-lg">{card.name}</p>
+          <p className="text-sm text-white/50">{isMastercard ? "Mastercard" : "Visa"} • {card.walletCurrency} Wallet</p>
         </div>
         <div className="flex gap-2">
-          <Button 
-            variant="ghost" 
-            size="icon"
-            onClick={(e) => { e.stopPropagation(); onToggleDetails(); }}
-            className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={onToggleDetails}
+            className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#D7FE51]/10 hover:border-[#D7FE51]/30 transition-all"
           >
-            {showDetails ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          </Button>
-          <Button 
-            variant="ghost" 
-            size="icon"
-            onClick={(e) => { e.stopPropagation(); if (!isUpdating) onFreeze(); }}
+            {showDetails ? <EyeOff className="w-4 h-4 text-white/70" /> : <Eye className="w-4 h-4 text-white/70" />}
+          </motion.button>
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={onFreeze}
             disabled={isUpdating}
-            className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
+            className={`h-10 w-10 rounded-xl flex items-center justify-center transition-all ${
+              isFrozen 
+                ? "bg-[#D7FE51] text-black" 
+                : "bg-white/5 border border-white/10 hover:bg-[#D7FE51]/10 hover:border-[#D7FE51]/30"
+            }`}
           >
-            <Snowflake className="w-4 h-4" />
-          </Button>
-          <Button 
-            variant="ghost" 
-            size="icon"
-            onClick={(e) => { e.stopPropagation(); if (!isUpdating) onDelete(); }}
+            {isUpdating ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Snowflake className={`w-4 h-4 ${isFrozen ? "text-black" : "text-white/70"}`} />
+            )}
+          </motion.button>
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={onDelete}
             disabled={isUpdating}
-            className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
+            className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-red-500/10 hover:border-red-500/30 transition-all"
           >
-            <Trash2 className="w-4 h-4" />
-          </Button>
+            <Trash2 className="w-4 h-4 text-white/70 hover:text-red-400" />
+          </motion.button>
         </div>
       </div>
+    </motion.div>
+  );
+}
+
+function CreateCardWizard({ 
+  isOpen, 
+  onClose, 
+  hasVisa, 
+  hasMastercard,
+  onSubmit,
+  isPending
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  hasVisa: boolean;
+  hasMastercard: boolean;
+  onSubmit: (data: { name: string; cardType: string }) => void;
+  isPending: boolean;
+}) {
+  const [step, setStep] = useState(1);
+  const [cardType, setCardType] = useState<"visa" | "mastercard">(hasVisa ? "mastercard" : "visa");
+  const [cardName, setCardName] = useState("");
+  const { toast } = useToast();
+
+  const handleNext = () => {
+    if (step === 1 && !cardType) {
+      toast({ title: "Please select a card type", variant: "destructive" });
+      return;
+    }
+    if (step === 2 && !cardName.trim()) {
+      toast({ title: "Please enter a card name", variant: "destructive" });
+      return;
+    }
+    if (step < 3) {
+      setStep(step + 1);
+    } else {
+      onSubmit({ name: cardName, cardType });
+    }
+  };
+
+  const handleClose = () => {
+    setStep(1);
+    setCardName("");
+    onClose();
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      onClick={handleClose}
+    >
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[#111] border border-white/10 rounded-3xl p-6 w-full max-w-md shadow-2xl"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-2">
+            {[1, 2, 3].map((s) => (
+              <div
+                key={s}
+                className={`h-1.5 rounded-full transition-all ${
+                  s === step ? "w-8 bg-[#D7FE51]" : s < step ? "w-4 bg-[#D7FE51]/50" : "w-4 bg-white/20"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-white/40 text-sm">Step {step}/3</span>
+        </div>
+
+        <AnimatePresence mode="wait">
+          {step === 1 && (
+            <motion.div
+              key="step1"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="space-y-6"
+            >
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-2">Choose Card Type</h2>
+                <p className="text-white/50">Select which crypto wallet to link</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { type: "visa" as const, label: "Visa", wallet: "SOL", Icon: SiVisa, disabled: hasVisa, color: "#1A1F71" },
+                  { type: "mastercard" as const, label: "Mastercard", wallet: "ETH", Icon: SiMastercard, disabled: hasMastercard, color: "#EB001B" },
+                ].map(({ type, label, wallet, disabled, Icon }) => (
+                  <motion.button
+                    key={type}
+                    whileHover={disabled ? {} : { scale: 1.02 }}
+                    whileTap={disabled ? {} : { scale: 0.98 }}
+                    disabled={disabled}
+                    onClick={() => setCardType(type)}
+                    className={`relative p-5 rounded-2xl border-2 transition-all text-left ${
+                      cardType === type && !disabled
+                        ? "border-[#D7FE51] bg-[#D7FE51]/5"
+                        : disabled
+                        ? "border-white/5 bg-white/5 opacity-40 cursor-not-allowed"
+                        : "border-white/10 bg-white/5 hover:border-white/20"
+                    }`}
+                  >
+                    <Icon className={`w-12 h-8 mb-3 ${type === "visa" ? "text-white" : ""}`} />
+                    <p className="font-semibold text-white">{label}</p>
+                    <p className="text-sm text-white/50">{wallet} Wallet</p>
+                    {cardType === type && !disabled && (
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        className="absolute top-3 right-3"
+                      >
+                        <CheckCircle2 className="w-5 h-5 text-[#D7FE51]" />
+                      </motion.div>
+                    )}
+                    {disabled && (
+                      <Badge className="absolute top-3 right-3 bg-white/10 text-white/50 text-xs">Already Created</Badge>
+                    )}
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {step === 2 && (
+            <motion.div
+              key="step2"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="space-y-6"
+            >
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-2">Name Your Card</h2>
+                <p className="text-white/50">Give it a memorable name</p>
+              </div>
+
+              <div className="space-y-3">
+                <Input
+                  placeholder="e.g., Shopping, Travel, Subscriptions"
+                  value={cardName}
+                  onChange={(e) => setCardName(e.target.value)}
+                  className="h-14 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30 text-lg"
+                  autoFocus
+                />
+                <div className="flex flex-wrap gap-2">
+                  {["Shopping", "Travel", "Subscriptions", "Personal"].map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      onClick={() => setCardName(suggestion)}
+                      className="px-3 py-1.5 rounded-lg bg-white/5 text-white/60 text-sm hover:bg-[#D7FE51]/10 hover:text-[#D7FE51] transition-colors"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {step === 3 && (
+            <motion.div
+              key="step3"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="space-y-6"
+            >
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-2">Confirm Details</h2>
+                <p className="text-white/50">Review before creating</p>
+              </div>
+
+              <div className="bg-black/50 rounded-2xl p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-white/50">Card Type</span>
+                  <div className="flex items-center gap-2">
+                    {cardType === "mastercard" ? (
+                      <SiMastercard className="w-8 h-5" />
+                    ) : (
+                      <SiVisa className="w-10 h-6 text-white" />
+                    )}
+                    <span className="text-white font-medium capitalize">{cardType}</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-white/50">Card Name</span>
+                  <span className="text-white font-medium">{cardName}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-white/50">Linked Wallet</span>
+                  <span className="text-[#D7FE51] font-medium">{cardType === "visa" ? "SOL" : "ETH"}</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 p-4 bg-[#D7FE51]/5 border border-[#D7FE51]/20 rounded-xl">
+                <Shield className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
+                <div className="text-sm">
+                  <p className="text-[#D7FE51] font-medium">Privacy Protected</p>
+                  <p className="text-white/50">Your card details are encrypted and only visible to you.</p>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="flex gap-3 mt-8">
+          {step > 1 && (
+            <Button
+              variant="ghost"
+              onClick={() => setStep(step - 1)}
+              className="flex-1 h-12 rounded-xl text-white/70 hover:text-white hover:bg-white/5"
+            >
+              <ChevronLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
+          )}
+          <Button
+            onClick={handleNext}
+            disabled={isPending}
+            className={`${step === 1 ? "w-full" : "flex-1"} h-12 rounded-xl bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold`}
+          >
+            {isPending ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : step === 3 ? (
+              <>
+                <Sparkles className="w-4 h-4 mr-2" />
+                Create Card
+              </>
+            ) : (
+              <>
+                Continue
+                <ChevronRight className="w-4 h-4 ml-2" />
+              </>
+            )}
+          </Button>
+        </div>
+
+        <button
+          onClick={handleClose}
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors"
+        >
+          ×
+        </button>
+      </motion.div>
     </motion.div>
   );
 }
@@ -217,8 +509,6 @@ function VirtualCardDisplay({
 export default function CardsPage() {
   const [showDetails, setShowDetails] = useState<Record<string, boolean>>({});
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
-  const [newCardName, setNewCardName] = useState("");
-  const [newCardType, setNewCardType] = useState<"visa" | "mastercard">("visa");
   const [updatingCardId, setUpdatingCardId] = useState<string | null>(null);
   const freezeInProgressRef = useRef<Set<string>>(new Set());
   const { toast } = useToast();
@@ -259,7 +549,6 @@ export default function CardsPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/cards"] });
-      setNewCardName("");
       setCreateDialogOpen(false);
       toast({ title: "Card created successfully" });
     },
@@ -308,33 +597,23 @@ export default function CardsPage() {
     },
   });
 
-  const handleCreateCard = () => {
-    if (!newCardName.trim()) {
-      toast({ title: "Please enter a card name", variant: "destructive" });
-      return;
-    }
-    createCardMutation.mutate({ name: newCardName, cardType: newCardType });
-  };
-
-  const cards = cardsData?.cards || [];
-  const hasVisa = cards.some(c => c.cardType === "visa");
-  const hasMastercard = cards.some(c => c.cardType === "mastercard");
-  const canCreateMore = cards.length < 2;
+  const handleFreeze = useCallback((card: VirtualCard) => {
+    if (freezeInProgressRef.current.has(card.id)) return;
+    freezeInProgressRef.current.add(card.id);
+    setUpdatingCardId(card.id);
+    const newStatus = card.status === "frozen" ? "active" : "frozen";
+    updateStatusMutation.mutate({ id: card.id, status: newStatus });
+  }, [updateStatusMutation]);
 
   const handleCopy = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
     toast({ title: `${label} copied` });
   };
 
-  const handleFreeze = useCallback((card: VirtualCard) => {
-    if (freezeInProgressRef.current.has(card.id)) {
-      return;
-    }
-    freezeInProgressRef.current.add(card.id);
-    setUpdatingCardId(card.id);
-    const newStatus = card.status === "frozen" ? "active" : "frozen";
-    updateStatusMutation.mutate({ id: card.id, status: newStatus });
-  }, [updateStatusMutation]);
+  const cards = cardsData?.cards ?? [];
+  const hasVisa = cards.some(c => c.cardType === "visa");
+  const hasMastercard = cards.some(c => c.cardType === "mastercard");
+  const canCreateMore = cards.length < 2;
 
   if (isLoading) {
     return (
@@ -346,132 +625,93 @@ export default function CardsPage() {
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Virtual Cards</h1>
-          <p className="text-white/50">Create and manage your virtual payment cards</p>
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D7FE51]/10 border border-[#D7FE51]/20 mb-3"
+          >
+            <Lock className="w-3.5 h-3.5 text-[#D7FE51]" />
+            <span className="text-xs text-[#D7FE51] font-medium">Zero-Knowledge Protected</span>
+          </motion.div>
+          <h1 className="text-3xl font-bold text-white">Virtual Cards</h1>
+          <p className="text-white/50 mt-1">Privacy-first payment cards linked to your crypto</p>
         </div>
-        <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
-          <DialogTrigger asChild>
+        {canCreateMore && (
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
-              className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-5" 
-              disabled={!canCreateMore}
+              onClick={() => setCreateDialogOpen(true)}
+              className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-6 font-semibold"
             >
-              <Plus className="w-4 h-4 mr-2" />
+              <Plus className="w-5 h-5 mr-2" />
               Create Card
             </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-md bg-[#111] border-white/10">
-            <DialogHeader>
-              <DialogTitle className="text-[#D7FE51]">Create Virtual Card</DialogTitle>
-              <DialogDescription className="text-[#666666]">
-                Choose a card type linked to your crypto wallet.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4 py-4">
-              <div className="space-y-2">
-                <Label className="text-[#D7FE51]">Card Name</Label>
-                <Input
-                  placeholder="e.g., Shopping, Travel"
-                  value={newCardName}
-                  onChange={(e) => setNewCardName(e.target.value)}
-                  className="rounded-xl bg-black border-white/20 text-[#D7FE51]"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label className="text-[#D7FE51]">Card Type</Label>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { type: "visa" as const, label: "Visa", wallet: "SOL", disabled: hasVisa, Icon: SiVisa },
-                    { type: "mastercard" as const, label: "Mastercard", wallet: "ETH", disabled: hasMastercard, Icon: SiMastercard },
-                  ].map(({ type, label, wallet, disabled, Icon }) => (
-                    <button
-                      key={type}
-                      type="button"
-                      disabled={disabled}
-                      onClick={() => setNewCardType(type)}
-                      className={`relative p-4 rounded-xl border-2 transition-all ${
-                        newCardType === type && !disabled
-                          ? "border-[#D7FE51] bg-black"
-                          : disabled
-                          ? "border-white/10 bg-black opacity-50 cursor-not-allowed"
-                          : "border-white/20 bg-black hover:border-[#D7FE51]/50"
-                      }`}
-                    >
-                      <Icon className={`w-10 h-6 mb-2 ${type === "visa" ? "text-white" : ""}`} />
-                      <p className="font-medium text-sm text-left text-[#D7FE51]">{label}</p>
-                      <p className="text-xs text-[#666666] text-left">{wallet} Wallet</p>
-                      {newCardType === type && !disabled && (
-                        <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#D7FE51]" />
-                      )}
-                      {disabled && (
-                        <Badge className="absolute top-2 right-2 text-xs bg-black text-[#D7FE51]">Created</Badge>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <DialogFooter>
-              <Button variant="ghost" onClick={() => setCreateDialogOpen(false)} className="rounded-xl text-[#666666] hover:text-[#D7FE51] hover:bg-white/5">
-                Cancel
-              </Button>
-              <Button 
-                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl" 
-                onClick={handleCreateCard}
-                disabled={createCardMutation.isPending}
-              >
-                {createCardMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                Create Card
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+          </motion.div>
+        )}
       </div>
 
-      <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
-        <CardContent className="p-5">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center flex-shrink-0">
-              <Info className="w-5 h-5 text-[#D7FE51]" />
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+      >
+        {[
+          { label: "Total Cards", value: cards.length, icon: CreditCard, max: "/2" },
+          { label: "Active", value: cards.filter(c => c.status === "active").length, icon: Zap, color: "#D7FE51" },
+          { label: "Frozen", value: cards.filter(c => c.status === "frozen").length, icon: Snowflake, color: "#60A5FA" },
+          { label: "Visa/MC", value: `${hasVisa ? 1 : 0}/${hasMastercard ? 1 : 0}`, icon: Wallet },
+        ].map((stat, i) => (
+          <motion.div
+            key={stat.label}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.1 }}
+            className="bg-[#111] border border-white/10 rounded-2xl p-4"
+          >
+            <div className="flex items-center gap-3">
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${stat.color ? `bg-[${stat.color}]/10` : "bg-white/5"}`}>
+                <stat.icon className={`w-5 h-5 ${stat.color ? `text-[${stat.color}]` : "text-white/50"}`} style={stat.color ? { color: stat.color } : {}} />
+              </div>
+              <div>
+                <p className="text-2xl font-bold text-white">{stat.value}{stat.max || ""}</p>
+                <p className="text-xs text-white/40">{stat.label}</p>
+              </div>
             </div>
-            <div>
-              <p className="font-semibold text-[#D7FE51]">How It Works</p>
-              <p className="text-sm text-[#666666] mt-1">
-                <strong>Visa</strong> cards use your SOL wallet balance. <strong>Mastercard</strong> cards use your ETH wallet balance. 
-                You can create one of each (max 2 cards).
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+          </motion.div>
+        ))}
+      </motion.div>
 
       {cards.length === 0 ? (
-        <Card className="border border-white/10 bg-[#111] rounded-2xl">
-          <CardContent className="py-16">
-            <div className="flex flex-col items-center justify-center text-center max-w-sm mx-auto">
-              <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
-                <CreditCard className="w-10 h-10 text-[#666666]" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2 text-white">No cards yet</h3>
-              <p className="text-white/50 mb-6">
-                Create your first virtual card to start making payments anywhere cards are accepted.
-              </p>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-[#111] border border-white/10 rounded-3xl p-12"
+        >
+          <div className="flex flex-col items-center justify-center text-center max-w-md mx-auto">
+            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 flex items-center justify-center mb-6">
+              <CreditCard className="w-12 h-12 text-[#D7FE51]" />
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-3">Your Card Vault is Empty</h3>
+            <p className="text-white/50 mb-8 leading-relaxed">
+              Create your first privacy-protected virtual card. Spend anywhere cards are accepted while keeping your crypto secure.
+            </p>
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button 
-                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-6" 
                 onClick={() => setCreateDialogOpen(true)}
+                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-8 font-semibold"
               >
-                <Plus className="w-4 h-4 mr-2" />
+                <Sparkles className="w-5 h-5 mr-2" />
                 Create Your First Card
               </Button>
-            </div>
-          </CardContent>
-        </Card>
+            </motion.div>
+          </div>
+        </motion.div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <AnimatePresence>
             {cards.map((card) => (
-              <VirtualCardDisplay
+              <Card3D
                 key={card.id}
                 card={card}
                 showDetails={showDetails[card.id] || false}
@@ -490,20 +730,33 @@ export default function CardsPage() {
             <motion.button
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setCreateDialogOpen(true)}
-              className="aspect-[1.6/1] rounded-2xl border-2 border-dashed border-[#D7FE51]/30 flex flex-col items-center justify-center cursor-pointer hover:border-[#D7FE51] hover:bg-[#D7FE51]/5 transition-all group"
+              className="aspect-[1.6/1] rounded-3xl border-2 border-dashed border-[#D7FE51]/20 flex flex-col items-center justify-center cursor-pointer hover:border-[#D7FE51]/40 hover:bg-[#D7FE51]/5 transition-all group"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#D7FE51]/10 flex items-center justify-center mb-3 group-hover:bg-[#D7FE51]/20 transition-colors">
-                <Plus className="w-7 h-7 text-[#D7FE51]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#D7FE51]/10 flex items-center justify-center mb-4 group-hover:bg-[#D7FE51]/20 transition-colors">
+                <Plus className="w-8 h-8 text-[#D7FE51]" />
               </div>
-              <p className="font-medium text-[#D7FE51]">Add New Card</p>
-              <p className="text-sm text-[#666666]">
-                {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"}
+              <p className="font-semibold text-white group-hover:text-[#D7FE51] transition-colors">Add Another Card</p>
+              <p className="text-sm text-white/40 mt-1">
+                {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"} available
               </p>
             </motion.button>
           )}
         </div>
       )}
+
+      <AnimatePresence>
+        <CreateCardWizard
+          isOpen={createDialogOpen}
+          onClose={() => setCreateDialogOpen(false)}
+          hasVisa={hasVisa}
+          hasMastercard={hasMastercard}
+          onSubmit={(data) => createCardMutation.mutate(data)}
+          isPending={createCardMutation.isPending}
+        />
+      </AnimatePresence>
     </div>
   );
 }
