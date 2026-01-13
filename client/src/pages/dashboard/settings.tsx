@@ -119,12 +119,12 @@ export default function SettingsPage() {
               <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
                 <div className="relative">
                   <Avatar className="w-24 h-24">
-                    <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#a5c93f] text-[#D7FE51] text-3xl">
-                      <KeyRound className="w-10 h-10" />
+                    <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#a5c93f] text-black text-3xl">
+                      <KeyRound className="w-10 h-10 text-black" />
                     </AvatarFallback>
                   </Avatar>
-                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#D7FE51] text-[#D7FE51] flex items-center justify-center shadow-lg hover:bg-[#b8d946] transition-colors">
-                    <Camera className="w-4 h-4" />
+                  <button className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#D7FE51] text-black flex items-center justify-center shadow-lg hover:bg-[#b8d946] transition-colors">
+                    <Camera className="w-4 h-4 text-black" />
                   </button>
                 </div>
                 <div className="flex-1">
@@ -307,7 +307,7 @@ export default function SettingsPage() {
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-6 h-6 text-[#D7FE51]" />
+                  <Shield className="w-6 h-6 text-black" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-[#D7FE51] mb-1">Zero-Knowledge Verification</h3>
