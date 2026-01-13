@@ -95,13 +95,13 @@ function VirtualCardDisplay({
           ? "bg-gradient-to-br from-gray-400 to-gray-600"
           : isMastercard 
             ? "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-white/10"
-            : "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-[#6366f1]/30"
+            : "bg-gradient-to-br from-[#1a1a1a] via-[#0d0d0d] to-[#000000] border border-[#D7FE51]/30"
       }`}>
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-50" />
         
         {isFrozen && (
           <div className="absolute top-4 left-4 z-10">
-            <Badge className="bg-[#111]/20 text-[#DFDFD6] backdrop-blur-sm">
+            <Badge className="bg-[#111]/20 text-[#D7FE51] backdrop-blur-sm">
               <Snowflake className="w-3 h-3 mr-1" />
               Frozen
             </Badge>
@@ -110,7 +110,7 @@ function VirtualCardDisplay({
 
         <div className="relative z-10 h-full flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2 text-[#98989F] text-xs">
+            <div className="flex items-center gap-2 text-[#666666] text-xs">
               <Wallet className="w-4 h-4" />
               <span>{card.walletCurrency} Wallet</span>
             </div>
@@ -120,15 +120,15 @@ function VirtualCardDisplay({
                 <div className="w-6 h-6 rounded-full bg-[#F79E1B] opacity-90"></div>
               </div>
             ) : (
-              <SiVisa className="w-14 h-8 text-[#DFDFD6]" />
+              <SiVisa className="w-14 h-8 text-[#D7FE51]" />
             )}
           </div>
 
           <div className="space-y-4">
             <div>
-              <p className="text-[#98989F] text-xs mb-1">Card Number</p>
+              <p className="text-[#666666] text-xs mb-1">Card Number</p>
               <div className="flex items-center gap-2">
-                <p className="font-mono text-[#DFDFD6] text-lg tracking-widest">
+                <p className="font-mono text-[#D7FE51] text-lg tracking-widest">
                   {showDetails 
                     ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() 
                     : `•••• •••• •••• ${card.last4}`
@@ -139,7 +139,7 @@ function VirtualCardDisplay({
                     className="w-6 h-6 rounded-full bg-[#111]/10 flex items-center justify-center hover:bg-[#111]/20 transition-colors"
                     onClick={() => onCopy(card.fullNumber, "Card number")}
                   >
-                    <Copy className="w-3 h-3 text-[#DFDFD6]" />
+                    <Copy className="w-3 h-3 text-[#D7FE51]" />
                   </button>
                 )}
               </div>
@@ -147,13 +147,13 @@ function VirtualCardDisplay({
 
             <div className="flex gap-8">
               <div>
-                <p className="text-[#98989F] text-xs mb-1">Expiry</p>
-                <p className="font-mono text-[#DFDFD6]">{card.expiry}</p>
+                <p className="text-[#666666] text-xs mb-1">Expiry</p>
+                <p className="font-mono text-[#D7FE51]">{card.expiry}</p>
               </div>
               <div>
-                <p className="text-[#98989F] text-xs mb-1">CVV</p>
+                <p className="text-[#666666] text-xs mb-1">CVV</p>
                 <div className="flex items-center gap-2">
-                  <p className="font-mono text-[#DFDFD6]">
+                  <p className="font-mono text-[#D7FE51]">
                     {showDetails ? card.cvv : "•••"}
                   </p>
                   {showDetails && (
@@ -161,7 +161,7 @@ function VirtualCardDisplay({
                       className="w-6 h-6 rounded-full bg-[#111]/10 flex items-center justify-center hover:bg-[#111]/20 transition-colors"
                       onClick={() => onCopy(card.cvv, "CVV")}
                     >
-                      <Copy className="w-3 h-3 text-[#DFDFD6]" />
+                      <Copy className="w-3 h-3 text-[#D7FE51]" />
                     </button>
                   )}
                 </div>
@@ -173,12 +173,12 @@ function VirtualCardDisplay({
 
       <div className="mt-4 flex items-center justify-between">
         <div>
-          <p className="font-semibold text-[#DFDFD6]">{card.name}</p>
-          <p className="text-sm text-[#98989F]">
+          <p className="font-semibold text-[#D7FE51]">{card.name}</p>
+          <p className="text-sm text-[#666666]">
             {isLoadingBalance ? (
               <Loader2 className="w-3 h-3 animate-spin inline" />
             ) : (
-              <span className="font-medium text-[#DFDFD6]">${(walletBalance ?? 0).toFixed(2)}</span>
+              <span className="font-medium text-[#D7FE51]">${(walletBalance ?? 0).toFixed(2)}</span>
             )} available
           </p>
         </div>
@@ -187,7 +187,7 @@ function VirtualCardDisplay({
             variant="ghost" 
             size="icon"
             onClick={onToggleDetails}
-            className="h-9 w-9 rounded-xl hover:bg-[#6366f1]/10 hover:text-[#6366f1]"
+            className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
           >
             {showDetails ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </Button>
@@ -326,7 +326,7 @@ export default function CardsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
       </div>
     );
   }
@@ -335,13 +335,13 @@ export default function CardsPage() {
     <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#DFDFD6]">Virtual Cards</h1>
-          <p className="text-[#98989F]">Create and manage your virtual payment cards</p>
+          <h1 className="text-2xl font-bold text-[#D7FE51]">Virtual Cards</h1>
+          <p className="text-[#666666]">Create and manage your virtual payment cards</p>
         </div>
         <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button 
-              className="bg-[#6366f1] hover:bg-[#4f46e5] text-black rounded-xl h-11 px-5" 
+              className="bg-[#D7FE51] hover:bg-[#b8d946] text-black rounded-xl h-11 px-5" 
               disabled={!canCreateMore}
             >
               <Plus className="w-4 h-4 mr-2" />
@@ -379,7 +379,7 @@ export default function CardsPage() {
                       onClick={() => setNewCardType(type)}
                       className={`relative p-4 rounded-xl border-2 transition-all ${
                         newCardType === type && !disabled
-                          ? "border-[#6366f1] bg-[#6366f1]/5"
+                          ? "border-[#D7FE51] bg-[#D7FE51]/5"
                           : disabled
                           ? "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed"
                           : "border-gray-200 hover:border-gray-300"
@@ -387,12 +387,12 @@ export default function CardsPage() {
                     >
                       <Icon className="w-10 h-6 mb-2" />
                       <p className="font-medium text-sm text-left">{label}</p>
-                      <p className="text-xs text-[#98989F] text-left">{wallet} Wallet</p>
+                      <p className="text-xs text-[#666666] text-left">{wallet} Wallet</p>
                       {newCardType === type && !disabled && (
-                        <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#6366f1]" />
+                        <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#D7FE51]" />
                       )}
                       {disabled && (
-                        <Badge className="absolute top-2 right-2 text-xs bg-white/10 text-[#98989F]">Created</Badge>
+                        <Badge className="absolute top-2 right-2 text-xs bg-white/10 text-[#666666]">Created</Badge>
                       )}
                     </button>
                   ))}
@@ -404,7 +404,7 @@ export default function CardsPage() {
                 Cancel
               </Button>
               <Button 
-                className="bg-[#6366f1] hover:bg-[#4f46e5] text-black rounded-xl" 
+                className="bg-[#D7FE51] hover:bg-[#b8d946] text-black rounded-xl" 
                 onClick={handleCreateCard}
                 disabled={createCardMutation.isPending}
               >
@@ -416,15 +416,15 @@ export default function CardsPage() {
         </Dialog>
       </div>
 
-      <Card className="border-0 shadow-sm bg-[#6366f1]/5 rounded-2xl">
+      <Card className="border-0 shadow-sm bg-[#D7FE51]/5 rounded-2xl">
         <CardContent className="p-5">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#6366f1]/10 flex items-center justify-center flex-shrink-0">
-              <Info className="w-5 h-5 text-[#6366f1]" />
+            <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center flex-shrink-0">
+              <Info className="w-5 h-5 text-[#D7FE51]" />
             </div>
             <div>
-              <p className="font-semibold text-[#DFDFD6]">How It Works</p>
-              <p className="text-sm text-[#98989F] mt-1">
+              <p className="font-semibold text-[#D7FE51]">How It Works</p>
+              <p className="text-sm text-[#666666] mt-1">
                 <strong>Visa</strong> cards use your SOL wallet balance. <strong>Mastercard</strong> cards use your ETH wallet balance. 
                 You can create one of each (max 2 cards).
               </p>
@@ -438,14 +438,14 @@ export default function CardsPage() {
           <CardContent className="py-16">
             <div className="flex flex-col items-center justify-center text-center max-w-sm mx-auto">
               <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
-                <CreditCard className="w-10 h-10 text-[#98989F]" />
+                <CreditCard className="w-10 h-10 text-[#666666]" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-[#DFDFD6]">No cards yet</h3>
-              <p className="text-[#98989F] mb-6">
+              <h3 className="text-xl font-semibold mb-2 text-[#D7FE51]">No cards yet</h3>
+              <p className="text-[#666666] mb-6">
                 Create your first virtual card to start making payments anywhere cards are accepted.
               </p>
               <Button 
-                className="bg-[#6366f1] hover:bg-[#4f46e5] text-black rounded-xl h-11 px-6" 
+                className="bg-[#D7FE51] hover:bg-[#b8d946] text-black rounded-xl h-11 px-6" 
                 onClick={() => setCreateDialogOpen(true)}
               >
                 <Plus className="w-4 h-4 mr-2" />
@@ -478,13 +478,13 @@ export default function CardsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               onClick={() => setCreateDialogOpen(true)}
-              className="aspect-[1.6/1] rounded-2xl border-2 border-dashed border-[#6366f1]/30 flex flex-col items-center justify-center cursor-pointer hover:border-[#6366f1] hover:bg-[#6366f1]/5 transition-all group"
+              className="aspect-[1.6/1] rounded-2xl border-2 border-dashed border-[#D7FE51]/30 flex flex-col items-center justify-center cursor-pointer hover:border-[#D7FE51] hover:bg-[#D7FE51]/5 transition-all group"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#6366f1]/10 flex items-center justify-center mb-3 group-hover:bg-[#6366f1]/20 transition-colors">
-                <Plus className="w-7 h-7 text-[#6366f1]" />
+              <div className="w-14 h-14 rounded-2xl bg-[#D7FE51]/10 flex items-center justify-center mb-3 group-hover:bg-[#D7FE51]/20 transition-colors">
+                <Plus className="w-7 h-7 text-[#D7FE51]" />
               </div>
-              <p className="font-medium text-[#6366f1]">Add New Card</p>
-              <p className="text-sm text-[#98989F]">
+              <p className="font-medium text-[#D7FE51]">Add New Card</p>
+              <p className="text-sm text-[#666666]">
                 {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"}
               </p>
             </motion.button>

@@ -167,8 +167,8 @@ export default function TopUpPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-[#DFDFD6]">Top Up</h1>
-        <p className="text-[#98989F]">Add funds to your account using cryptocurrency</p>
+        <h1 className="text-2xl font-bold text-[#D7FE51]">Top Up</h1>
+        <p className="text-[#666666]">Add funds to your account using cryptocurrency</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
@@ -176,7 +176,7 @@ export default function TopUpPage() {
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl overflow-hidden">
             <CardContent className="p-0">
               <div className="p-6 border-b border-white/10">
-                <h3 className="font-semibold text-[#DFDFD6] mb-4">Select Currency</h3>
+                <h3 className="font-semibold text-[#D7FE51] mb-4">Select Currency</h3>
                 <div className="grid grid-cols-2 gap-4">
                   {cryptoOptions.map((crypto) => {
                     const hasWallet = walletsData?.wallets?.some(w => w.currency === crypto.id);
@@ -188,7 +188,7 @@ export default function TopUpPage() {
                         onClick={() => setSelectedCrypto(crypto)}
                         className={`relative p-5 rounded-2xl border-2 text-left transition-all ${
                           isSelected
-                            ? "border-[#6366f1] bg-[#6366f1]/5"
+                            ? "border-[#D7FE51] bg-[#D7FE51]/5"
                             : "border-white/10 hover:border-white/20 bg-[#111]"
                         }`}
                       >
@@ -196,14 +196,14 @@ export default function TopUpPage() {
                           {crypto.icon}
                         </div>
                         <div className="flex items-center gap-2 mb-1">
-                          <p className="font-semibold text-[#DFDFD6]">{crypto.symbol}</p>
+                          <p className="font-semibold text-[#D7FE51]">{crypto.symbol}</p>
                           {hasWallet && (
                             <Badge className="bg-emerald-100 text-emerald-700 text-xs">Active</Badge>
                           )}
                         </div>
-                        <p className="text-sm text-[#98989F]">{crypto.network} Network</p>
+                        <p className="text-sm text-[#666666]">{crypto.network} Network</p>
                         {isSelected && (
-                          <CheckCircle2 className="absolute top-4 right-4 w-6 h-6 text-[#6366f1]" />
+                          <CheckCircle2 className="absolute top-4 right-4 w-6 h-6 text-[#D7FE51]" />
                         )}
                       </motion.button>
                     );
@@ -212,16 +212,16 @@ export default function TopUpPage() {
               </div>
 
               <div className="p-6">
-                <h3 className="font-semibold text-[#DFDFD6] mb-4">Deposit Address</h3>
+                <h3 className="font-semibold text-[#D7FE51] mb-4">Deposit Address</h3>
                 {isLoadingWallets ? (
                   <div className="flex justify-center py-12">
-                    <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
+                    <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
                   </div>
                 ) : currentWallet ? (
                   <div className="flex flex-col md:flex-row gap-6">
                     <div className="w-40 h-40 bg-[#111] border-2 border-white/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0 overflow-hidden flex-shrink-0">
                       {isLoadingQR ? (
-                        <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
+                        <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
                       ) : qrCodeData?.qrCode ? (
                         <img src={qrCodeData.qrCode} alt="QR Code" className="w-full h-full" />
                       ) : (
@@ -230,17 +230,17 @@ export default function TopUpPage() {
                     </div>
                     <div className="flex-1 space-y-4">
                       <div>
-                        <p className="text-sm text-[#98989F] mb-2">Wallet Address</p>
+                        <p className="text-sm text-[#666666] mb-2">Wallet Address</p>
                         <div className="flex gap-2">
                           <Input
                             value={currentWallet.address}
                             readOnly
-                            className="font-mono text-sm bg-black border border-white/20 text-[#DFDFD6] rounded-xl"
+                            className="font-mono text-sm bg-black border border-white/20 text-[#D7FE51] rounded-xl"
                           />
                           <Button 
                             variant="outline" 
                             onClick={handleCopyAddress} 
-                            className="rounded-xl border-[#6366f1] text-[#6366f1] hover:bg-[#6366f1]/10 px-4"
+                            className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4"
                           >
                             <Copy className="w-4 h-4" />
                           </Button>
@@ -248,11 +248,11 @@ export default function TopUpPage() {
                       </div>
                       {currentBalance && (
                         <div className="p-4 rounded-xl bg-white/5">
-                          <p className="text-sm text-[#98989F] mb-1">Current Balance</p>
-                          <p className="text-xl font-bold text-[#DFDFD6]">
+                          <p className="text-sm text-[#666666] mb-1">Current Balance</p>
+                          <p className="text-xl font-bold text-[#D7FE51]">
                             {currentBalance.balance.toFixed(6)} {selectedCrypto.symbol}
                           </p>
-                          <p className="text-sm text-[#98989F]">≈ ${currentBalance.usdValue.toFixed(2)} USD</p>
+                          <p className="text-sm text-[#666666]">≈ ${currentBalance.usdValue.toFixed(2)} USD</p>
                         </div>
                       )}
                       <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
@@ -277,14 +277,14 @@ export default function TopUpPage() {
                     <div className={`w-20 h-20 rounded-2xl ${selectedCrypto.bgColor} flex items-center justify-center mx-auto mb-4`} style={{ color: selectedCrypto.color }}>
                       {selectedCrypto.icon}
                     </div>
-                    <h3 className="font-semibold text-[#DFDFD6] mb-2">No {selectedCrypto.symbol} Wallet</h3>
-                    <p className="text-sm text-[#98989F] mb-6 max-w-xs mx-auto">
+                    <h3 className="font-semibold text-[#D7FE51] mb-2">No {selectedCrypto.symbol} Wallet</h3>
+                    <p className="text-sm text-[#666666] mb-6 max-w-xs mx-auto">
                       Create a wallet to start receiving {selectedCrypto.symbol} deposits
                     </p>
                     <Button 
                       onClick={() => createWalletMutation.mutate(selectedCrypto.id)}
                       disabled={createWalletMutation.isPending}
-                      className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl h-12 px-6"
+                      className="bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl h-12 px-6"
                     >
                       {createWalletMutation.isPending ? (
                         <Loader2 className="w-5 h-5 mr-2 animate-spin" />
@@ -303,7 +303,7 @@ export default function TopUpPage() {
         <div className="lg:col-span-2 space-y-6">
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-[#DFDFD6] mb-4">Quick Amount</h3>
+              <h3 className="font-semibold text-[#D7FE51] mb-4">Quick Amount</h3>
               <div className="grid grid-cols-3 gap-2 mb-4">
                 {quickAmounts.map((amt) => (
                   <Button
@@ -311,8 +311,8 @@ export default function TopUpPage() {
                     variant={amount === String(amt) ? "default" : "outline"}
                     className={`h-14 rounded-xl flex-col ${
                       amount === String(amt) 
-                        ? "bg-[#6366f1] hover:bg-[#4f46e5]" 
-                        : "border-white/20 hover:border-[#6366f1] hover:text-[#6366f1]"
+                        ? "bg-[#D7FE51] hover:bg-[#b8d946]" 
+                        : "border-white/20 hover:border-[#D7FE51] hover:text-[#D7FE51]"
                     }`}
                     onClick={() => setAmount(String(amt))}
                     disabled={isLoadingPrices}
@@ -323,11 +323,11 @@ export default function TopUpPage() {
               </div>
               
               <div className="relative mb-4">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#98989F] font-medium">$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#666666] font-medium">$</span>
                 <Input
                   type="number"
                   placeholder="Custom amount"
-                  className="pl-8 h-14 rounded-xl bg-black border border-white/20 text-[#DFDFD6] placeholder:text-[#98989F] text-lg font-medium"
+                  className="pl-8 h-14 rounded-xl bg-black border border-white/20 text-[#D7FE51] placeholder:text-[#666666] text-lg font-medium"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                 />
@@ -337,20 +337,20 @@ export default function TopUpPage() {
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
-                  className="p-4 rounded-xl bg-[#6366f1]/5 border border-[#6366f1]/20"
+                  className="p-4 rounded-xl bg-[#D7FE51]/5 border border-[#D7FE51]/20"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[#98989F]">You send</span>
-                    <span className="font-bold text-[#DFDFD6]">
+                    <span className="text-[#666666]">You send</span>
+                    <span className="font-bold text-[#D7FE51]">
                       {getCryptoAmount(Number(amount))} {selectedCrypto.symbol}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#98989F]">You receive</span>
-                    <span className="font-bold text-[#6366f1]">${amount} USD</span>
+                    <span className="text-[#666666]">You receive</span>
+                    <span className="font-bold text-[#D7FE51]">${amount} USD</span>
                   </div>
                   {balanceData?.prices && (
-                    <div className="text-xs text-[#98989F] mt-3 pt-3 border-t border-[#6366f1]/10">
+                    <div className="text-xs text-[#666666] mt-3 pt-3 border-t border-[#D7FE51]/10">
                       1 {selectedCrypto.symbol} = ${(selectedCrypto.id === "SOL" 
                         ? balanceData.prices.sol 
                         : balanceData.prices.eth
@@ -365,12 +365,12 @@ export default function TopUpPage() {
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-[#DFDFD6]">My Wallets</h3>
+                <h3 className="font-semibold text-[#D7FE51]">My Wallets</h3>
                 <Button 
                   variant="ghost" 
                   size="icon"
                   onClick={() => queryClient.invalidateQueries({ queryKey: ["/api/wallets"] })}
-                  className="h-8 w-8 rounded-lg text-[#6366f1] hover:bg-[#6366f1]/10"
+                  className="h-8 w-8 rounded-lg text-[#D7FE51] hover:bg-[#D7FE51]/10"
                 >
                   <RefreshCw className="w-4 h-4" />
                 </Button>
@@ -378,12 +378,12 @@ export default function TopUpPage() {
               
               {isLoadingWallets ? (
                 <div className="flex justify-center py-8">
-                  <Loader2 className="w-6 h-6 animate-spin text-[#6366f1]" />
+                  <Loader2 className="w-6 h-6 animate-spin text-[#D7FE51]" />
                 </div>
               ) : !walletsData?.wallets?.length ? (
                 <div className="text-center py-8">
                   <Wallet className="w-10 h-10 text-white/30 mx-auto mb-2" />
-                  <p className="text-sm text-[#98989F]">No wallets yet</p>
+                  <p className="text-sm text-[#666666]">No wallets yet</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -399,7 +399,7 @@ export default function TopUpPage() {
                         }}
                         className={`flex items-center justify-between p-4 rounded-xl cursor-pointer transition-all ${
                           selectedCrypto.id === wallet.currency 
-                            ? "bg-[#6366f1]/5 border-2 border-[#6366f1]" 
+                            ? "bg-[#D7FE51]/5 border-2 border-[#D7FE51]" 
                             : "bg-white/5 hover:bg-white/10 border-2 border-transparent"
                         }`}
                       >
@@ -408,17 +408,17 @@ export default function TopUpPage() {
                             {crypto?.icon}
                           </div>
                           <div>
-                            <p className="font-semibold text-sm text-[#DFDFD6]">{wallet.currency}</p>
-                            <p className="text-xs text-[#98989F] font-mono">
+                            <p className="font-semibold text-sm text-[#D7FE51]">{wallet.currency}</p>
+                            <p className="text-xs text-[#666666] font-mono">
                               {wallet.address.slice(0, 6)}...{wallet.address.slice(-4)}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-semibold text-sm text-[#DFDFD6]">
+                          <p className="font-semibold text-sm text-[#D7FE51]">
                             ${(balance?.usdValue || 0).toFixed(2)}
                           </p>
-                          <p className="text-xs text-[#98989F]">
+                          <p className="text-xs text-[#666666]">
                             {(balance?.balance || 0).toFixed(4)}
                           </p>
                         </div>
@@ -430,13 +430,13 @@ export default function TopUpPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-[#6366f1]/5 rounded-2xl">
+          <Card className="border-0 shadow-sm bg-[#D7FE51]/5 rounded-2xl">
             <CardContent className="p-5">
               <div className="flex items-start gap-3">
-                <Info className="w-5 h-5 text-[#6366f1] flex-shrink-0 mt-0.5" />
+                <Info className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-medium text-[#DFDFD6] mb-1">Deposit Limits</p>
-                  <p className="text-[#98989F]">
+                  <p className="font-medium text-[#D7FE51] mb-1">Deposit Limits</p>
+                  <p className="text-[#666666]">
                     Basic: $250/card | Standard: $5,000/card | Enterprise: Custom
                   </p>
                 </div>
@@ -456,7 +456,7 @@ export default function TopUpPage() {
         <DialogContent className="sm:max-w-lg rounded-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Key className="w-5 h-5 text-[#6366f1]" />
+              <Key className="w-5 h-5 text-[#D7FE51]" />
               Save Your Private Key
             </DialogTitle>
             <DialogDescription>
@@ -474,14 +474,14 @@ export default function TopUpPage() {
             </div>
             
             <div className="p-4 rounded-xl bg-white/5">
-              <p className="text-sm text-[#98989F] mb-2">Private Key</p>
-              <code className="text-xs font-mono break-all text-[#DFDFD6]">{generatedPrivateKey}</code>
+              <p className="text-sm text-[#666666] mb-2">Private Key</p>
+              <code className="text-xs font-mono break-all text-[#D7FE51]">{generatedPrivateKey}</code>
             </div>
 
             <div className="flex gap-3">
               <Button 
                 variant="outline" 
-                className="flex-1 rounded-xl border-[#6366f1] text-[#6366f1] hover:bg-[#6366f1]/10"
+                className="flex-1 rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10"
                 onClick={handleCopyPrivateKey}
               >
                 {privateKeyCopied ? (
@@ -491,7 +491,7 @@ export default function TopUpPage() {
                 )}
               </Button>
               <Button 
-                className="flex-1 bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl"
+                className="flex-1 bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl"
                 onClick={() => setShowPrivateKeyDialog(false)}
               >
                 I've Saved It

@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
+import neontapLogo from "@assets/Frame_1171275086_1768219853618.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -70,11 +70,11 @@ function DashboardSidebar() {
       <SidebarHeader className="p-4 border-b border-white/10">
         <Link href="/" className="flex items-center gap-2" data-testid="link-dashboard-logo">
           <img 
-            src={swyftpayLogo} 
+            src={neontapLogo} 
             alt="NeonTap" 
             className="w-8 h-8"
           />
-          <span className="font-semibold text-[#DFDFD6]">NeonTap</span>
+          <span className="font-semibold text-[#D7FE51]">NeonTap</span>
         </Link>
       </SidebarHeader>
 
@@ -90,7 +90,7 @@ function DashboardSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      className={isActive ? "bg-[#D7FE51]/10 text-[#D7FE51] hover:bg-[#D7FE51]/15" : "text-[#98989F] hover:bg-white/5 hover:text-[#DFDFD6]"}
+                      className={isActive ? "bg-[#D7FE51]/10 text-[#D7FE51] hover:bg-[#D7FE51]/15" : "text-[#666666] hover:bg-white/5 hover:text-[#D7FE51]"}
                     >
                       <Link 
                         href={item.url} 
@@ -112,26 +112,26 @@ function DashboardSidebar() {
       <SidebarFooter className="p-4 border-t border-white/10">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="w-full justify-start gap-2 px-2 hover:bg-white/5 text-[#DFDFD6]" data-testid="button-user-menu">
+            <Button variant="ghost" className="w-full justify-start gap-2 px-2 hover:bg-white/5 text-[#D7FE51]" data-testid="button-user-menu">
               <Avatar className="w-8 h-8">
                 <AvatarFallback className="bg-[#D7FE51] text-black text-sm">
                   <KeyRound className="w-4 h-4" />
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 text-left min-w-0">
-                <p className="text-sm font-medium truncate text-[#DFDFD6]" data-testid="text-user-zkid">{zkIdShort}</p>
-                <p className="text-xs text-[#98989F]">Basic Plan</p>
+                <p className="text-sm font-medium truncate text-[#D7FE51]" data-testid="text-user-zkid">{zkIdShort}</p>
+                <p className="text-xs text-[#666666]">Basic Plan</p>
               </div>
-              <ChevronDown className="w-4 h-4 text-[#98989F] flex-shrink-0" />
+              <ChevronDown className="w-4 h-4 text-[#666666] flex-shrink-0" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-56 bg-[#111] border-white/10">
-            <div className="px-2 py-1.5 text-xs text-[#98989F]">
+            <div className="px-2 py-1.5 text-xs text-[#666666]">
               <span className="font-medium">ZK ID:</span>
-              <p className="font-mono text-[10px] break-all mt-0.5 text-[#98989F]">{user?.zkId}</p>
+              <p className="font-mono text-[10px] break-all mt-0.5 text-[#666666]">{user?.zkId}</p>
             </div>
             <DropdownMenuSeparator className="bg-white/10" />
-            <DropdownMenuItem asChild className="text-[#98989F] hover:text-[#DFDFD6] focus:bg-white/5">
+            <DropdownMenuItem asChild className="text-[#666666] hover:text-[#D7FE51] focus:bg-white/5">
               <Link href="/dashboard/settings" onClick={handleNavClick} data-testid="menu-item-profile">
                 <Settings className="w-4 h-4 mr-2" />
                 Account Settings
@@ -156,8 +156,8 @@ function DashboardHeader({ children }: { children: React.ReactNode }) {
     <div className="flex-1 flex flex-col">
       <header className="h-16 border-b border-white/10 bg-black flex items-center justify-between px-4 md:px-6">
         <div className="flex items-center gap-4">
-          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-[#98989F] hover:text-[#D7FE51]" />
-          <h1 className="text-lg font-semibold hidden sm:block text-[#DFDFD6]" data-testid="text-page-title">
+          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-[#666666] hover:text-[#D7FE51]" />
+          <h1 className="text-lg font-semibold hidden sm:block text-[#D7FE51]" data-testid="text-page-title">
             {menuItems.find(item => 
               item.url === location || 
               (item.url !== "/dashboard" && location.startsWith(item.url))
@@ -165,7 +165,7 @@ function DashboardHeader({ children }: { children: React.ReactNode }) {
           </h1>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="text-[#98989F] hover:text-[#D7FE51] hover:bg-[#D7FE51]/10" data-testid="button-notifications">
+          <Button variant="ghost" size="icon" className="text-[#666666] hover:text-[#D7FE51] hover:bg-[#D7FE51]/10" data-testid="button-notifications">
             <Bell className="w-5 h-5" />
           </Button>
         </div>

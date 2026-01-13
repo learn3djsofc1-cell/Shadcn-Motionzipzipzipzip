@@ -86,13 +86,13 @@ export default function TransactionsPage() {
     <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#DFDFD6]">Transactions</h1>
-          <p className="text-[#98989F]">View and manage your transaction history</p>
+          <h1 className="text-2xl font-bold text-[#D7FE51]">Transactions</h1>
+          <p className="text-[#666666]">View and manage your transaction history</p>
         </div>
         <Button 
           variant="outline" 
           disabled={transactions.length === 0} 
-          className="rounded-xl border-[#6366f1] text-[#6366f1] hover:bg-[#6366f1]/10"
+          className="rounded-xl border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10"
         >
           <Download className="w-4 h-4 mr-2" />
           Export
@@ -103,18 +103,18 @@ export default function TransactionsPage() {
         <CardContent className="p-6">
           <div className="flex flex-col lg:flex-row gap-4 mb-6">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#98989F]" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#666666]" />
               <Input
                 placeholder="Search transactions..."
-                className="pl-12 h-12 rounded-xl bg-black border border-white/20 text-[#DFDFD6] placeholder:text-[#98989F] focus:ring-2 focus:ring-[#6366f1]/20"
+                className="pl-12 h-12 rounded-xl bg-black border border-white/20 text-[#D7FE51] placeholder:text-[#666666] focus:ring-2 focus:ring-[#D7FE51]/20"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <div className="flex gap-3">
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-black border border-white/20 text-[#DFDFD6]">
-                  <Filter className="w-4 h-4 mr-2 text-[#98989F]" />
+                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-black border border-white/20 text-[#D7FE51]">
+                  <Filter className="w-4 h-4 mr-2 text-[#666666]" />
                   <SelectValue placeholder="Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -125,7 +125,7 @@ export default function TransactionsPage() {
                 </SelectContent>
               </Select>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-black border border-white/20 text-[#DFDFD6]">
+                <SelectTrigger className="w-[140px] h-12 rounded-xl bg-black border border-white/20 text-[#D7FE51]">
                   <SelectValue placeholder="Status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -145,10 +145,10 @@ export default function TransactionsPage() {
               className="flex flex-col items-center justify-center py-20 text-center"
             >
               <div className="w-24 h-24 rounded-3xl bg-white/10 flex items-center justify-center mb-6">
-                <ArrowLeftRight className="w-12 h-12 text-[#98989F]" />
+                <ArrowLeftRight className="w-12 h-12 text-[#666666]" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-[#DFDFD6]">No transactions yet</h3>
-              <p className="text-[#98989F] max-w-sm">
+              <h3 className="text-xl font-semibold mb-2 text-[#D7FE51]">No transactions yet</h3>
+              <p className="text-[#666666] max-w-sm">
                 Once you start using your virtual cards, your transaction history will appear here.
               </p>
             </motion.div>
@@ -171,8 +171,8 @@ export default function TransactionsPage() {
                       {getTypeIcon(tx.type)}
                     </div>
                     <div>
-                      <p className="font-semibold text-[#DFDFD6]">{tx.merchant}</p>
-                      <div className="flex items-center gap-2 text-sm text-[#98989F]">
+                      <p className="font-semibold text-[#D7FE51]">{tx.merchant}</p>
+                      <div className="flex items-center gap-2 text-sm text-[#666666]">
                         <CreditCard className="w-3 h-3" />
                         <span>•••• {tx.cardLast4}</span>
                         <span>•</span>
@@ -210,14 +210,14 @@ export default function TransactionsPage() {
                   {getTypeIcon(selectedTransaction.type)}
                 </div>
                 <div>
-                  <p className="font-semibold text-lg text-[#DFDFD6]">{selectedTransaction.merchant}</p>
-                  <p className="text-sm text-[#98989F]">{selectedTransaction.category}</p>
+                  <p className="font-semibold text-lg text-[#D7FE51]">{selectedTransaction.merchant}</p>
+                  <p className="text-sm text-[#666666]">{selectedTransaction.category}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-white/5">
-                  <p className="text-sm text-[#98989F] mb-1">Amount</p>
+                  <p className="text-sm text-[#666666] mb-1">Amount</p>
                   <p className={`font-semibold text-xl ${
                     selectedTransaction.type === "payment" ? "text-indigo-600" : "text-emerald-600"
                   }`}>
@@ -226,22 +226,22 @@ export default function TransactionsPage() {
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-white/5">
-                  <p className="text-sm text-[#98989F] mb-1">Status</p>
+                  <p className="text-sm text-[#666666] mb-1">Status</p>
                   <div className="mt-1">{getStatusBadge(selectedTransaction.status)}</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white/5">
-                  <p className="text-sm text-[#98989F] mb-1">Date</p>
-                  <p className="font-medium text-[#DFDFD6]">{selectedTransaction.date}</p>
+                  <p className="text-sm text-[#666666] mb-1">Date</p>
+                  <p className="font-medium text-[#D7FE51]">{selectedTransaction.date}</p>
                 </div>
                 <div className="p-4 rounded-xl bg-white/5">
-                  <p className="text-sm text-[#98989F] mb-1">Card</p>
-                  <p className="font-medium text-[#DFDFD6]">•••• {selectedTransaction.cardLast4}</p>
+                  <p className="text-sm text-[#666666] mb-1">Card</p>
+                  <p className="font-medium text-[#D7FE51]">•••• {selectedTransaction.cardLast4}</p>
                 </div>
               </div>
 
               <div className="p-4 rounded-xl bg-white/5">
-                <p className="text-sm text-[#98989F] mb-1">Transaction ID</p>
-                <p className="font-mono text-sm text-[#DFDFD6]">{selectedTransaction.id}</p>
+                <p className="text-sm text-[#666666] mb-1">Transaction ID</p>
+                <p className="font-mono text-sm text-[#D7FE51]">{selectedTransaction.id}</p>
               </div>
             </div>
           )}

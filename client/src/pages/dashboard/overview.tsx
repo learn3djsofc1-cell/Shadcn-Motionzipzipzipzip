@@ -92,7 +92,7 @@ export default function DashboardOverview() {
     <div className="space-y-8 max-w-6xl mx-auto">
       {isNewUser ? (
         <motion.div {...fadeIn}>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#6366f1] via-[#4f46e5] to-[#4338ca] p-8 md:p-12">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#D7FE51] via-[#b8d946] to-[#a5c93f] p-8 md:p-12">
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#111]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#111]/5 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2" />
             
@@ -101,7 +101,7 @@ export default function DashboardOverview() {
                 <div className="w-10 h-10 rounded-full bg-black/20 flex items-center justify-center">
                   <Sparkles className="w-5 h-5 text-black" />
                 </div>
-                <span className="text-black/80 font-medium">Welcome to SwyftPay</span>
+                <span className="text-black/80 font-medium">Welcome to NeonTap</span>
               </div>
               
               <h1 className="text-3xl md:text-4xl font-bold text-black mb-3">
@@ -113,7 +113,7 @@ export default function DashboardOverview() {
               
               <div className="flex flex-wrap gap-4">
                 <Link href="/dashboard/topup">
-                  <Button size="lg" className="bg-[#111] text-[#6366f1] hover:bg-[#111]/90 rounded-xl px-6 h-12 font-semibold shadow-lg">
+                  <Button size="lg" className="bg-[#111] text-[#D7FE51] hover:bg-[#111]/90 rounded-xl px-6 h-12 font-semibold shadow-lg">
                     <Wallet className="w-5 h-5 mr-2" />
                     Create First Wallet
                   </Button>
@@ -124,7 +124,7 @@ export default function DashboardOverview() {
         </motion.div>
       ) : (
         <motion.div {...fadeIn}>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#6366f1] via-[#4f46e5] to-[#4338ca] p-6 md:p-8">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#D7FE51] via-[#b8d946] to-[#a5c93f] p-6 md:p-8">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#111]/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />
             
             <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -154,7 +154,7 @@ export default function DashboardOverview() {
               
               <div className="flex gap-3">
                 <Link href="/dashboard/topup">
-                  <Button className="bg-[#111] text-[#6366f1] hover:bg-[#111]/90 rounded-xl h-11 px-5 font-semibold">
+                  <Button className="bg-[#111] text-[#D7FE51] hover:bg-[#111]/90 rounded-xl h-11 px-5 font-semibold">
                     <Plus className="w-4 h-4 mr-2" />
                     Top Up
                   </Button>
@@ -183,23 +183,23 @@ export default function DashboardOverview() {
                 key={item.step}
                 className={`relative p-5 rounded-2xl border-2 transition-all ${
                   item.active 
-                    ? "border-[#6366f1] bg-[#6366f1]/5" 
+                    ? "border-[#D7FE51] bg-[#D7FE51]/5" 
                     : "border-white/10 bg-[#111]"
                 }`}
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 ${
-                  item.active ? "bg-[#6366f1] text-[#DFDFD6]" : "bg-white/10 text-[#98989F]"
+                  item.active ? "bg-[#D7FE51] text-[#D7FE51]" : "bg-white/10 text-[#666666]"
                 }`}>
                   <item.icon className="w-5 h-5" />
                 </div>
-                <p className={`font-semibold ${item.active ? "text-[#DFDFD6]" : "text-[#98989F]"}`}>
+                <p className={`font-semibold ${item.active ? "text-[#D7FE51]" : "text-[#666666]"}`}>
                   {item.title}
                 </p>
-                <p className={`text-sm ${item.active ? "text-[#98989F]" : "text-gray-300"}`}>
+                <p className={`text-sm ${item.active ? "text-[#666666]" : "text-gray-300"}`}>
                   {item.desc}
                 </p>
                 <div className={`absolute top-4 right-4 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                  item.active ? "bg-[#6366f1] text-[#DFDFD6]" : "bg-white/10 text-[#98989F]"
+                  item.active ? "bg-[#D7FE51] text-[#D7FE51]" : "bg-white/10 text-[#666666]"
                 }`}>
                   {item.step}
                 </div>
@@ -211,7 +211,7 @@ export default function DashboardOverview() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Active Cards", value: activeCardsCount, icon: CreditCard, color: "bg-[#6366f1]", loading: isLoadingCards },
+          { label: "Active Cards", value: activeCardsCount, icon: CreditCard, color: "bg-[#D7FE51]", loading: isLoadingCards },
           { label: "Wallets", value: walletsData?.wallets?.length || 0, icon: Wallet, color: "bg-blue-500", loading: isLoadingWallets },
           { label: "This Month", value: "$0", icon: TrendingUp, color: "bg-orange-500", loading: false },
           { label: "Transactions", value: "0", icon: ArrowUpRight, color: "bg-emerald-500", loading: false },
@@ -221,13 +221,13 @@ export default function DashboardOverview() {
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-[#98989F] text-sm font-medium">{stat.label}</p>
-                    <p className="text-2xl font-bold text-[#DFDFD6] mt-1">
+                    <p className="text-[#666666] text-sm font-medium">{stat.label}</p>
+                    <p className="text-2xl font-bold text-[#D7FE51] mt-1">
                       {stat.loading ? <Loader2 className="w-5 h-5 animate-spin" /> : stat.value}
                     </p>
                   </div>
                   <div className={`w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center`}>
-                    <stat.icon className="w-5 h-5 text-[#DFDFD6]" />
+                    <stat.icon className="w-5 h-5 text-[#D7FE51]" />
                   </div>
                 </div>
               </CardContent>
@@ -241,9 +241,9 @@ export default function DashboardOverview() {
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="font-semibold text-[#DFDFD6] text-lg">Your Wallets</h3>
+                <h3 className="font-semibold text-[#D7FE51] text-lg">Your Wallets</h3>
                 <Link href="/dashboard/topup">
-                  <Button variant="ghost" size="sm" className="text-[#6366f1] hover:bg-[#6366f1]/10 rounded-lg">
+                  <Button variant="ghost" size="sm" className="text-[#D7FE51] hover:bg-[#D7FE51]/10 rounded-lg">
                     Manage <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
@@ -251,16 +251,16 @@ export default function DashboardOverview() {
               
               {isLoadingWallets ? (
                 <div className="flex justify-center py-12">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
+                  <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
                 </div>
               ) : !hasWallets ? (
                 <div className="text-center py-12">
                   <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-4">
-                    <Wallet className="w-8 h-8 text-[#98989F]" />
+                    <Wallet className="w-8 h-8 text-[#666666]" />
                   </div>
-                  <p className="text-[#98989F] mb-4">No wallets yet</p>
+                  <p className="text-[#666666] mb-4">No wallets yet</p>
                   <Link href="/dashboard/topup">
-                    <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl">
+                    <Button className="bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl">
                       <Plus className="w-4 h-4 mr-2" />
                       Create Wallet
                     </Button>
@@ -283,17 +283,17 @@ export default function DashboardOverview() {
                             {isSol ? <SiSolana className="w-6 h-6" /> : <SiEthereum className="w-6 h-6" />}
                           </div>
                           <div>
-                            <p className="font-semibold text-[#DFDFD6]">{wallet.currency}</p>
-                            <p className="text-sm text-[#98989F] font-mono">
+                            <p className="font-semibold text-[#D7FE51]">{wallet.currency}</p>
+                            <p className="text-sm text-[#666666] font-mono">
                               {wallet.address.slice(0, 6)}...{wallet.address.slice(-4)}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-semibold text-[#DFDFD6]">
+                          <p className="font-semibold text-[#D7FE51]">
                             ${(balance?.usdValue || 0).toFixed(2)}
                           </p>
-                          <p className="text-sm text-[#98989F]">
+                          <p className="text-sm text-[#666666]">
                             {(balance?.balance || 0).toFixed(4)} {wallet.currency}
                           </p>
                         </div>
@@ -310,9 +310,9 @@ export default function DashboardOverview() {
           <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="font-semibold text-[#DFDFD6] text-lg">Virtual Cards</h3>
+                <h3 className="font-semibold text-[#D7FE51] text-lg">Virtual Cards</h3>
                 <Link href="/dashboard/cards">
-                  <Button variant="ghost" size="sm" className="text-[#6366f1] hover:bg-[#6366f1]/10 rounded-lg">
+                  <Button variant="ghost" size="sm" className="text-[#D7FE51] hover:bg-[#D7FE51]/10 rounded-lg">
                     View All <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
@@ -320,20 +320,20 @@ export default function DashboardOverview() {
               
               {isLoadingCards ? (
                 <div className="flex justify-center py-12">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#6366f1]" />
+                  <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
                 </div>
               ) : cards.length === 0 ? (
                 <div className="text-center py-12">
                   <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-4">
-                    <CreditCard className="w-8 h-8 text-[#98989F]" />
+                    <CreditCard className="w-8 h-8 text-[#666666]" />
                   </div>
-                  <p className="text-[#98989F] mb-1">No cards created</p>
-                  <p className="text-sm text-[#98989F] mb-4">
+                  <p className="text-[#666666] mb-1">No cards created</p>
+                  <p className="text-sm text-[#666666] mb-4">
                     {isNewUser ? "Create a wallet first" : "Create your first card"}
                   </p>
                   {!isNewUser && (
                     <Link href="/dashboard/cards">
-                      <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl">
+                      <Button className="bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl">
                         <Plus className="w-4 h-4 mr-2" />
                         Create Card
                       </Button>
@@ -350,17 +350,17 @@ export default function DashboardOverview() {
                       <div className="flex items-center gap-4">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                           card.cardType === "visa" 
-                            ? "bg-gradient-to-br from-[#6366f1] to-[#4338ca]" 
+                            ? "bg-gradient-to-br from-[#D7FE51] to-[#a5c93f]" 
                             : "bg-gradient-to-br from-[#6B21A8] to-[#4C1D95]"
                         }`}>
-                          <CreditCard className="w-6 h-6 text-[#DFDFD6]" />
+                          <CreditCard className="w-6 h-6 text-[#D7FE51]" />
                         </div>
                         <div>
-                          <p className="font-semibold text-[#DFDFD6]">{card.name}</p>
-                          <p className="text-sm text-[#98989F]">•••• {card.last4}</p>
+                          <p className="font-semibold text-[#D7FE51]">{card.name}</p>
+                          <p className="text-sm text-[#666666]">•••• {card.last4}</p>
                         </div>
                       </div>
-                      <Badge className={card.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-white/10 text-[#98989F]"}>
+                      <Badge className={card.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-white/10 text-[#666666]"}>
                         {card.status}
                       </Badge>
                     </div>
@@ -373,25 +373,25 @@ export default function DashboardOverview() {
       </div>
 
       <motion.div {...fadeIn} transition={{ delay: 0.3 }}>
-        <Card className="border-0 shadow-sm bg-gradient-to-r from-[#6366f1]/10 to-[#4338ca]/10 rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-sm bg-gradient-to-r from-[#D7FE51]/10 to-[#a5c93f]/10 rounded-2xl overflow-hidden">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#6366f1] flex items-center justify-center flex-shrink-0">
-                  <Shield className="w-6 h-6 text-[#DFDFD6]" />
+                <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-6 h-6 text-[#D7FE51]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-[#DFDFD6]">Upgrade Your Limits</h3>
-                    <Badge className="bg-[#6366f1] text-[#DFDFD6] text-xs">Basic</Badge>
+                    <h3 className="font-semibold text-[#D7FE51]">Upgrade Your Limits</h3>
+                    <Badge className="bg-[#D7FE51] text-[#D7FE51] text-xs">Basic</Badge>
                   </div>
-                  <p className="text-sm text-[#98989F]">
+                  <p className="text-sm text-[#666666]">
                     Complete verification to unlock higher spending limits up to $25,000/month
                   </p>
                 </div>
               </div>
               <Link href="/dashboard/settings">
-                <Button className="bg-[#6366f1] hover:bg-[#4f46e5] rounded-xl whitespace-nowrap">
+                <Button className="bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl whitespace-nowrap">
                   <Zap className="w-4 h-4 mr-2" />
                   Verify Now
                 </Button>
