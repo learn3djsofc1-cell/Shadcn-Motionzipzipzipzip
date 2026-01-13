@@ -37,7 +37,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
+import swyftpayLogo from "@assets/Frame_1171275091_1768299715980.png";
 
 const fadeIn = {
   initial: { opacity: 0, y: 30 },
@@ -725,7 +725,7 @@ function Footer() {
             © 2025 NeonTap. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://twitter.com/NeonTapHQ" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#D7FE51] transition-colors">
+            <a href="https://x.com/NeonTapApp" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#D7FE51] transition-colors">
               <Twitter className="w-5 h-5" />
             </a>
           </div>

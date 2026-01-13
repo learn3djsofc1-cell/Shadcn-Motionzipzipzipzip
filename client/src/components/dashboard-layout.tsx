@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import neontapLogo from "@assets/Frame_1171275086_1768219853618.png";
+import neontapLogo from "@assets/Frame_1171275091_1768299715980.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [

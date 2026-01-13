@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield, Zap, CreditCard, Fingerprint } from "lucide-react";
 import { z } from "zod";
-import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
+import swyftpayLogo from "@assets/Frame_1171275091_1768299715980.png";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
