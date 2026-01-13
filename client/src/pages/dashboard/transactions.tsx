@@ -86,8 +86,8 @@ export default function TransactionsPage() {
     <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#D7FE51]">Transactions</h1>
-          <p className="text-[#666666]">View and manage your transaction history</p>
+          <h1 className="text-2xl font-bold text-white">Transactions</h1>
+          <p className="text-white/50">View and manage your transaction history</p>
         </div>
         <Button 
           variant="outline" 
@@ -99,7 +99,7 @@ export default function TransactionsPage() {
         </Button>
       </div>
 
-      <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+      <Card className="border border-white/10 bg-[#111] rounded-2xl">
         <CardContent className="p-6">
           <div className="flex flex-col lg:flex-row gap-4 mb-6">
             <div className="relative flex-1">
@@ -147,8 +147,8 @@ export default function TransactionsPage() {
               <div className="w-24 h-24 rounded-3xl bg-white/10 flex items-center justify-center mb-6">
                 <ArrowLeftRight className="w-12 h-12 text-[#666666]" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-[#D7FE51]">No transactions yet</h3>
-              <p className="text-[#666666] max-w-sm">
+              <h3 className="text-xl font-semibold mb-2 text-white">No transactions yet</h3>
+              <p className="text-white/50 max-w-sm">
                 Once you start using your virtual cards, your transaction history will appear here.
               </p>
             </motion.div>

@@ -87,8 +87,8 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-[#D7FE51]">Settings</h1>
-        <p className="text-[#666666]">Manage your account preferences</p>
+        <h1 className="text-2xl font-bold text-white">Settings</h1>
+        <p className="text-white/50">Manage your account preferences</p>
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
@@ -112,7 +112,7 @@ export default function SettingsPage() {
         </TabsList>
 
         <TabsContent value="profile" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <h3 className="font-semibold text-[#D7FE51] mb-6">Profile Information</h3>
               
@@ -147,7 +147,7 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              <Button className="bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl h-11 px-6" onClick={handleSaveProfile}>
+              <Button className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-6" onClick={handleSaveProfile}>
                 Save Changes
               </Button>
             </CardContent>
@@ -155,7 +155,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="security" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <h3 className="font-semibold text-[#D7FE51] mb-6">Two-Factor Authentication</h3>
               
@@ -181,7 +181,7 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <h3 className="font-semibold text-[#D7FE51] mb-6">Change Password</h3>
               
@@ -205,7 +205,7 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <h3 className="font-semibold text-[#D7FE51] mb-6">Active Sessions</h3>
               
@@ -226,7 +226,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="verification" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
@@ -321,7 +321,7 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="notifications" className="space-y-6">
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <h3 className="font-semibold text-[#D7FE51] mb-6">Notification Preferences</h3>
               

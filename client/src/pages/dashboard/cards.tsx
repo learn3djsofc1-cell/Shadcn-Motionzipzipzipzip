@@ -348,13 +348,13 @@ export default function CardsPage() {
     <div className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#D7FE51]">Virtual Cards</h1>
-          <p className="text-[#666666]">Create and manage your virtual payment cards</p>
+          <h1 className="text-2xl font-bold text-white">Virtual Cards</h1>
+          <p className="text-white/50">Create and manage your virtual payment cards</p>
         </div>
         <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button 
-              className="bg-[#D7FE51] hover:bg-[#b8d946] text-black rounded-xl h-11 px-5" 
+              className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-5" 
               disabled={!canCreateMore}
             >
               <Plus className="w-4 h-4 mr-2" />
@@ -417,7 +417,7 @@ export default function CardsPage() {
                 Cancel
               </Button>
               <Button 
-                className="bg-[#D7FE51] hover:bg-[#b8d946] text-black rounded-xl" 
+                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl" 
                 onClick={handleCreateCard}
                 disabled={createCardMutation.isPending}
               >
@@ -429,7 +429,7 @@ export default function CardsPage() {
         </Dialog>
       </div>
 
-      <Card className="border-0 shadow-sm bg-[#D7FE51]/5 rounded-2xl">
+      <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
         <CardContent className="p-5">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center flex-shrink-0">
@@ -447,18 +447,18 @@ export default function CardsPage() {
       </Card>
 
       {cards.length === 0 ? (
-        <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+        <Card className="border border-white/10 bg-[#111] rounded-2xl">
           <CardContent className="py-16">
             <div className="flex flex-col items-center justify-center text-center max-w-sm mx-auto">
               <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mb-6">
                 <CreditCard className="w-10 h-10 text-[#666666]" />
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-[#D7FE51]">No cards yet</h3>
-              <p className="text-[#666666] mb-6">
+              <h3 className="text-xl font-semibold mb-2 text-white">No cards yet</h3>
+              <p className="text-white/50 mb-6">
                 Create your first virtual card to start making payments anywhere cards are accepted.
               </p>
               <Button 
-                className="bg-[#D7FE51] hover:bg-[#b8d946] text-black rounded-xl h-11 px-6" 
+                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-6" 
                 onClick={() => setCreateDialogOpen(true)}
               >
                 <Plus className="w-4 h-4 mr-2" />

@@ -167,13 +167,13 @@ export default function TopUpPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       <div>
-        <h1 className="text-2xl font-bold text-[#D7FE51]">Top Up</h1>
-        <p className="text-[#666666]">Add funds to your account using cryptocurrency</p>
+        <h1 className="text-2xl font-bold text-white">Top Up</h1>
+        <p className="text-white/50">Add funds to your account using cryptocurrency</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 space-y-6">
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl overflow-hidden">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
             <CardContent className="p-0">
               <div className="p-6 border-b border-white/10">
                 <h3 className="font-semibold text-[#D7FE51] mb-4">Select Currency</h3>
@@ -284,7 +284,7 @@ export default function TopUpPage() {
                     <Button 
                       onClick={() => createWalletMutation.mutate(selectedCrypto.id)}
                       disabled={createWalletMutation.isPending}
-                      className="bg-[#D7FE51] hover:bg-[#b8d946] rounded-xl h-12 px-6"
+                      className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-6"
                     >
                       {createWalletMutation.isPending ? (
                         <Loader2 className="w-5 h-5 mr-2 animate-spin" />
@@ -301,7 +301,7 @@ export default function TopUpPage() {
         </div>
 
         <div className="lg:col-span-2 space-y-6">
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <h3 className="font-semibold text-[#D7FE51] mb-4">Quick Amount</h3>
               <div className="grid grid-cols-3 gap-2 mb-4">
@@ -311,8 +311,8 @@ export default function TopUpPage() {
                     variant={amount === String(amt) ? "default" : "outline"}
                     className={`h-14 rounded-xl flex-col ${
                       amount === String(amt) 
-                        ? "bg-[#D7FE51] hover:bg-[#b8d946]" 
-                        : "border-white/20 hover:border-[#D7FE51] hover:text-[#D7FE51]"
+                        ? "bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black" 
+                        : "border-white/20 hover:border-[#D7FE51] hover:text-[#D7FE51] text-white"
                     }`}
                     onClick={() => setAmount(String(amt))}
                     disabled={isLoadingPrices}
@@ -362,7 +362,7 @@ export default function TopUpPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl">
+          <Card className="border border-white/10 bg-[#111] rounded-2xl">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-[#D7FE51]">My Wallets</h3>
@@ -430,7 +430,7 @@ export default function TopUpPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm bg-[#D7FE51]/5 rounded-2xl">
+          <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
             <CardContent className="p-5">
               <div className="flex items-start gap-3">
                 <Info className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
