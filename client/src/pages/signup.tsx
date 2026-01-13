@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { signupSchema } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
-import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, CreditCard, Globe } from "lucide-react";
+import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, Fingerprint } from "lucide-react";
 import { z } from "zod";
 import swyftpayLogo from "@assets/Frame_1171275086_1768219853618.png";
 
@@ -22,40 +22,6 @@ const formSchema = signupSchema.extend({
 });
 
 type SignupFormValues = z.infer<typeof formSchema>;
-
-function FloatingCard({ delay = 0 }: { delay?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ 
-        opacity: [0.3, 0.6, 0.3],
-        y: [0, -10, 0],
-        rotateY: [0, 5, 0]
-      }}
-      transition={{ 
-        duration: 4,
-        delay,
-        repeat: Infinity,
-        ease: "easeInOut"
-      }}
-      className="absolute w-48 h-28 rounded-xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 border border-[#D7FE51]/30 backdrop-blur-sm"
-      style={{
-        left: `${20 + delay * 15}%`,
-        top: `${30 + delay * 10}%`,
-        transform: `perspective(1000px) rotateX(10deg)`
-      }}
-    >
-      <div className="p-3">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-6 h-4 bg-[#D7FE51]/40 rounded" />
-          <div className="flex-1 h-2 bg-white/10 rounded" />
-        </div>
-        <div className="h-2 bg-white/5 rounded w-3/4 mb-1" />
-        <div className="h-2 bg-white/5 rounded w-1/2" />
-      </div>
-    </motion.div>
-  );
-}
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -76,7 +42,7 @@ export default function SignupPage() {
     try {
       const response = await signup(data.password);
       setGeneratedZkId(response.zkId);
-      toast({ title: "Account created successfully!" });
+      toast({ title: "Account created!" });
     } catch (error: any) {
       toast({ 
         title: "Signup failed", 
@@ -90,7 +56,7 @@ export default function SignupPage() {
     if (generatedZkId) {
       navigator.clipboard.writeText(generatedZkId);
       setCopied(true);
-      toast({ title: "ZK ID copied to clipboard" });
+      toast({ title: "ZK ID copied!" });
       setTimeout(() => setCopied(false), 2000);
     }
   };
@@ -99,67 +65,64 @@ export default function SignupPage() {
     window.location.href = "/dashboard";
   };
 
-  const features = [
-    { icon: Zap, text: "Instant card issuance in under 60 seconds" },
-    { icon: Shield, text: "Zero-knowledge privacy protection" },
-    { icon: CreditCard, text: "Spend crypto anywhere cards are accepted" },
-    { icon: Globe, text: "Non-custodial - you control your funds" }
-  ];
-
   if (generatedZkId) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center p-4">
+      <div className="min-h-screen bg-black flex items-center justify-center p-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
           className="w-full max-w-md"
         >
-          <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
-            <CardContent className="pt-6 text-center">
-              <div className="w-16 h-16 bg-[#D7FE51]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-[#D7FE51]" />
-              </div>
+          <Card className="bg-[#111] border border-white/10 shadow-2xl">
+            <CardContent className="pt-10 pb-8 px-8 text-center">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
+                className="w-16 h-16 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-6"
+              >
+                <CheckCircle2 className="w-8 h-8 text-black" />
+              </motion.div>
               
-              <h1 className="text-2xl font-bold mb-2 text-[#D7FE51]" data-testid="text-success-title">Account Created!</h1>
-              <p className="text-[#666666] mb-6">
-                Your unique ZK ID has been generated. Save it securely - you'll need it to log in.
+              <h1 className="text-2xl font-bold mb-2 text-white">You're In!</h1>
+              <p className="text-white/50 mb-8">
+                Save your ZK ID somewhere safe. It's your only way to access your account.
               </p>
 
-              <div className="bg-[#D7FE51]/5 border-2 border-[#D7FE51] rounded-lg p-4 mb-6">
-                <div className="flex items-center gap-2 mb-2">
-                  <Shield className="w-5 h-5 text-[#D7FE51]" />
-                  <span className="text-sm font-medium text-[#D7FE51]">Your ZK ID</span>
+              <div className="bg-black/50 border border-[#D7FE51]/30 rounded-xl p-4 mb-6">
+                <div className="flex items-center gap-2 mb-3">
+                  <Fingerprint className="w-4 h-4 text-[#D7FE51]" />
+                  <span className="text-xs font-medium text-[#D7FE51] uppercase tracking-wider">Your ZK ID</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <code 
-                    className="flex-1 bg-black rounded px-3 py-2 text-sm font-mono break-all text-left border border-[#D7FE51]/50 text-[#D7FE51]"
-                    data-testid="text-zkid"
-                  >
+                  <code className="flex-1 bg-black rounded-lg px-4 py-3 text-sm font-mono break-all text-left text-white/80 border border-white/10">
                     {generatedZkId}
                   </code>
                   <Button 
                     variant="outline" 
                     size="icon"
                     onClick={copyZkId}
-                    className="border-[#D7FE51] text-[#D7FE51] hover:bg-[#D7FE51]/10"
-                    data-testid="button-copy-zkid"
+                    className="border-[#D7FE51]/30 text-[#D7FE51] hover:bg-[#D7FE51]/10 h-11 w-11"
                   >
-                    {copied ? <CheckCircle2 className="w-4 h-4 text-[#D7FE51]" /> : <Copy className="w-4 h-4" />}
+                    {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </Button>
                 </div>
               </div>
 
-              <div className="bg-[#D7FE51]/10 border border-[#D7FE51]/30 rounded-lg p-4 mb-6 text-left">
-                <p className="text-sm text-[#D7FE51]">
-                  <strong>Important:</strong> Save your ZK ID somewhere safe. This is your only way to access your account. We cannot recover it for you.
-                </p>
+              <div className="bg-[#D7FE51]/5 border border-[#D7FE51]/20 rounded-xl p-4 mb-8 text-left">
+                <div className="flex gap-3">
+                  <Shield className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-white/60">
+                    <strong className="text-[#D7FE51]">Important:</strong> We can't recover your ZK ID. 
+                    Write it down or store it in a password manager.
+                  </p>
+                </div>
               </div>
 
               <Button 
-                className="w-full bg-[#D7FE51] hover:bg-[#b8d946] text-black font-semibold py-6" 
+                className="w-full h-12 bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold rounded-xl" 
                 onClick={goToDashboard}
-                data-testid="button-go-dashboard"
               >
                 Go to Dashboard
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -173,56 +136,39 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen bg-black flex">
-      {/* Left Side - Animation & Text (Desktop Only) */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-black border-r border-white/5">
-        {/* Background Grid Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(#D7FE51 1px, transparent 1px), linear-gradient(90deg, #D7FE51 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }} />
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#D7FE51]/20 rounded-full blur-[120px]" />
+          <div className="absolute bottom-1/4 right-1/3 w-[300px] h-[300px] bg-[#D7FE51]/10 rounded-full blur-[100px]" />
         </div>
 
-        {/* Floating Cards Animation */}
-        <FloatingCard delay={0} />
-        <FloatingCard delay={1} />
-        <FloatingCard delay={2} />
-
-        {/* Glowing Orb */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3]
-          }}
-          transition={{ duration: 5, repeat: Infinity }}
-          className="absolute top-1/4 left-1/4 w-64 h-64 bg-[#D7FE51]/20 rounded-full blur-3xl"
-        />
-
-        {/* Content */}
-        <div className="relative z-10 flex flex-col justify-center px-12 xl:px-20">
+        <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
           >
-            <Link href="/" className="inline-flex items-center gap-3 mb-8">
-              <img src={swyftpayLogo} alt="NeonTap" className="w-12 h-12" />
-              <span className="text-2xl font-bold text-[#D7FE51]">NeonTap</span>
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-12">
+              <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
             </Link>
 
-            <h1 className="text-4xl xl:text-5xl font-bold text-[#D7FE51] mb-6 leading-tight">
-              Start Your
+            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
+              Join the
               <br />
-              <span className="text-[#D7FE51]">Privacy Journey</span>
+              <span className="text-[#D7FE51]">Privacy Revolution.</span>
             </h1>
 
-            <p className="text-[#666666] text-lg mb-10 max-w-md">
-              Create your account in seconds. No email required, no personal data collected. 
-              Just set a password and receive your unique ZK ID.
+            <p className="text-white/50 text-lg mb-10 max-w-md leading-relaxed">
+              No email. No phone. No personal data. Just a password and your unique ZK ID.
             </p>
 
             <div className="space-y-4">
-              {features.map((feature, index) => (
+              {[
+                { icon: Sparkles, text: "Account created in seconds" },
+                { icon: Fingerprint, text: "Anonymous ZK identity" },
+                { icon: Zap, text: "Instant crypto-to-card access" },
+              ].map((feature, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
@@ -230,10 +176,10 @@ export default function SignupPage() {
                   transition={{ delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-[#D7FE51]/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
                     <feature.icon className="w-5 h-5 text-[#D7FE51]" />
                   </div>
-                  <span className="text-[#D7FE51]">{feature.text}</span>
+                  <span className="text-white/70">{feature.text}</span>
                 </motion.div>
               ))}
             </div>
@@ -241,58 +187,48 @@ export default function SignupPage() {
         </div>
       </div>
 
-      {/* Right Side - Signup Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-4 lg:p-8">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="w-full max-w-md"
         >
-          {/* Mobile Logo */}
           <div className="text-center mb-8 lg:hidden">
-            <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
+            <Link href="/" className="inline-flex items-center gap-2 mb-6">
               <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
               <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
             </Link>
           </div>
 
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2 text-[#D7FE51]" data-testid="text-signup-title">Create Your Account</h1>
-            <p className="text-[#666666]">Set a password and we'll generate your unique ZK ID</p>
+            <h1 className="text-3xl font-bold mb-2 text-white">Create Account</h1>
+            <p className="text-white/50">Set a password to generate your ZK ID</p>
           </div>
 
-          <Card className="bg-[#111] backdrop-blur-sm shadow-2xl border border-white/10">
-            <CardContent className="pt-6">
-              <div className="flex justify-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-[#D7FE51]/10 flex items-center justify-center">
-                  <Sparkles className="w-8 h-8 text-[#D7FE51]" />
-                </div>
-              </div>
-
+          <Card className="bg-[#111] border border-white/10 shadow-2xl">
+            <CardContent className="pt-8 pb-8 px-8">
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                   <FormField
                     control={form.control}
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[#D7FE51]">Password</FormLabel>
+                        <FormLabel className="text-white/70">Password</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
+                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Create a strong password" 
-                              className="pl-10 pr-10 bg-black border-[#D7FE51]/50 text-[#D7FE51] placeholder:text-[#666666] focus:border-[#D7FE51] focus:ring-[#D7FE51]"
-                              data-testid="input-password"
+                              className="pl-11 pr-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D7FE51] focus:ring-[#D7FE51]/20 rounded-xl"
                               {...field} 
                             />
                             <button
                               type="button"
-                              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#D7FE51]"
+                              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-[#D7FE51] transition-colors"
                               onClick={() => setShowPassword(!showPassword)}
-                              data-testid="button-toggle-password"
                             >
                               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
@@ -308,15 +244,14 @@ export default function SignupPage() {
                     name="confirmPassword"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[#D7FE51]">Confirm Password</FormLabel>
+                        <FormLabel className="text-white/70">Confirm Password</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#D7FE51]/60" />
+                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
                             <Input 
                               type={showPassword ? "text" : "password"}
-                              placeholder="Confirm your password" 
-                              className="pl-10 bg-black border-[#D7FE51]/50 text-[#D7FE51] placeholder:text-[#666666] focus:border-[#D7FE51] focus:ring-[#D7FE51]"
-                              data-testid="input-confirm-password"
+                              placeholder="Confirm password" 
+                              className="pl-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D7FE51] focus:ring-[#D7FE51]/20 rounded-xl"
                               {...field} 
                             />
                           </div>
@@ -328,20 +263,19 @@ export default function SignupPage() {
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-[#D7FE51] hover:bg-[#b8d946] text-black font-semibold py-6" 
+                    className="w-full h-12 bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold rounded-xl" 
                     disabled={isSigningUp}
-                    data-testid="button-signup"
                   >
-                    {isSigningUp ? "Creating account..." : "Generate My ZK ID"}
+                    {isSigningUp ? "Creating..." : "Generate My ZK ID"}
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </form>
               </Form>
 
               <div className="mt-6 text-center">
-                <p className="text-sm text-[#666666]">
+                <p className="text-sm text-white/40">
                   Already have an account?{" "}
-                  <Link href="/login" className="text-[#D7FE51] font-medium hover:underline" data-testid="link-login">
+                  <Link href="/login" className="text-[#D7FE51] font-medium hover:underline">
                     Sign in
                   </Link>
                 </p>
@@ -349,8 +283,8 @@ export default function SignupPage() {
             </CardContent>
           </Card>
 
-          <p className="text-center text-sm text-[#666666] mt-6">
-            <Link href="/" className="hover:text-[#D7FE51] hover:underline transition-colors" data-testid="link-back-home">
+          <p className="text-center text-sm text-white/30 mt-6">
+            <Link href="/" className="hover:text-[#D7FE51] transition-colors">
               Back to home
             </Link>
           </p>
