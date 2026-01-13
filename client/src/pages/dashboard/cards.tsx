@@ -185,7 +185,7 @@ function VirtualCardDisplay({
           <Button 
             variant="ghost" 
             size="icon"
-            onClick={onToggleDetails}
+            onClick={(e) => { e.stopPropagation(); onToggleDetails(); }}
             className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
           >
             {showDetails ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -193,7 +193,7 @@ function VirtualCardDisplay({
           <Button 
             variant="ghost" 
             size="icon"
-            onClick={onFreeze}
+            onClick={(e) => { e.stopPropagation(); if (!isUpdating) onFreeze(); }}
             disabled={isUpdating}
             className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
           >
@@ -202,7 +202,7 @@ function VirtualCardDisplay({
           <Button 
             variant="ghost" 
             size="icon"
-            onClick={onDelete}
+            onClick={(e) => { e.stopPropagation(); if (!isUpdating) onDelete(); }}
             disabled={isUpdating}
             className="h-9 w-9 rounded-xl hover:bg-[#D7FE51]/10 hover:text-[#D7FE51]"
           >
@@ -325,6 +325,7 @@ export default function CardsPage() {
   };
 
   const handleFreeze = (card: VirtualCard) => {
+    if (updatingCardId) return;
     const newStatus = card.status === "frozen" ? "active" : "frozen";
     updateStatusMutation.mutate({ id: card.id, status: newStatus });
   };
