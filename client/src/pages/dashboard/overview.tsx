@@ -236,12 +236,12 @@ export default function DashboardOverview() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 overflow-hidden">
         <motion.div {...fadeIn} transition={{ delay: 0.2 }}>
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="font-semibold text-[#D7FE51] text-lg">Your Wallets</h3>
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full overflow-hidden">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-center justify-between mb-4 sm:mb-6">
+                <h3 className="font-semibold text-[#D7FE51] text-base sm:text-lg">Your Wallets</h3>
                 <Link href="/dashboard/topup">
                   <Button variant="ghost" size="sm" className="text-[#D7FE51] hover:bg-[#D7FE51]/10 rounded-lg">
                     Manage <ChevronRight className="w-4 h-4 ml-1" />
@@ -309,10 +309,10 @@ export default function DashboardOverview() {
         </motion.div>
 
         <motion.div {...fadeIn} transition={{ delay: 0.25 }}>
-          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="font-semibold text-[#D7FE51] text-lg">Virtual Cards</h3>
+          <Card className="border-0 shadow-sm bg-[#111] rounded-2xl h-full overflow-hidden">
+            <CardContent className="p-4 sm:p-6">
+              <div className="flex items-center justify-between mb-4 sm:mb-6">
+                <h3 className="font-semibold text-[#D7FE51] text-base sm:text-lg">Virtual Cards</h3>
                 <Link href="/dashboard/cards">
                   <Button variant="ghost" size="sm" className="text-[#D7FE51] hover:bg-[#D7FE51]/10 rounded-lg">
                     View All <ChevronRight className="w-4 h-4 ml-1" />
