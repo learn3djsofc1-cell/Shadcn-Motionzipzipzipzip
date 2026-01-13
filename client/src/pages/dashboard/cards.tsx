@@ -101,7 +101,7 @@ function VirtualCardDisplay({
         
         {isFrozen && (
           <div className="absolute top-4 left-4 z-10">
-            <Badge className="bg-[#111]/20 text-[#D7FE51] backdrop-blur-sm">
+            <Badge className="bg-black text-[#D7FE51] backdrop-blur-sm border border-[#D7FE51]/30">
               <Snowflake className="w-3 h-3 mr-1" />
               Frozen
             </Badge>
@@ -110,7 +110,7 @@ function VirtualCardDisplay({
 
         <div className="relative z-10 h-full flex flex-col justify-between">
           <div className="flex items-start justify-between">
-            <div className="flex items-center gap-2 text-[#666666] text-xs">
+            <div className={`flex items-center gap-2 text-xs ${isFrozen ? "text-white" : "text-[#666666]"}`}>
               <Wallet className="w-4 h-4" />
               <span>{card.walletCurrency} Wallet</span>
             </div>
@@ -220,6 +220,7 @@ export default function CardsPage() {
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [newCardName, setNewCardName] = useState("");
   const [newCardType, setNewCardType] = useState<"visa" | "mastercard">("visa");
+  const [updatingCardId, setUpdatingCardId] = useState<string | null>(null);
   const { toast } = useToast();
 
   const { data: cardsData, isLoading } = useQuery<{ cards: VirtualCard[] }>({
@@ -269,20 +270,24 @@ export default function CardsPage() {
 
   const updateStatusMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
+      setUpdatingCardId(id);
       const response = await apiRequest("PATCH", `/api/cards/${id}/status`, { status });
       return response.json();
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ["/api/cards"] });
       toast({ title: variables.status === "frozen" ? "Card frozen" : "Card unfrozen" });
+      setUpdatingCardId(null);
     },
     onError: () => {
       toast({ title: "Failed to update card", variant: "destructive" });
+      setUpdatingCardId(null);
     },
   });
 
   const deleteCardMutation = useMutation({
     mutationFn: async (id: string) => {
+      setUpdatingCardId(id);
       const response = await fetch(`/api/cards/${id}`, {
         method: "DELETE",
         credentials: "include",
@@ -294,9 +299,11 @@ export default function CardsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/cards"] });
       toast({ title: "Card deleted" });
+      setUpdatingCardId(null);
     },
     onError: (error: Error) => {
       toast({ title: error.message, variant: "destructive" });
+      setUpdatingCardId(null);
     },
   });
 
@@ -466,7 +473,7 @@ export default function CardsPage() {
                 onCopy={handleCopy}
                 onFreeze={() => handleFreeze(card)}
                 onDelete={() => deleteCardMutation.mutate(card.id)}
-                isUpdating={updateStatusMutation.isPending || deleteCardMutation.isPending}
+                isUpdating={updatingCardId === card.id}
                 walletBalance={getWalletBalance(card.walletCurrency)}
                 isLoadingBalance={isLoadingBalance}
               />
