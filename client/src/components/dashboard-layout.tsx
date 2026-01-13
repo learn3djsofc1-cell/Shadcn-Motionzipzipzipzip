@@ -126,22 +126,22 @@ function BottomNav() {
     <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden">
       <div className="mx-4 mb-4 pb-safe">
         <div className="bg-[#111]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 shadow-2xl safe-area-bottom">
-          <div className="flex items-center justify-around">
+          <div className="flex items-center justify-between">
             {menuItems.slice(0, 5).map((item) => {
               const isActive = location === item.url || 
                 (item.url !== "/dashboard" && location.startsWith(item.url));
               return (
-                <Link key={item.title} href={item.url}>
+                <Link key={item.title} href={item.url} className="flex-1 min-w-0">
                   <motion.div
                     whileTap={{ scale: 0.9 }}
-                    className={`flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-all ${
+                    className={`flex flex-col items-center gap-1 px-1 py-2 mx-0.5 rounded-xl transition-all ${
                       isActive 
                         ? "bg-[#D7FE51] text-black" 
                         : "text-white/40"
                     }`}
                   >
-                    <item.icon className="w-5 h-5" />
-                    <span className="text-[10px] font-medium">{item.title}</span>
+                    <item.icon className="w-5 h-5 flex-shrink-0" />
+                    <span className="text-[10px] font-medium truncate max-w-full">{item.title}</span>
                   </motion.div>
                 </Link>
               );
