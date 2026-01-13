@@ -348,25 +348,25 @@ export default function CardsPage() {
               Create Card
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-md">
+          <DialogContent className="sm:max-w-md bg-[#111] border-white/10">
             <DialogHeader>
-              <DialogTitle>Create Virtual Card</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-[#D7FE51]">Create Virtual Card</DialogTitle>
+              <DialogDescription className="text-[#666666]">
                 Choose a card type linked to your crypto wallet.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label>Card Name</Label>
+                <Label className="text-[#D7FE51]">Card Name</Label>
                 <Input
                   placeholder="e.g., Shopping, Travel"
                   value={newCardName}
                   onChange={(e) => setNewCardName(e.target.value)}
-                  className="rounded-xl"
+                  className="rounded-xl bg-black border-white/20 text-[#D7FE51]"
                 />
               </div>
               <div className="space-y-2">
-                <Label>Card Type</Label>
+                <Label className="text-[#D7FE51]">Card Type</Label>
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     { type: "visa" as const, label: "Visa", wallet: "SOL", disabled: hasVisa, Icon: SiVisa },
@@ -379,20 +379,20 @@ export default function CardsPage() {
                       onClick={() => setNewCardType(type)}
                       className={`relative p-4 rounded-xl border-2 transition-all ${
                         newCardType === type && !disabled
-                          ? "border-[#D7FE51] bg-[#D7FE51]/5"
+                          ? "border-[#D7FE51] bg-black"
                           : disabled
-                          ? "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed"
-                          : "border-gray-200 hover:border-gray-300"
+                          ? "border-white/10 bg-black opacity-50 cursor-not-allowed"
+                          : "border-white/20 bg-black hover:border-[#D7FE51]/50"
                       }`}
                     >
-                      <Icon className="w-10 h-6 mb-2" />
-                      <p className="font-medium text-sm text-left">{label}</p>
+                      <Icon className={`w-10 h-6 mb-2 ${type === "visa" ? "text-white" : ""}`} />
+                      <p className="font-medium text-sm text-left text-[#D7FE51]">{label}</p>
                       <p className="text-xs text-[#666666] text-left">{wallet} Wallet</p>
                       {newCardType === type && !disabled && (
                         <CheckCircle2 className="absolute top-2 right-2 w-5 h-5 text-[#D7FE51]" />
                       )}
                       {disabled && (
-                        <Badge className="absolute top-2 right-2 text-xs bg-white/10 text-[#666666]">Created</Badge>
+                        <Badge className="absolute top-2 right-2 text-xs bg-black text-[#D7FE51]">Created</Badge>
                       )}
                     </button>
                   ))}
@@ -400,7 +400,7 @@ export default function CardsPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="ghost" onClick={() => setCreateDialogOpen(false)} className="rounded-xl">
+              <Button variant="ghost" onClick={() => setCreateDialogOpen(false)} className="rounded-xl text-[#666666] hover:text-[#D7FE51] hover:bg-white/5">
                 Cancel
               </Button>
               <Button 
