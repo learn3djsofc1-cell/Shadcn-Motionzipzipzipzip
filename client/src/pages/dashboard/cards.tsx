@@ -313,7 +313,7 @@ function CreateCardWizard({
         onClick={(e) => e.stopPropagation()}
         className="relative bg-[#111] border border-white/10 rounded-3xl p-6 w-full max-w-md shadow-2xl"
       >
-        <div className="flex items-center justify-between mb-6 gap-4">
+        <div className="flex items-center justify-between mb-6 gap-4 pr-10">
           <div className="flex items-center gap-2 flex-shrink-0">
             {[1, 2, 3].map((s) => (
               <div
