@@ -630,7 +630,7 @@ function CTASection() {
               Join thousands of users who've taken back control of their crypto spending.
             </p>
             <Link href="/signup">
-              <Button size="lg" className="bg-[#D7FE51] text-black hover:bg-[#D7FE51]/90 font-semibold px-10 py-6 text-lg rounded-xl">
+              <Button size="lg" className="bg-[#D7FE51] text-black hover:bg-[#D7FE51]/90 font-semibold px-8 sm:px-10 py-5 sm:py-6 text-base sm:text-lg rounded-xl w-auto max-w-xs sm:max-w-none">
                 Create Your Account
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>

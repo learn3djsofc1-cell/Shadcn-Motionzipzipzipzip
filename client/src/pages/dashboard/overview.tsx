@@ -209,7 +209,7 @@ export default function DashboardOverview() {
         </motion.div>
       )}
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: "Active Cards", value: activeCardsCount, icon: CreditCard, color: "bg-[#D7FE51]", loading: isLoadingCards },
           { label: "Wallets", value: walletsData?.wallets?.length || 0, icon: Wallet, color: "bg-[#D7FE51]", loading: isLoadingWallets },
