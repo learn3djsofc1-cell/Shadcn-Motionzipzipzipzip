@@ -162,9 +162,9 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between p-4 rounded-xl bg-white/5">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    twoFactorEnabled ? "bg-[#D7FE51]/10" : "bg-white/20"
+                    twoFactorEnabled ? "bg-[#D7FE51]/10 border border-[#D7FE51]" : "bg-transparent border border-[#D7FE51]"
                   }`}>
-                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-[#666666]"}`} />
+                    <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-[#D7FE51]"}`} />
                   </div>
                   <div>
                     <p className="font-semibold text-[#D7FE51]">Authenticator App</p>
