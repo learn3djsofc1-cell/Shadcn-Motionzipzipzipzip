@@ -52,7 +52,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
 
-function BlueGlow({ position = "center", intensity = "medium" }: { position?: "center" | "top" | "bottom" | "left" | "right" | "top-right" | "top-left" | "bottom-right" | "bottom-left"; intensity?: "low" | "medium" | "high" }) {
+function NeonGlow({ position = "center", intensity = "medium" }: { position?: "center" | "top" | "bottom" | "left" | "right" | "top-right" | "top-left" | "bottom-right" | "bottom-left"; intensity?: "low" | "medium" | "high" }) {
   const positionClasses = {
     "center": "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
     "top": "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2",
@@ -75,7 +75,7 @@ function BlueGlow({ position = "center", intensity = "medium" }: { position?: "c
     <div 
       className={`absolute ${positionClasses[position]} ${intensityClasses[intensity]} w-[600px] h-[600px] md:w-[800px] md:h-[800px] pointer-events-none`}
       style={{
-        background: "radial-gradient(circle, rgba(99,102,241,0.8) 0%, rgba(99,102,241,0.4) 25%, rgba(99,102,241,0.1) 50%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(215,254,81,0.8) 0%, rgba(215,254,81,0.4) 25%, rgba(215,254,81,0.1) 50%, transparent 70%)",
         filter: "blur(60px)",
       }}
     />
@@ -108,7 +108,7 @@ function SafeCanvas({ children, fallback, ...props }: { children: ReactNode; fal
 
 function TechAnimation() {
   return (
-    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6366f1]/5 via-white to-[#6366f1]/10">
+    <div className="w-full h-full relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#D7FE51]/5 via-white to-[#D7FE51]/10">
       <motion.div
         className="absolute inset-0"
         initial={{ opacity: 0 }}
@@ -118,7 +118,7 @@ function TechAnimation() {
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#6366f1]/20 to-[#6366f1]/5 backdrop-blur-sm border border-[#6366f1]/30"
+            className="absolute w-20 h-20 rounded-xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 backdrop-blur-sm border border-[#D7FE51]/30"
             style={{
               left: `${15 + (i % 3) * 30}%`,
               top: `${20 + Math.floor(i / 3) * 35}%`,
@@ -136,12 +136,12 @@ function TechAnimation() {
             }}
           >
             <div className="w-full h-full flex items-center justify-center">
-              {i === 0 && <Shield className="w-8 h-8 text-[#6366f1]" />}
-              {i === 1 && <Lock className="w-8 h-8 text-[#6366f1]" />}
-              {i === 2 && <Zap className="w-8 h-8 text-[#6366f1]" />}
-              {i === 3 && <CreditCard className="w-8 h-8 text-[#6366f1]" />}
-              {i === 4 && <KeyRound className="w-8 h-8 text-[#6366f1]" />}
-              {i === 5 && <Wallet className="w-8 h-8 text-[#6366f1]" />}
+              {i === 0 && <Shield className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 1 && <Lock className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 2 && <Zap className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 3 && <CreditCard className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 4 && <KeyRound className="w-8 h-8 text-[#D7FE51]" />}
+              {i === 5 && <Wallet className="w-8 h-8 text-[#D7FE51]" />}
             </div>
           </motion.div>
         ))}
@@ -149,42 +149,42 @@ function TechAnimation() {
         <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 0 }}>
           <motion.line
             x1="25%" y1="35%" x2="55%" y2="35%"
-            stroke="#6366f1" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="55%" y1="35%" x2="85%" y2="35%"
-            stroke="#6366f1" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 0.5, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="25%" y1="70%" x2="55%" y2="70%"
-            stroke="#6366f1" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="55%" y1="70%" x2="85%" y2="70%"
-            stroke="#6366f1" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1.5, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="40%" y1="35%" x2="40%" y2="70%"
-            stroke="#6366f1" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 0.7, repeat: Infinity, repeatType: "reverse" }}
           />
           <motion.line
             x1="70%" y1="35%" x2="70%" y2="70%"
-            stroke="#6366f1" strokeWidth="1" strokeDasharray="5,5"
+            stroke="#D7FE51" strokeWidth="1" strokeDasharray="5,5"
             initial={{ pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 0.3 }}
             transition={{ duration: 2, delay: 1.2, repeat: Infinity, repeatType: "reverse" }}
@@ -192,12 +192,12 @@ function TechAnimation() {
         </svg>
 
         <motion.div
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#6366f1]/20"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full border border-[#D7FE51]/20"
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         >
-          <div className="w-2 h-2 bg-[#6366f1] rounded-full animate-pulse" />
-          <span className="text-sm font-medium text-[#6366f1]">ZK Proof Verified</span>
+          <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
+          <span className="text-sm font-medium text-[#D7FE51]">ZK Proof Verified</span>
         </motion.div>
       </motion.div>
     </div>
@@ -252,26 +252,26 @@ function Navigation() {
           <a href="#" className="flex items-center gap-2" data-testid="link-logo">
             <img 
               src={swyftpayLogo} 
-              alt="SwyftPay" 
+              alt="NeonTap" 
               className="w-8 h-8 rounded-full"
             />
             <span className={`text-lg font-semibold transition-colors ${
-              isScrolled ? "text-foreground" : "text-[#DFDFD6]"
-            }`}>SwyftPay</span>
+              isScrolled ? "text-foreground" : "text-[#D7FE51]"
+            }`}>NeonTap</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className={`text-sm transition-colors ${
-              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
+              isScrolled ? "text-[#888888] hover:text-foreground" : "text-[#D7FE51] hover:text-[#D7FE51]"
             }`} data-testid="link-features">Features</a>
             <a href="#how-it-works" className={`text-sm transition-colors ${
-              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
+              isScrolled ? "text-[#888888] hover:text-foreground" : "text-[#D7FE51] hover:text-[#D7FE51]"
             }`} data-testid="link-how-it-works">How It Works</a>
             <a href="#pricing" className={`text-sm transition-colors ${
-              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
+              isScrolled ? "text-[#888888] hover:text-foreground" : "text-[#D7FE51] hover:text-[#D7FE51]"
             }`} data-testid="link-pricing">Pricing</a>
             <a href="#faq" className={`text-sm transition-colors ${
-              isScrolled ? "text-[#98989F] hover:text-foreground" : "text-[#DFDFD6] hover:text-[#DFDFD6]"
+              isScrolled ? "text-[#888888] hover:text-foreground" : "text-[#D7FE51] hover:text-[#D7FE51]"
             }`} data-testid="link-faq">FAQ</a>
           </div>
 
@@ -282,7 +282,7 @@ function Navigation() {
                 variant="ghost"
                 className={isScrolled 
                   ? "text-foreground" 
-                  : "text-[#DFDFD6] hover:bg-black/10"
+                  : "text-[#D7FE51] hover:bg-black/10"
                 } 
                 data-testid="button-login"
               >
@@ -292,7 +292,7 @@ function Navigation() {
             <Link href="/signup">
               <Button 
                 size="sm" 
-                className="bg-[#6366f1] text-black hover:bg-[#4f46e5]" 
+                className="bg-[#D7FE51] text-black hover:bg-[#b8d946]" 
                 data-testid="button-get-started"
               >
                 Get Started
@@ -304,7 +304,7 @@ function Navigation() {
           <Button
             variant="ghost"
             size="icon"
-            className={`md:hidden ${isScrolled ? "" : "text-[#DFDFD6] hover:bg-black/10"}`}
+            className={`md:hidden ${isScrolled ? "" : "text-[#D7FE51] hover:bg-black/10"}`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             data-testid="button-mobile-menu"
             aria-label="Toggle menu"
@@ -324,7 +324,7 @@ function Navigation() {
             <div className="flex flex-col gap-1">
               <a 
                 href="#features" 
-                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#888888] hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-features-mobile"
               >
@@ -332,7 +332,7 @@ function Navigation() {
               </a>
               <a 
                 href="#how-it-works" 
-                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#888888] hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-how-it-works-mobile"
               >
@@ -340,7 +340,7 @@ function Navigation() {
               </a>
               <a 
                 href="#pricing" 
-                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#888888] hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-pricing-mobile"
               >
@@ -348,7 +348,7 @@ function Navigation() {
               </a>
               <a 
                 href="#faq" 
-                className="text-[#98989F] hover:text-[#6366f1] hover:bg-[#6366f1]/10 px-4 py-3 rounded-lg transition-colors font-medium"
+                className="text-[#888888] hover:text-[#D7FE51] hover:bg-[#D7FE51]/10 px-4 py-3 rounded-lg transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)} 
                 data-testid="link-faq-mobile"
               >
@@ -356,7 +356,7 @@ function Navigation() {
               </a>
               <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-white/10">
                 <Link href="/signup">
-                  <Button className="w-full bg-[#6366f1] text-[#DFDFD6] hover:bg-[#4f46e5]" data-testid="button-get-started-mobile">
+                  <Button className="w-full bg-[#D7FE51] text-[#D7FE51] hover:bg-[#b8d946]" data-testid="button-get-started-mobile">
                     Get Started
                   </Button>
                 </Link>
@@ -381,7 +381,7 @@ function AnimatedLine({ start, end, delay }: { start: [number, number, number]; 
   return (
     <Line
       points={points}
-      color="#6366f1"
+      color="#D7FE51"
       lineWidth={0.5}
       transparent
       opacity={baseOpacity}
@@ -494,9 +494,9 @@ function HeroSection() {
   return (
     <section className="relative min-h-screen bg-black overflow-hidden">
       <MovingLinesBackground />
-      <BlueGlow position="center" intensity="high" />
+      <NeonGlow position="center" intensity="high" />
       
-      <div className="absolute inset-0 bg-gradient-to-b from-[#6366f1]/5 via-transparent to-black/50" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#D7FE51]/5 via-transparent to-black/50" />
       
       <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1 flex items-center">
@@ -510,24 +510,24 @@ function HeroSection() {
               >
                 <motion.div
                   variants={fadeInUp}
-                  className="inline-flex items-center gap-3 bg-[#6366f1]/10 border border-[#6366f1]/30 rounded-full px-5 py-2.5 mb-8"
+                  className="inline-flex items-center gap-3 bg-[#D7FE51]/10 border border-[#D7FE51]/30 rounded-full px-5 py-2.5 mb-8"
                 >
-                  <div className="w-2 h-2 bg-[#6366f1] rounded-full animate-pulse" />
-                  <span className="text-[#6366f1] text-sm font-semibold">Live on Solana & Ethereum</span>
+                  <div className="w-2 h-2 bg-[#D7FE51] rounded-full animate-pulse" />
+                  <span className="text-[#D7FE51] text-sm font-semibold">Live on Solana & Ethereum</span>
                 </motion.div>
 
                 <motion.h1
                   variants={fadeInUp}
-                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] mb-8 text-[#DFDFD6]"
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] mb-8 text-[#D7FE51]"
                 >
                   Spend Crypto
                   <br />
-                  <span className="text-[#6366f1] inline-block mt-2">Anywhere.</span>
+                  <span className="text-[#D7FE51] inline-block mt-2">Anywhere.</span>
                 </motion.h1>
 
                 <motion.p
                   variants={fadeInUp}
-                  className="text-xl md:text-2xl text-[#98989F] leading-relaxed mb-10 max-w-xl"
+                  className="text-xl md:text-2xl text-[#888888] leading-relaxed mb-10 max-w-xl"
                 >
                   Transform digital assets into virtual cards with complete privacy. Self-custody until you spend.
                 </motion.p>
@@ -537,7 +537,7 @@ function HeroSection() {
                   className="flex flex-col sm:flex-row items-start gap-4"
                 >
                   <Link href="/signup">
-                    <Button size="lg" className="text-lg px-10 py-7 bg-[#6366f1] text-black font-semibold hover:bg-[#4f46e5] shadow-2xl shadow-[#6366f1]/30 rounded-2xl" data-testid="button-hero-cta">
+                    <Button size="lg" className="text-lg px-10 py-7 bg-[#D7FE51] text-black font-semibold hover:bg-[#b8d946] shadow-2xl shadow-[#D7FE51]/30 rounded-2xl" data-testid="button-hero-cta">
                       Get Started
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -559,22 +559,22 @@ function HeroSection() {
                     className="relative"
                     style={{ transformStyle: "preserve-3d" }}
                   >
-                    <div className="w-full aspect-[1.6/1] bg-gradient-to-br from-[#6366f1]/20 to-[#6366f1]/5 backdrop-blur-xl rounded-3xl border border-[#6366f1]/30 p-8 shadow-2xl shadow-[#6366f1]/10">
+                    <div className="w-full aspect-[1.6/1] bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 backdrop-blur-xl rounded-3xl border border-[#D7FE51]/30 p-8 shadow-2xl shadow-[#D7FE51]/10">
                       <div className="flex justify-between items-start mb-8">
-                        <div className="w-16 h-10 bg-gradient-to-r from-[#6366f1] to-[#4338ca] rounded-lg" />
-                        <div className="text-[#98989F] text-sm font-mono tracking-wider">VIRTUAL</div>
+                        <div className="w-16 h-10 bg-gradient-to-r from-[#D7FE51] to-[#a5c93f] rounded-lg" />
+                        <div className="text-[#888888] text-sm font-mono tracking-wider">VIRTUAL</div>
                       </div>
-                      <div className="text-[#98989F] font-mono text-2xl tracking-[0.3em] mb-6">
+                      <div className="text-[#888888] font-mono text-2xl tracking-[0.3em] mb-6">
                         •••• •••• •••• 4242
                       </div>
                       <div className="flex justify-between items-end">
                         <div>
                           <div className="text-white/30 text-xs mb-1">CARDHOLDER</div>
-                          <div className="text-[#DFDFD6] text-lg font-medium">SWYFTPAY USER</div>
+                          <div className="text-[#D7FE51] text-lg font-medium">NEONTAP USER</div>
                         </div>
                         <div className="text-right">
                           <div className="text-white/30 text-xs mb-1">EXPIRES</div>
-                          <div className="text-[#DFDFD6] text-lg font-medium">12/28</div>
+                          <div className="text-[#D7FE51] text-lg font-medium">12/28</div>
                         </div>
                       </div>
                     </div>
@@ -582,7 +582,7 @@ function HeroSection() {
                     <motion.div
                       animate={{ y: [0, -15, 0] }}
                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute -bottom-6 -right-6 w-20 h-20 bg-[#6366f1] rounded-2xl flex items-center justify-center shadow-xl shadow-[#6366f1]/30"
+                      className="absolute -bottom-6 -right-6 w-20 h-20 bg-[#D7FE51] rounded-2xl flex items-center justify-center shadow-xl shadow-[#D7FE51]/30"
                     >
                       <Zap className="w-10 h-10 text-black" />
                     </motion.div>
@@ -592,7 +592,7 @@ function HeroSection() {
                       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
                       className="absolute -top-4 -left-4 w-16 h-16 bg-white/10 backdrop-blur rounded-2xl border border-white/20 flex items-center justify-center"
                     >
-                      <Shield className="w-8 h-8 text-[#6366f1]" />
+                      <Shield className="w-8 h-8 text-[#D7FE51]" />
                     </motion.div>
                   </motion.div>
                 </div>
@@ -610,16 +610,16 @@ function HeroSection() {
           <div className="max-w-7xl mx-auto px-6 md:px-8 py-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-[#6366f1]">10K</div>
-                <div className="text-sm text-[#98989F] mt-1">Volume Processed</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">10K</div>
+                <div className="text-sm text-[#888888] mt-1">Volume Processed</div>
               </div>
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-[#DFDFD6]">8</div>
-                <div className="text-sm text-[#98989F] mt-1">Regions Active</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">8</div>
+                <div className="text-sm text-[#888888] mt-1">Regions Active</div>
               </div>
               <div className="text-center md:text-left">
-                <div className="text-3xl md:text-4xl font-bold text-[#DFDFD6]">30s</div>
-                <div className="text-sm text-[#98989F] mt-1">Avg. Setup</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#D7FE51]">30s</div>
+                <div className="text-sm text-[#888888] mt-1">Avg. Setup</div>
               </div>
             </div>
           </div>
@@ -640,8 +640,8 @@ function AboutSection() {
 
   return (
     <section id="features" className="py-32 md:py-48 bg-black relative overflow-hidden">
-      <BlueGlow position="top-right" intensity="medium" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#6366f1]/10 via-transparent to-transparent" />
+      <NeonGlow position="top-right" intensity="medium" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#D7FE51]/10 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -652,21 +652,21 @@ function AboutSection() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 lg:sticky lg:top-32"
           >
-            <span className="inline-flex items-center gap-2 text-[#6366f1] text-sm font-semibold uppercase tracking-wider mb-6">
-              <div className="w-8 h-[2px] bg-[#6366f1]" />
-              Why SwyftPay
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
+              Why NeonTap
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]" data-testid="text-about-headline">
               Your Crypto,
               <br />
-              <span className="text-[#6366f1]">Your Rules</span>
+              <span className="text-[#D7FE51]">Your Rules</span>
             </h2>
-            <p className="text-xl text-[#98989F] leading-relaxed mb-10">
+            <p className="text-xl text-[#888888] leading-relaxed mb-10">
               Self-custody meets everyday spending. Convert crypto to virtual cards without exposing your identity.
             </p>
             
             <Link href="/signup">
-              <Button size="lg" className="px-8 py-6 bg-[#6366f1] text-black font-semibold hover:bg-[#4f46e5] rounded-xl">
+              <Button size="lg" className="px-8 py-6 bg-[#D7FE51] text-black font-semibold hover:bg-[#b8d946] rounded-xl">
                 Start Now
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -688,13 +688,13 @@ function AboutSection() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.5 }}
                   whileHover={{ scale: 1.02, y: -5 }}
-                  className={`${item.span} ${item.size === 'large' ? 'p-8' : 'p-6'} bg-gradient-to-br from-white/[0.08] to-white/[0.02] backdrop-blur rounded-3xl border border-white/10 hover:border-[#6366f1]/40 transition-all cursor-pointer group`}
+                  className={`${item.span} ${item.size === 'large' ? 'p-8' : 'p-6'} bg-gradient-to-br from-white/[0.08] to-white/[0.02] backdrop-blur rounded-3xl border border-white/10 hover:border-[#D7FE51]/40 transition-all cursor-pointer group`}
                 >
-                  <div className={`${item.size === 'large' ? 'w-16 h-16 mb-6' : 'w-12 h-12 mb-4'} bg-[#6366f1] rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <div className={`${item.size === 'large' ? 'w-16 h-16 mb-6' : 'w-12 h-12 mb-4'} bg-[#D7FE51] rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
                     <item.icon className={`${item.size === 'large' ? 'w-8 h-8' : 'w-6 h-6'} text-black`} />
                   </div>
                   <h3 className={`${item.size === 'large' ? 'text-2xl mb-3' : 'text-lg mb-2'} font-bold text-white`}>{item.label}</h3>
-                  <p className={`${item.size === 'large' ? 'text-lg' : 'text-sm'} text-[#98989F]`}>{item.desc}</p>
+                  <p className={`${item.size === 'large' ? 'text-lg' : 'text-sm'} text-[#888888]`}>{item.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -717,8 +717,8 @@ function FeaturesDetailSection() {
 
   return (
     <section className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
-      <BlueGlow position="bottom-left" intensity="medium" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#6366f1]/5 via-transparent to-transparent" />
+      <NeonGlow position="bottom-left" intensity="medium" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <motion.div
@@ -728,15 +728,15 @@ function FeaturesDetailSection() {
           className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-16"
         >
           <div>
-            <span className="inline-flex items-center gap-2 text-[#6366f1] text-sm font-semibold uppercase tracking-wider mb-4">
-              <div className="w-8 h-[2px] bg-[#6366f1]" />
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-4">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
               Capabilities
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-              Built for <span className="text-[#6366f1]">Power Users</span>
+              Built for <span className="text-[#D7FE51]">Power Users</span>
             </h2>
           </div>
-          <p className="text-lg text-[#98989F] max-w-md">
+          <p className="text-lg text-[#888888] max-w-md">
             Every feature designed for convenience and complete control over your digital assets
           </p>
         </motion.div>
@@ -753,17 +753,17 @@ function FeaturesDetailSection() {
               className={`group relative rounded-3xl overflow-hidden ${feature.size === 'large' ? 'md:col-span-2 lg:col-span-1 lg:row-span-2' : ''} ${feature.size === 'medium' ? 'lg:col-span-1' : ''}`}
               data-testid={`card-feature-${index}`}
             >
-              <div className={`${feature.size === 'large' ? 'p-10 h-full min-h-[320px]' : 'p-8'} bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#6366f1]/30 rounded-3xl transition-all duration-300 h-full flex flex-col`}>
-                <div className="w-14 h-14 bg-[#6366f1] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+              <div className={`${feature.size === 'large' ? 'p-10 h-full min-h-[320px]' : 'p-8'} bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/10 hover:border-[#D7FE51]/30 rounded-3xl transition-all duration-300 h-full flex flex-col`}>
+                <div className="w-14 h-14 bg-[#D7FE51] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
                   <feature.icon className="w-7 h-7 text-black" />
                 </div>
                 <h3 className={`${feature.size === 'large' ? 'text-2xl' : 'text-xl'} font-bold mb-4 text-white`} data-testid={`text-feature-title-${index}`}>
                   {feature.title}
                 </h3>
-                <p className="text-[#98989F] leading-relaxed flex-1" data-testid={`text-feature-desc-${index}`}>
+                <p className="text-[#888888] leading-relaxed flex-1" data-testid={`text-feature-desc-${index}`}>
                   {feature.description}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-[#6366f1] opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="mt-6 flex items-center gap-2 text-[#D7FE51] opacity-0 group-hover:opacity-100 transition-opacity">
                   <span className="text-sm font-medium">Learn more</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
@@ -787,8 +787,8 @@ function StatsSection() {
 
   return (
     <section id="how-it-works" className="py-32 md:py-48 bg-black relative overflow-hidden">
-      <div className="absolute inset-0 bg-[#6366f1]" />
-      <BlueGlow position="center" intensity="high" />
+      <div className="absolute inset-0 bg-[#D7FE51]" />
+      <NeonGlow position="center" intensity="high" />
       <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(0,0,0,0.03)_25%,rgba(0,0,0,0.03)_50%,transparent_50%,transparent_75%,rgba(0,0,0,0.03)_75%)] bg-[length:60px_60px]" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
@@ -825,12 +825,12 @@ function StatsSection() {
                 className="relative group"
               >
                 <div className="bg-black rounded-3xl p-6 text-center transition-all duration-300 group-hover:shadow-2xl group-hover:shadow-black/30 h-full">
-                  <div className="w-16 h-16 bg-[#6366f1] rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
                     <step.icon className="w-8 h-8 text-black" />
                   </div>
-                  <div className="text-[#6366f1] text-sm font-bold mb-2">Step {step.num}</div>
-                  <h4 className="text-[#DFDFD6] text-lg font-bold mb-2">{step.title}</h4>
-                  <p className="text-[#98989F] text-sm">{step.desc}</p>
+                  <div className="text-[#D7FE51] text-sm font-bold mb-2">Step {step.num}</div>
+                  <h4 className="text-[#D7FE51] text-lg font-bold mb-2">{step.title}</h4>
+                  <p className="text-[#888888] text-sm">{step.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -853,14 +853,14 @@ function StatsSection() {
               className="bg-black/80 backdrop-blur rounded-3xl p-8 text-center border border-black/50"
               data-testid={`stat-${index}`}
             >
-              <div className="w-14 h-14 bg-[#6366f1] rounded-2xl flex items-center justify-center mx-auto mb-5">
+              <div className="w-14 h-14 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-5">
                 <stat.icon className="w-7 h-7 text-black" />
               </div>
               <div className="flex items-baseline justify-center gap-1 mb-2">
-                <span className="text-5xl md:text-6xl font-bold text-[#DFDFD6]" data-testid={`text-stat-value-${index}`}>{stat.value}</span>
-                <span className="text-3xl font-bold text-[#6366f1]">{stat.suffix}</span>
+                <span className="text-5xl md:text-6xl font-bold text-[#D7FE51]" data-testid={`text-stat-value-${index}`}>{stat.value}</span>
+                <span className="text-3xl font-bold text-[#D7FE51]">{stat.suffix}</span>
               </div>
-              <div className="text-[#98989F] font-medium" data-testid={`text-stat-label-${index}`}>
+              <div className="text-[#888888] font-medium" data-testid={`text-stat-label-${index}`}>
                 {stat.label}
               </div>
             </motion.div>
@@ -902,8 +902,8 @@ function PricingSection() {
 
   return (
     <section id="pricing" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
-      <BlueGlow position="center" intensity="medium" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#6366f1]/5 via-transparent to-transparent" />
+      <NeonGlow position="center" intensity="medium" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
         <motion.div
@@ -912,15 +912,15 @@ function PricingSection() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <span className="inline-flex items-center gap-2 text-[#6366f1] text-sm font-semibold uppercase tracking-wider mb-6">
-            <div className="w-8 h-[2px] bg-[#6366f1]" />
+          <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+            <div className="w-8 h-[2px] bg-[#D7FE51]" />
             Pricing
-            <div className="w-8 h-[2px] bg-[#6366f1]" />
+            <div className="w-8 h-[2px] bg-[#D7FE51]" />
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            Pay Only When You <span className="text-[#6366f1]">Convert</span>
+            Pay Only When You <span className="text-[#D7FE51]">Convert</span>
           </h2>
-          <p className="text-xl text-[#98989F] max-w-2xl mx-auto">
+          <p className="text-xl text-[#888888] max-w-2xl mx-auto">
             No subscriptions. No hidden fees. Simple per-card pricing.
           </p>
         </motion.div>
@@ -936,36 +936,36 @@ function PricingSection() {
               whileHover={{ y: -10, scale: tier.highlighted ? 1.02 : 1.03 }}
               className={`relative rounded-3xl overflow-hidden ${
                 tier.highlighted 
-                  ? "bg-[#6366f1] md:scale-105 md:-my-4 shadow-2xl shadow-[#6366f1]/20" 
+                  ? "bg-[#D7FE51] md:scale-105 md:-my-4 shadow-2xl shadow-[#D7FE51]/20" 
                   : "bg-gradient-to-br from-white/[0.08] to-white/[0.02] border border-white/10"
               }`}
               data-testid={`card-pricing-${tier.name.toLowerCase()}`}
             >
               {tier.badge && (
                 <div className="absolute top-4 right-4">
-                  <span className="bg-black text-[#6366f1] text-xs font-bold px-3 py-1.5 rounded-full">
+                  <span className="bg-black text-[#D7FE51] text-xs font-bold px-3 py-1.5 rounded-full">
                     {tier.badge}
                   </span>
                 </div>
               )}
 
               <div className={`p-8 ${tier.highlighted ? 'pt-12' : ''}`}>
-                <h3 className={`text-2xl font-bold mb-6 ${tier.highlighted ? 'text-black' : 'text-[#DFDFD6]'}`}>
+                <h3 className={`text-2xl font-bold mb-6 ${tier.highlighted ? 'text-black' : 'text-[#D7FE51]'}`}>
                   {tier.name}
                 </h3>
                 
                 <div className="mb-6">
                   <div className="flex items-baseline gap-1">
-                    <span className={`text-5xl font-bold ${tier.highlighted ? 'text-black' : 'text-[#DFDFD6]'}`}>
+                    <span className={`text-5xl font-bold ${tier.highlighted ? 'text-black' : 'text-[#D7FE51]'}`}>
                       {tier.fee}
                     </span>
                     {tier.feeExtra && (
-                      <span className={`text-lg ${tier.highlighted ? 'text-black/60' : 'text-[#98989F]'}`}>
+                      <span className={`text-lg ${tier.highlighted ? 'text-black/60' : 'text-[#888888]'}`}>
                         {tier.feeExtra}
                       </span>
                     )}
                   </div>
-                  <p className={`text-sm mt-2 ${tier.highlighted ? 'text-black/60' : 'text-[#98989F]'}`}>
+                  <p className={`text-sm mt-2 ${tier.highlighted ? 'text-black/60' : 'text-[#888888]'}`}>
                     per card • up to {tier.limit}
                   </p>
                 </div>
@@ -973,8 +973,8 @@ function PricingSection() {
                 <div className="space-y-3 mb-8">
                   {tier.features.map((feature, i) => (
                     <div key={i} className="flex items-center gap-3">
-                      <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? 'text-black' : 'text-[#6366f1]'}`} />
-                      <span className={`text-sm ${tier.highlighted ? 'text-black/80' : 'text-[#98989F]'}`}>
+                      <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? 'text-black' : 'text-[#D7FE51]'}`} />
+                      <span className={`text-sm ${tier.highlighted ? 'text-black/80' : 'text-[#888888]'}`}>
                         {feature}
                       </span>
                     </div>
@@ -986,8 +986,8 @@ function PricingSection() {
                     size="lg"
                     className={`w-full py-6 rounded-2xl font-semibold ${
                       tier.highlighted 
-                        ? "bg-black text-[#6366f1] hover:bg-black/90" 
-                        : "bg-[#6366f1] text-black hover:bg-[#4f46e5]"
+                        ? "bg-black text-[#D7FE51] hover:bg-black/90" 
+                        : "bg-[#D7FE51] text-black hover:bg-[#b8d946]"
                     }`}
                   >
                     Get Started
@@ -1006,12 +1006,12 @@ function PricingSection() {
           className="mt-16 flex justify-center"
         >
           <div className="bg-white/5 backdrop-blur rounded-2xl px-8 py-4 border border-white/10 inline-flex items-center gap-4 flex-wrap justify-center">
-            <span className="text-[#98989F]">Example:</span>
-            <span className="text-[#DFDFD6]">$100 card</span>
+            <span className="text-[#888888]">Example:</span>
+            <span className="text-[#D7FE51]">$100 card</span>
             <span className="text-white/30">→</span>
-            <span className="text-[#DFDFD6]">$100 × 0.65% + $1.50</span>
+            <span className="text-[#D7FE51]">$100 × 0.65% + $1.50</span>
             <span className="text-white/30">=</span>
-            <span className="text-[#6366f1] font-bold text-lg">$2.15 total</span>
+            <span className="text-[#D7FE51] font-bold text-lg">$2.15 total</span>
           </div>
         </motion.div>
       </div>
@@ -1031,8 +1031,8 @@ function PrivacySection() {
 
   return (
     <section id="privacy" className="py-32 md:py-48 bg-black relative overflow-hidden">
-      <BlueGlow position="right" intensity="medium" />
-      <div className="absolute inset-0 bg-gradient-to-tr from-[#6366f1]/5 via-transparent to-transparent" />
+      <NeonGlow position="right" intensity="medium" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#D7FE51]/5 via-transparent to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -1041,16 +1041,16 @@ function PrivacySection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="inline-flex items-center gap-2 text-[#6366f1] text-sm font-semibold uppercase tracking-wider mb-6">
-              <div className="w-8 h-[2px] bg-[#6366f1]" />
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
               Technology
             </span>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.05]">
               Privacy By
               <br />
-              <span className="text-[#6366f1]">Design</span>
+              <span className="text-[#D7FE51]">Design</span>
             </h2>
-            <p className="text-xl text-[#98989F] leading-relaxed mb-10 max-w-lg">
+            <p className="text-xl text-[#888888] leading-relaxed mb-10 max-w-lg">
               Advanced cryptographic protocols protect your identity while enabling seamless spending worldwide.
             </p>
             
@@ -1062,14 +1062,14 @@ function PrivacySection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-4 p-4 bg-white/[0.03] rounded-2xl border border-white/5 hover:border-[#6366f1]/20 transition-colors group"
+                  className="flex items-start gap-4 p-4 bg-white/[0.03] rounded-2xl border border-white/5 hover:border-[#D7FE51]/20 transition-colors group"
                 >
-                  <div className="w-10 h-10 bg-[#6366f1] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 bg-[#D7FE51] rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                     <feature.icon className="w-5 h-5 text-black" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-[#DFDFD6] text-sm mb-1">{feature.title}</h4>
-                    <p className="text-xs text-[#98989F]">{feature.desc}</p>
+                    <h4 className="font-semibold text-[#D7FE51] text-sm mb-1">{feature.title}</h4>
+                    <p className="text-xs text-[#888888]">{feature.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -1089,7 +1089,7 @@ function PrivacySection() {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="absolute -top-4 -right-4 bg-[#6366f1] rounded-2xl p-4 shadow-xl shadow-[#6366f1]/20"
+              className="absolute -top-4 -right-4 bg-[#D7FE51] rounded-2xl p-4 shadow-xl shadow-[#D7FE51]/20"
             >
               <ShieldCheck className="w-8 h-8 text-black" />
             </motion.div>
@@ -1099,7 +1099,7 @@ function PrivacySection() {
               transition={{ duration: 5, repeat: Infinity, delay: 0.5 }}
               className="absolute -bottom-4 -left-4 bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/20"
             >
-              <Lock className="w-8 h-8 text-[#6366f1]" />
+              <Lock className="w-8 h-8 text-[#D7FE51]" />
             </motion.div>
           </motion.div>
         </div>
@@ -1119,8 +1119,8 @@ function FAQSection() {
 
   return (
     <section id="faq" className="py-32 md:py-48 bg-[#050505] relative overflow-hidden">
-      <BlueGlow position="bottom" intensity="medium" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-[#6366f1]/5 via-transparent to-transparent" />
+      <NeonGlow position="bottom" intensity="medium" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-[#D7FE51]/5 via-transparent to-transparent" />
       
       <div className="max-w-6xl mx-auto px-6 md:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
@@ -1130,23 +1130,23 @@ function FAQSection() {
             viewport={{ once: true }}
             className="lg:col-span-4"
           >
-            <span className="inline-flex items-center gap-2 text-[#6366f1] text-sm font-semibold uppercase tracking-wider mb-6">
-              <div className="w-8 h-[2px] bg-[#6366f1]" />
+            <span className="inline-flex items-center gap-2 text-[#D7FE51] text-sm font-semibold uppercase tracking-wider mb-6">
+              <div className="w-8 h-[2px] bg-[#D7FE51]" />
               FAQ
             </span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Got <span className="text-[#6366f1]">Questions?</span>
+              Got <span className="text-[#D7FE51]">Questions?</span>
             </h2>
-            <p className="text-lg text-[#98989F] mb-8">
-              Everything you need to know about SwyftPay
+            <p className="text-lg text-[#888888] mb-8">
+              Everything you need to know about NeonTap
             </p>
             
             <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.02] rounded-3xl p-6 border border-white/10">
-              <MessageCircle className="w-10 h-10 text-[#6366f1] mb-4" />
-              <h4 className="font-bold text-[#DFDFD6] mb-2">Still have questions?</h4>
-              <p className="text-sm text-[#98989F] mb-4">Our team is here to help you get started</p>
-              <a href="https://x.com/GetSwyftPay" target="_blank" rel="noopener noreferrer">
-                <Button size="sm" className="bg-[#6366f1] text-black hover:bg-[#4f46e5] rounded-xl">
+              <MessageCircle className="w-10 h-10 text-[#D7FE51] mb-4" />
+              <h4 className="font-bold text-[#D7FE51] mb-2">Still have questions?</h4>
+              <p className="text-sm text-[#888888] mb-4">Our team is here to help you get started</p>
+              <a href="https://x.com/GetNeonTap" target="_blank" rel="noopener noreferrer">
+                <Button size="sm" className="bg-[#D7FE51] text-black hover:bg-[#b8d946] rounded-xl">
                   Contact Us
                 </Button>
               </a>
@@ -1167,13 +1167,13 @@ function FAQSection() {
                     value={`item-${index}`}
                     className="border-none bg-gradient-to-br from-white/[0.06] to-white/[0.02] rounded-2xl overflow-hidden"
                   >
-                    <AccordionTrigger className="text-left hover:no-underline px-6 py-5 [&[data-state=open]]:bg-[#6366f1]/10" data-testid={`accordion-faq-${index}`}>
+                    <AccordionTrigger className="text-left hover:no-underline px-6 py-5 [&[data-state=open]]:bg-[#D7FE51]/10" data-testid={`accordion-faq-${index}`}>
                       <div className="flex items-center gap-4 flex-1">
-                        <span className="text-[#6366f1] font-bold text-lg">0{index + 1}</span>
-                        <span className="font-semibold text-[#DFDFD6]">{faq.q}</span>
+                        <span className="text-[#D7FE51] font-bold text-lg">0{index + 1}</span>
+                        <span className="font-semibold text-[#D7FE51]">{faq.q}</span>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="text-[#98989F] px-6 pb-5 pl-16 leading-relaxed">
+                    <AccordionContent className="text-[#888888] px-6 pb-5 pl-16 leading-relaxed">
                       {faq.a}
                     </AccordionContent>
                   </AccordionItem>
@@ -1190,20 +1190,20 @@ function FAQSection() {
 function Footer() {
   return (
     <footer className="bg-black border-t border-white/10 relative overflow-hidden">
-      <BlueGlow position="top-left" intensity="low" />
+      <NeonGlow position="top-left" intensity="low" />
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-6">
-              <img src={swyftpayLogo} alt="SwyftPay" className="w-12 h-12 rounded-xl" />
-              <span className="text-2xl font-bold text-[#DFDFD6]">SwyftPay</span>
+              <img src={swyftpayLogo} alt="NeonTap" className="w-12 h-12 rounded-xl" />
+              <span className="text-2xl font-bold text-[#D7FE51]">NeonTap</span>
             </div>
-            <p className="text-[#98989F] mb-6 max-w-sm">
+            <p className="text-[#888888] mb-6 max-w-sm">
               Convert digital assets to spendable virtual cards with complete privacy. Self-custody until you spend.
             </p>
             
-            <div className="inline-flex items-center gap-2 bg-[#6366f1]/10 text-[#6366f1] px-4 py-2 rounded-full text-sm">
-              <div className="w-2 h-2 rounded-full bg-[#6366f1] animate-pulse" />
+            <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 text-[#D7FE51] px-4 py-2 rounded-full text-sm">
+              <div className="w-2 h-2 rounded-full bg-[#D7FE51] animate-pulse" />
               All systems operational
             </div>
           </div>
@@ -1211,34 +1211,34 @@ function Footer() {
           <div className="lg:col-span-7">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div>
-                <h4 className="font-semibold text-[#DFDFD6] mb-4">Product</h4>
+                <h4 className="font-semibold text-[#D7FE51] mb-4">Product</h4>
                 <ul className="space-y-3">
                   {["Starter Card", "Premium Card", "Enterprise", "API Docs"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#888888] hover:text-[#D7FE51] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-[#DFDFD6] mb-4">Company</h4>
+                <h4 className="font-semibold text-[#D7FE51] mb-4">Company</h4>
                 <ul className="space-y-3">
                   {["About", "Careers", "Blog", "Press Kit"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#888888] hover:text-[#D7FE51] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-[#DFDFD6] mb-4">Resources</h4>
+                <h4 className="font-semibold text-[#D7FE51] mb-4">Resources</h4>
                 <ul className="space-y-3">
                   {["How It Works", "ZK Technology", "Security", "FAQ"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#888888] hover:text-[#D7FE51] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h4 className="font-semibold text-[#DFDFD6] mb-4">Legal</h4>
+                <h4 className="font-semibold text-[#D7FE51] mb-4">Legal</h4>
                 <ul className="space-y-3">
                   {["Privacy", "Terms", "Cookies", "Compliance"].map(link => (
-                    <li key={link}><a href="#" className="text-sm text-[#98989F] hover:text-[#6366f1] transition-colors">{link}</a></li>
+                    <li key={link}><a href="#" className="text-sm text-[#888888] hover:text-[#D7FE51] transition-colors">{link}</a></li>
                   ))}
                 </ul>
               </div>
@@ -1248,15 +1248,15 @@ function Footer() {
 
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <a href="https://x.com/GetSwyftPay" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#6366f1]/10 transition-colors group">
-              <svg className="w-5 h-5 text-[#98989F] group-hover:text-[#6366f1]" viewBox="0 0 24 24" fill="currentColor">
+            <a href="https://x.com/GetNeonTap" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-[#D7FE51]/10 transition-colors group">
+              <svg className="w-5 h-5 text-[#888888] group-hover:text-[#D7FE51]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
           </div>
           
-          <p className="text-sm text-[#98989F]">
-            © 2026 SwyftPay. All rights reserved.
+          <p className="text-sm text-[#888888]">
+            © 2026 NeonTap. All rights reserved.
           </p>
         </div>
       </div>

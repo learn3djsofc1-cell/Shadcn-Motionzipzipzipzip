@@ -206,8 +206,8 @@ export default function SignupPage() {
             transition={{ duration: 0.8 }}
           >
             <Link href="/" className="inline-flex items-center gap-3 mb-8">
-              <img src={swyftpayLogo} alt="SwyftPay" className="w-12 h-12" />
-              <span className="text-2xl font-bold text-[#DFDFD6]">SwyftPay</span>
+              <img src={swyftpayLogo} alt="NeonTap" className="w-12 h-12" />
+              <span className="text-2xl font-bold text-[#DFDFD6]">NeonTap</span>
             </Link>
 
             <h1 className="text-4xl xl:text-5xl font-bold text-[#DFDFD6] mb-6 leading-tight">
@@ -252,8 +252,8 @@ export default function SignupPage() {
           {/* Mobile Logo */}
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6" data-testid="link-logo">
-              <img src={swyftpayLogo} alt="SwyftPay" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#DFDFD6]">SwyftPay</span>
+              <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#DFDFD6]">NeonTap</span>
             </Link>
           </div>
 
