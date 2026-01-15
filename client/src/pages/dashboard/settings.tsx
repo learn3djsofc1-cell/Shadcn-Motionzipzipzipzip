@@ -108,18 +108,18 @@ export default function SettingsPage() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D7FE51]/10 border border-[#D7FE51]/20 mb-3"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#CFF6FF]/10 border border-[#CFF6FF]/20 mb-3"
         >
-          <Lock className="w-3.5 h-3.5 text-[#D7FE51]" />
-          <span className="text-xs text-[#D7FE51] font-medium">Privacy Settings</span>
+          <Lock className="w-3.5 h-3.5 text-[#CFF6FF]" />
+          <span className="text-xs text-[#CFF6FF] font-medium">Privacy Settings</span>
         </motion.div>
-        <h1 className="text-3xl font-bold text-white">Settings</h1>
-        <p className="text-white/50 mt-1">Manage your account and preferences</p>
+        <h1 className="text-3xl font-bold text-[#E9FBFF]">Settings</h1>
+        <p className="text-[#E9FBFF]/50 mt-1">Manage your account and preferences</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-1">
-          <Card className="border border-white/10 bg-[#111] rounded-2xl sticky top-6">
+          <Card className="border border-white/10 bg-[#0F2A44] rounded-2xl sticky top-6">
             <CardContent className="p-2">
               {navItems.map((item) => (
                 <motion.button
@@ -128,18 +128,18 @@ export default function SettingsPage() {
                   onClick={() => setActiveSection(item.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all ${
                     activeSection === item.id
-                      ? "bg-[#D7FE51] text-black"
-                      : "text-white/70 hover:bg-white/5"
+                      ? "bg-[#CFF6FF] text-black"
+                      : "text-[#E9FBFF]/70 hover:bg-white/5"
                   }`}
                 >
                   <item.icon className="w-5 h-5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate">{item.label}</p>
-                    <p className={`text-xs truncate ${activeSection === item.id ? "text-black/60" : "text-white/40"}`}>
+                    <p className={`text-xs truncate ${activeSection === item.id ? "text-black/60" : "text-[#E9FBFF]/40"}`}>
                       {item.desc}
                     </p>
                   </div>
-                  <ChevronRight className={`w-4 h-4 flex-shrink-0 ${activeSection === item.id ? "text-black/60" : "text-white/30"}`} />
+                  <ChevronRight className={`w-4 h-4 flex-shrink-0 ${activeSection === item.id ? "text-black/60" : "text-[#E9FBFF]/30"}`} />
                 </motion.button>
               ))}
             </CardContent>
@@ -156,61 +156,61 @@ export default function SettingsPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <Card className="border border-white/10 bg-[#0F2A44] rounded-2xl">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-white mb-6">Profile Information</h3>
+                    <h3 className="text-xl font-bold text-[#E9FBFF] mb-6">Profile Information</h3>
                     
                     <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
                       <div className="relative">
-                        <Avatar className="w-24 h-24 border-2 border-[#D7FE51]/30">
-                          <AvatarFallback className="bg-gradient-to-br from-[#D7FE51] to-[#a5c93f] text-black text-3xl">
+                        <Avatar className="w-24 h-24 border-2 border-[#CFF6FF]/30">
+                          <AvatarFallback className="bg-gradient-to-br from-[#CFF6FF] to-[#a5c93f] text-black text-3xl">
                             <KeyRound className="w-10 h-10" />
                           </AvatarFallback>
                         </Avatar>
-                        <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#D7FE51] flex items-center justify-center">
+                        <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#CFF6FF] flex items-center justify-center">
                           <CheckCircle2 className="w-4 h-4 text-black" />
                         </div>
                       </div>
                       <div className="flex-1 space-y-4">
                         <div>
-                          <p className="text-white/50 text-sm mb-2">Your ZK ID</p>
+                          <p className="text-[#E9FBFF]/50 text-sm mb-2">Your ZK ID</p>
                           <div className="flex items-center gap-2">
-                            <div className="flex-1 font-mono text-sm text-[#D7FE51] bg-black/50 px-4 py-3 rounded-xl break-all">
+                            <div className="flex-1 font-mono text-sm text-[#CFF6FF] bg-[#0B1630]/50 px-4 py-3 rounded-xl break-all">
                               {showZkId ? (user?.zkId || "Not logged in") : "••••••••••••••••••••••••••••••••"}
                             </div>
                             <button
                               onClick={() => setShowZkId(!showZkId)}
                               className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
                             >
-                              {showZkId ? <EyeOff className="w-4 h-4 text-white/50" /> : <Eye className="w-4 h-4 text-white/50" />}
+                              {showZkId ? <EyeOff className="w-4 h-4 text-[#E9FBFF]/50" /> : <Eye className="w-4 h-4 text-[#E9FBFF]/50" />}
                             </button>
                           </div>
-                          <p className="text-xs text-white/40 mt-2">Your unique privacy-preserving identifier</p>
+                          <p className="text-xs text-[#E9FBFF]/40 mt-2">Your unique privacy-preserving identifier</p>
                         </div>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                       <div className="space-y-2">
-                        <Label className="text-white/70">Display Name</Label>
+                        <Label className="text-[#E9FBFF]/70">Display Name</Label>
                         <Input 
                           placeholder="Enter display name" 
-                          className="h-12 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30" 
+                          className="h-12 rounded-xl bg-[#0B1630]/50 border-white/10 text-[#E9FBFF] placeholder:text-[#E9FBFF]/30" 
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-white/70">Email (optional)</Label>
+                        <Label className="text-[#E9FBFF]/70">Email (optional)</Label>
                         <Input 
                           type="email" 
                           placeholder="For notifications only" 
-                          className="h-12 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30" 
+                          className="h-12 rounded-xl bg-[#0B1630]/50 border-white/10 text-[#E9FBFF] placeholder:text-[#E9FBFF]/30" 
                         />
                       </div>
                     </div>
 
                     <Button 
                       onClick={handleSaveProfile}
-                      className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-11 px-6 font-semibold"
+                      className="bg-[#CFF6FF] hover:bg-[#CFF6FF]/90 text-black rounded-xl h-11 px-6 font-semibold"
                     >
                       Save Changes
                     </Button>
@@ -227,30 +227,30 @@ export default function SettingsPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <Card className="border border-white/10 bg-[#0F2A44] rounded-2xl">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-white mb-6">Security Center</h3>
+                    <h3 className="text-xl font-bold text-[#E9FBFF] mb-6">Security Center</h3>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                       <motion.div
                         whileHover={{ scale: 1.02 }}
                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer ${
                           twoFactorEnabled 
-                            ? "border-[#D7FE51] bg-[#D7FE51]/5" 
+                            ? "border-[#CFF6FF] bg-[#CFF6FF]/5" 
                             : "border-white/10 bg-white/5 hover:border-white/20"
                         }`}
                         onClick={handleEnable2FA}
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                            twoFactorEnabled ? "bg-[#D7FE51]/20" : "bg-white/10"
+                            twoFactorEnabled ? "bg-[#CFF6FF]/20" : "bg-white/10"
                           }`}>
-                            <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D7FE51]" : "text-white/50"}`} />
+                            <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#CFF6FF]" : "text-[#E9FBFF]/50"}`} />
                           </div>
                           <Switch checked={twoFactorEnabled} />
                         </div>
-                        <h4 className="font-semibold text-white mb-1">Two-Factor Auth</h4>
-                        <p className="text-sm text-white/50">
+                        <h4 className="font-semibold text-[#E9FBFF] mb-1">Two-Factor Auth</h4>
+                        <p className="text-sm text-[#E9FBFF]/50">
                           {twoFactorEnabled ? "Active protection" : "Add extra security"}
                         </p>
                       </motion.div>
@@ -261,48 +261,48 @@ export default function SettingsPage() {
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-                            <Fingerprint className="w-6 h-6 text-white/50" />
+                            <Fingerprint className="w-6 h-6 text-[#E9FBFF]/50" />
                           </div>
-                          <Badge className="bg-white/10 text-white/50">Coming</Badge>
+                          <Badge className="bg-white/10 text-[#E9FBFF]/50">Coming</Badge>
                         </div>
-                        <h4 className="font-semibold text-white mb-1">Biometric Login</h4>
-                        <p className="text-sm text-white/50">Face ID / Touch ID</p>
+                        <h4 className="font-semibold text-[#E9FBFF] mb-1">Biometric Login</h4>
+                        <p className="text-sm text-[#E9FBFF]/50">Face ID / Touch ID</p>
                       </motion.div>
                     </div>
 
                     <div className="p-4 rounded-xl bg-white/5 flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
-                          <Globe className="w-5 h-5 text-[#D7FE51]" />
+                        <div className="w-10 h-10 rounded-xl bg-[#CFF6FF]/10 flex items-center justify-center">
+                          <Globe className="w-5 h-5 text-[#CFF6FF]" />
                         </div>
                         <div>
-                          <p className="font-medium text-white">Current Device</p>
-                          <p className="text-sm text-white/40">Browser session</p>
+                          <p className="font-medium text-[#E9FBFF]">Current Device</p>
+                          <p className="text-sm text-[#E9FBFF]/40">Browser session</p>
                         </div>
                       </div>
-                      <Badge className="bg-[#D7FE51]/10 text-[#D7FE51] border border-[#D7FE51]/20">Active</Badge>
+                      <Badge className="bg-[#CFF6FF]/10 text-[#CFF6FF] border border-[#CFF6FF]/20">Active</Badge>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <Card className="border border-white/10 bg-[#0F2A44] rounded-2xl">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-white mb-6">Change Password</h3>
+                    <h3 className="text-xl font-bold text-[#E9FBFF] mb-6">Change Password</h3>
                     
                     <div className="space-y-4 max-w-md">
                       <div className="space-y-2">
-                        <Label className="text-white/70">Current Password</Label>
-                        <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
+                        <Label className="text-[#E9FBFF]/70">Current Password</Label>
+                        <Input type="password" className="h-12 rounded-xl bg-[#0B1630]/50 border-white/10 text-[#E9FBFF]" />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-white/70">New Password</Label>
-                        <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
+                        <Label className="text-[#E9FBFF]/70">New Password</Label>
+                        <Input type="password" className="h-12 rounded-xl bg-[#0B1630]/50 border-white/10 text-[#E9FBFF]" />
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-white/70">Confirm Password</Label>
-                        <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
+                        <Label className="text-[#E9FBFF]/70">Confirm Password</Label>
+                        <Input type="password" className="h-12 rounded-xl bg-[#0B1630]/50 border-white/10 text-[#E9FBFF]" />
                       </div>
-                      <Button variant="outline" className="rounded-xl border-white/10 text-white hover:bg-[#D7FE51]/10 hover:text-[#D7FE51] hover:border-[#D7FE51]/30">
+                      <Button variant="outline" className="rounded-xl border-white/10 text-[#E9FBFF] hover:bg-[#CFF6FF]/10 hover:text-[#CFF6FF] hover:border-[#CFF6FF]/30">
                         Update Password
                       </Button>
                     </div>
@@ -319,28 +319,28 @@ export default function SettingsPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <Card className="border border-white/10 bg-[#0F2A44] rounded-2xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-6">
                       <div>
-                        <h3 className="text-xl font-bold text-white">Verification Ladder</h3>
-                        <p className="text-white/50 text-sm">Unlock higher spending limits</p>
+                        <h3 className="text-xl font-bold text-[#E9FBFF]">Verification Ladder</h3>
+                        <p className="text-[#E9FBFF]/50 text-sm">Unlock higher spending limits</p>
                       </div>
-                      <Badge className="bg-[#D7FE51] text-black font-semibold px-3 py-1">
+                      <Badge className="bg-[#CFF6FF] text-black font-semibold px-3 py-1">
                         {currentLevel?.name} Tier
                       </Badge>
                     </div>
 
                     <div className="mb-8">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-white/50 text-sm">Progress</span>
-                        <span className="text-[#D7FE51] font-medium">{completedSteps}/{verificationLevels.length}</span>
+                        <span className="text-[#E9FBFF]/50 text-sm">Progress</span>
+                        <span className="text-[#CFF6FF] font-medium">{completedSteps}/{verificationLevels.length}</span>
                       </div>
                       <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${(completedSteps / verificationLevels.length) * 100}%` }}
-                          className="h-full bg-gradient-to-r from-[#D7FE51] to-[#a5c93f] rounded-full"
+                          className="h-full bg-gradient-to-r from-[#CFF6FF] to-[#a5c93f] rounded-full"
                         />
                       </div>
                     </div>
@@ -356,38 +356,38 @@ export default function SettingsPage() {
                             transition={{ delay: index * 0.1 }}
                             className={`relative pl-14 p-5 rounded-2xl transition-all ${
                               level.current 
-                                ? "bg-[#D7FE51]/5 border-2 border-[#D7FE51]" 
+                                ? "bg-[#CFF6FF]/5 border-2 border-[#CFF6FF]" 
                                 : level.completed 
-                                ? "bg-[#D7FE51]/5 border border-[#D7FE51]/30"
+                                ? "bg-[#CFF6FF]/5 border border-[#CFF6FF]/30"
                                 : "bg-white/5 border border-white/10"
                             }`}
                           >
                             <div className={`absolute left-4 top-6 w-5 h-5 rounded-full flex items-center justify-center ${
-                              level.completed ? "bg-[#D7FE51]" : "bg-white/20"
+                              level.completed ? "bg-[#CFF6FF]" : "bg-white/20"
                             }`}>
                               {level.completed ? (
                                 <CheckCircle2 className="w-3 h-3 text-black" />
                               ) : (
-                                <span className="text-xs text-white/50">{index + 1}</span>
+                                <span className="text-xs text-[#E9FBFF]/50">{index + 1}</span>
                               )}
                             </div>
 
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                               <div>
                                 <div className="flex items-center gap-2 mb-1">
-                                  <h4 className="font-bold text-white">{level.name}</h4>
-                                  {level.current && <Badge className="bg-[#D7FE51] text-black text-xs">Current</Badge>}
+                                  <h4 className="font-bold text-[#E9FBFF]">{level.name}</h4>
+                                  {level.current && <Badge className="bg-[#CFF6FF] text-black text-xs">Current</Badge>}
                                 </div>
-                                <p className="text-sm text-white/50 mb-2">{level.description}</p>
-                                <p className="text-[#D7FE51] font-semibold">{level.limit}</p>
+                                <p className="text-sm text-[#E9FBFF]/50 mb-2">{level.description}</p>
+                                <p className="text-[#CFF6FF] font-semibold">{level.limit}</p>
                                 <div className="mt-3 flex flex-wrap gap-2">
                                   {level.requirements.map((req, i) => (
                                     <span
                                       key={i}
                                       className={`text-xs px-2.5 py-1 rounded-lg ${
                                         level.completed 
-                                          ? "bg-[#D7FE51]/20 text-[#D7FE51]" 
-                                          : "bg-white/10 text-white/50"
+                                          ? "bg-[#CFF6FF]/20 text-[#CFF6FF]" 
+                                          : "bg-white/10 text-[#E9FBFF]/50"
                                       }`}
                                     >
                                       {level.completed && <CheckCircle2 className="w-3 h-3 inline mr-1" />}
@@ -398,7 +398,7 @@ export default function SettingsPage() {
                               </div>
                               {!level.completed && (
                                 <Button 
-                                  className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl font-semibold"
+                                  className="bg-[#CFF6FF] hover:bg-[#CFF6FF]/90 text-black rounded-xl font-semibold"
                                 >
                                   Upgrade
                                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -412,15 +412,15 @@ export default function SettingsPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border border-[#D7FE51]/20 bg-[#D7FE51]/5 rounded-2xl">
+                <Card className="border border-[#CFF6FF]/20 bg-[#CFF6FF]/5 rounded-2xl">
                   <CardContent className="p-5">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#D7FE51] flex items-center justify-center flex-shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#CFF6FF] flex items-center justify-center flex-shrink-0">
                         <Shield className="w-6 h-6 text-black" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-[#D7FE51] mb-1">Zero-Knowledge Verification</h3>
-                        <p className="text-sm text-white/50">
+                        <h3 className="font-bold text-[#CFF6FF] mb-1">Zero-Knowledge Verification</h3>
+                        <p className="text-sm text-[#E9FBFF]/50">
                           We use selective disclosure - you prove what's needed without revealing full documents. Your privacy is protected at every step.
                         </p>
                       </div>
@@ -438,9 +438,9 @@ export default function SettingsPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <Card className="border border-white/10 bg-[#111] rounded-2xl">
+                <Card className="border border-white/10 bg-[#0F2A44] rounded-2xl">
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-white mb-6">Notification Preferences</h3>
+                    <h3 className="text-xl font-bold text-[#E9FBFF] mb-6">Notification Preferences</h3>
                     
                     <div className="space-y-2">
                       {[
@@ -459,13 +459,13 @@ export default function SettingsPage() {
                         >
                           <div className="flex items-center gap-4">
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                              item.state ? "bg-[#D7FE51]/10" : "bg-white/5"
+                              item.state ? "bg-[#CFF6FF]/10" : "bg-white/5"
                             }`}>
-                              <item.icon className={`w-5 h-5 ${item.state ? "text-[#D7FE51]" : "text-white/40"}`} />
+                              <item.icon className={`w-5 h-5 ${item.state ? "text-[#CFF6FF]" : "text-[#E9FBFF]/40"}`} />
                             </div>
                             <div>
-                              <p className="font-medium text-white">{item.label}</p>
-                              <p className="text-sm text-white/40">{item.desc}</p>
+                              <p className="font-medium text-[#E9FBFF]">{item.label}</p>
+                              <p className="text-sm text-[#E9FBFF]/40">{item.desc}</p>
                             </div>
                           </div>
                           <Switch checked={item.state} onCheckedChange={item.setter} />

@@ -107,10 +107,10 @@ function Card3D({
           isFrozen 
             ? "bg-gradient-to-br from-zinc-700 via-zinc-800 to-zinc-900"
             : "bg-gradient-to-br from-[#111] via-[#0a0a0a] to-black"
-        } border ${isFrozen ? "border-zinc-600" : "border-[#D7FE51]/30"} shadow-2xl`}>
+        } border ${isFrozen ? "border-zinc-600" : "border-[#CFF6FF]/30"} shadow-2xl`}>
           <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#D7FE51]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#D7FE51]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#CFF6FF]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#CFF6FF]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
           </div>
           
           <div className="relative z-10 h-full flex flex-col justify-between">
@@ -123,14 +123,14 @@ function Card3D({
                       animate={{ scale: 1, rotate: 0 }}
                       exit={{ scale: 0, rotate: 180 }}
                     >
-                      <Badge className="bg-black/50 text-[#D7FE51] backdrop-blur-sm border border-[#D7FE51]/30">
+                      <Badge className="bg-[#0B1630]/50 text-[#CFF6FF] backdrop-blur-sm border border-[#CFF6FF]/30">
                         <Snowflake className="w-3 h-3 mr-1 animate-pulse" />
                         Frozen
                       </Badge>
                     </motion.div>
                   )}
                 </AnimatePresence>
-                <div className="flex items-center gap-2 text-xs text-white/40">
+                <div className="flex items-center gap-2 text-xs text-[#E9FBFF]/40">
                   <Wallet className="w-4 h-4" />
                   <span>{card.walletCurrency}</span>
                 </div>
@@ -141,15 +141,15 @@ function Card3D({
                   <div className="w-8 h-8 rounded-full bg-[#F79E1B] -ml-3 mix-blend-multiply" />
                 </div>
               ) : (
-                <SiVisa className="w-16 h-10 text-white" />
+                <SiVisa className="w-16 h-10 text-[#E9FBFF]" />
               )}
             </div>
 
             <div className="space-y-4">
               <div>
-                <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Card Number</p>
+                <p className="text-[#E9FBFF]/40 text-xs mb-1 uppercase tracking-wider">Card Number</p>
                 <div className="flex items-center gap-3">
-                  <p className="font-mono text-white text-lg tracking-[0.25em]">
+                  <p className="font-mono text-[#E9FBFF] text-lg tracking-[0.25em]">
                     {showDetails 
                       ? card.fullNumber.replace(/(.{4})/g, "$1 ").trim() 
                       : `•••• •••• •••• ${card.last4}`
@@ -159,10 +159,10 @@ function Card3D({
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
-                      className="w-7 h-7 rounded-full bg-[#D7FE51]/10 flex items-center justify-center hover:bg-[#D7FE51]/20 transition-colors"
+                      className="w-7 h-7 rounded-full bg-[#CFF6FF]/10 flex items-center justify-center hover:bg-[#CFF6FF]/20 transition-colors"
                       onClick={(e) => { e.stopPropagation(); onCopy(card.fullNumber, "Card number"); }}
                     >
-                      <Copy className="w-3.5 h-3.5 text-[#D7FE51]" />
+                      <Copy className="w-3.5 h-3.5 text-[#CFF6FF]" />
                     </motion.button>
                   )}
                 </div>
@@ -170,30 +170,30 @@ function Card3D({
 
               <div className="flex gap-10">
                 <div>
-                  <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Expiry</p>
-                  <p className="font-mono text-white">{card.expiry}</p>
+                  <p className="text-[#E9FBFF]/40 text-xs mb-1 uppercase tracking-wider">Expiry</p>
+                  <p className="font-mono text-[#E9FBFF]">{card.expiry}</p>
                 </div>
                 <div>
-                  <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">CVV</p>
+                  <p className="text-[#E9FBFF]/40 text-xs mb-1 uppercase tracking-wider">CVV</p>
                   <div className="flex items-center gap-2">
-                    <p className="font-mono text-white">
+                    <p className="font-mono text-[#E9FBFF]">
                       {showDetails ? card.cvv : "•••"}
                     </p>
                     {showDetails && (
                       <motion.button
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        className="w-6 h-6 rounded-full bg-[#D7FE51]/10 flex items-center justify-center"
+                        className="w-6 h-6 rounded-full bg-[#CFF6FF]/10 flex items-center justify-center"
                         onClick={(e) => { e.stopPropagation(); onCopy(card.cvv, "CVV"); }}
                       >
-                        <Copy className="w-3 h-3 text-[#D7FE51]" />
+                        <Copy className="w-3 h-3 text-[#CFF6FF]" />
                       </motion.button>
                     )}
                   </div>
                 </div>
                 <div className="ml-auto text-right">
-                  <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Available</p>
-                  <p className="font-semibold text-[#D7FE51]">
+                  <p className="text-[#E9FBFF]/40 text-xs mb-1 uppercase tracking-wider">Available</p>
+                  <p className="font-semibold text-[#CFF6FF]">
                     {isLoadingBalance ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
@@ -209,17 +209,17 @@ function Card3D({
 
       <div className="mt-5 flex items-center justify-between px-1">
         <div>
-          <p className="font-semibold text-white text-lg">{card.name}</p>
-          <p className="text-sm text-white/50">{isMastercard ? "Mastercard" : "Visa"} • {card.walletCurrency} Wallet</p>
+          <p className="font-semibold text-[#E9FBFF] text-lg">{card.name}</p>
+          <p className="text-sm text-[#E9FBFF]/50">{isMastercard ? "Mastercard" : "Visa"} • {card.walletCurrency} Wallet</p>
         </div>
         <div className="flex gap-2">
           <motion.button 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onToggleDetails}
-            className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#D7FE51]/10 hover:border-[#D7FE51]/30 transition-all"
+            className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#CFF6FF]/10 hover:border-[#CFF6FF]/30 transition-all"
           >
-            {showDetails ? <EyeOff className="w-4 h-4 text-white/70" /> : <Eye className="w-4 h-4 text-white/70" />}
+            {showDetails ? <EyeOff className="w-4 h-4 text-[#E9FBFF]/70" /> : <Eye className="w-4 h-4 text-[#E9FBFF]/70" />}
           </motion.button>
           <motion.button 
             whileHover={{ scale: 1.05 }}
@@ -228,14 +228,14 @@ function Card3D({
             disabled={isUpdating}
             className={`h-10 w-10 rounded-xl flex items-center justify-center transition-all ${
               isFrozen 
-                ? "bg-[#D7FE51] text-black" 
-                : "bg-white/5 border border-white/10 hover:bg-[#D7FE51]/10 hover:border-[#D7FE51]/30"
+                ? "bg-[#CFF6FF] text-black" 
+                : "bg-white/5 border border-white/10 hover:bg-[#CFF6FF]/10 hover:border-[#CFF6FF]/30"
             }`}
           >
             {isUpdating ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Snowflake className={`w-4 h-4 ${isFrozen ? "text-black" : "text-white/70"}`} />
+              <Snowflake className={`w-4 h-4 ${isFrozen ? "text-black" : "text-[#E9FBFF]/70"}`} />
             )}
           </motion.button>
           <motion.button 
@@ -245,7 +245,7 @@ function Card3D({
             disabled={isUpdating}
             className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-red-500/10 hover:border-red-500/30 transition-all"
           >
-            <Trash2 className="w-4 h-4 text-white/70 hover:text-red-400" />
+            <Trash2 className="w-4 h-4 text-[#E9FBFF]/70 hover:text-red-400" />
           </motion.button>
         </div>
       </div>
@@ -305,13 +305,13 @@ function CreateCardWizard({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={handleClose}
     >
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-[#0B1630]/80 backdrop-blur-sm" />
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative bg-[#111] border border-white/10 rounded-3xl p-6 w-full max-w-md shadow-2xl"
+        className="relative bg-[#0F2A44] border border-white/10 rounded-3xl p-6 w-full max-w-md shadow-2xl"
       >
         <div className="flex items-center justify-between mb-6 gap-4 pr-10">
           <div className="flex items-center gap-2 flex-shrink-0">
@@ -319,12 +319,12 @@ function CreateCardWizard({
               <div
                 key={s}
                 className={`h-1.5 rounded-full transition-all ${
-                  s === step ? "w-8 bg-[#D7FE51]" : s < step ? "w-4 bg-[#D7FE51]/50" : "w-4 bg-white/20"
+                  s === step ? "w-8 bg-[#CFF6FF]" : s < step ? "w-4 bg-[#CFF6FF]/50" : "w-4 bg-white/20"
                 }`}
               />
             ))}
           </div>
-          <span className="text-white/40 text-sm whitespace-nowrap flex-shrink-0">Step {step}/3</span>
+          <span className="text-[#E9FBFF]/40 text-sm whitespace-nowrap flex-shrink-0">Step {step}/3</span>
         </div>
 
         <AnimatePresence mode="wait">
@@ -337,8 +337,8 @@ function CreateCardWizard({
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-white mb-2">Choose Card Type</h2>
-                <p className="text-white/50">Select which crypto wallet to link</p>
+                <h2 className="text-2xl font-bold text-[#E9FBFF] mb-2">Choose Card Type</h2>
+                <p className="text-[#E9FBFF]/50">Select which crypto wallet to link</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -354,26 +354,26 @@ function CreateCardWizard({
                     onClick={() => setCardType(type)}
                     className={`relative p-5 rounded-2xl border-2 transition-all text-left ${
                       cardType === type && !disabled
-                        ? "border-[#D7FE51] bg-[#D7FE51]/5"
+                        ? "border-[#CFF6FF] bg-[#CFF6FF]/5"
                         : disabled
                         ? "border-white/5 bg-white/5 opacity-40 cursor-not-allowed"
                         : "border-white/10 bg-white/5 hover:border-white/20"
                     }`}
                   >
-                    <Icon className={`w-12 h-8 mb-3 ${type === "visa" ? "text-white" : ""}`} />
-                    <p className="font-semibold text-white">{label}</p>
-                    <p className="text-sm text-white/50">{wallet} Wallet</p>
+                    <Icon className={`w-12 h-8 mb-3 ${type === "visa" ? "text-[#E9FBFF]" : ""}`} />
+                    <p className="font-semibold text-[#E9FBFF]">{label}</p>
+                    <p className="text-sm text-[#E9FBFF]/50">{wallet} Wallet</p>
                     {cardType === type && !disabled && (
                       <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         className="absolute top-3 right-3"
                       >
-                        <CheckCircle2 className="w-5 h-5 text-[#D7FE51]" />
+                        <CheckCircle2 className="w-5 h-5 text-[#CFF6FF]" />
                       </motion.div>
                     )}
                     {disabled && (
-                      <Badge className="absolute top-3 right-3 bg-white/10 text-white/50 text-xs">Already Created</Badge>
+                      <Badge className="absolute top-3 right-3 bg-white/10 text-[#E9FBFF]/50 text-xs">Already Created</Badge>
                     )}
                   </motion.button>
                 ))}
@@ -390,8 +390,8 @@ function CreateCardWizard({
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-white mb-2">Name Your Card</h2>
-                <p className="text-white/50">Give it a memorable name</p>
+                <h2 className="text-2xl font-bold text-[#E9FBFF] mb-2">Name Your Card</h2>
+                <p className="text-[#E9FBFF]/50">Give it a memorable name</p>
               </div>
 
               <div className="space-y-3">
@@ -399,7 +399,7 @@ function CreateCardWizard({
                   placeholder="e.g., Shopping, Travel, Subscriptions"
                   value={cardName}
                   onChange={(e) => setCardName(e.target.value)}
-                  className="h-14 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30 text-lg"
+                  className="h-14 rounded-xl bg-[#0B1630]/50 border-white/10 text-[#E9FBFF] placeholder:text-[#E9FBFF]/30 text-lg"
                   autoFocus
                 />
                 <div className="flex flex-wrap gap-2">
@@ -407,7 +407,7 @@ function CreateCardWizard({
                     <button
                       key={suggestion}
                       onClick={() => setCardName(suggestion)}
-                      className="px-3 py-1.5 rounded-lg bg-white/5 text-white/60 text-sm hover:bg-[#D7FE51]/10 hover:text-[#D7FE51] transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-white/5 text-[#E9FBFF]/60 text-sm hover:bg-[#CFF6FF]/10 hover:text-[#CFF6FF] transition-colors"
                     >
                       {suggestion}
                     </button>
@@ -426,37 +426,37 @@ function CreateCardWizard({
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-white mb-2">Confirm Details</h2>
-                <p className="text-white/50">Review before creating</p>
+                <h2 className="text-2xl font-bold text-[#E9FBFF] mb-2">Confirm Details</h2>
+                <p className="text-[#E9FBFF]/50">Review before creating</p>
               </div>
 
-              <div className="bg-black/50 rounded-2xl p-5 space-y-4">
+              <div className="bg-[#0B1630]/50 rounded-2xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-white/50">Card Type</span>
+                  <span className="text-[#E9FBFF]/50">Card Type</span>
                   <div className="flex items-center gap-2">
                     {cardType === "mastercard" ? (
                       <SiMastercard className="w-8 h-5" />
                     ) : (
-                      <SiVisa className="w-10 h-6 text-white" />
+                      <SiVisa className="w-10 h-6 text-[#E9FBFF]" />
                     )}
-                    <span className="text-white font-medium capitalize">{cardType}</span>
+                    <span className="text-[#E9FBFF] font-medium capitalize">{cardType}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-white/50">Card Name</span>
-                  <span className="text-white font-medium">{cardName}</span>
+                  <span className="text-[#E9FBFF]/50">Card Name</span>
+                  <span className="text-[#E9FBFF] font-medium">{cardName}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-white/50">Linked Wallet</span>
-                  <span className="text-[#D7FE51] font-medium">{cardType === "visa" ? "SOL" : "ETH"}</span>
+                  <span className="text-[#E9FBFF]/50">Linked Wallet</span>
+                  <span className="text-[#CFF6FF] font-medium">{cardType === "visa" ? "SOL" : "ETH"}</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-4 bg-[#D7FE51]/5 border border-[#D7FE51]/20 rounded-xl">
-                <Shield className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 bg-[#CFF6FF]/5 border border-[#CFF6FF]/20 rounded-xl">
+                <Shield className="w-5 h-5 text-[#CFF6FF] flex-shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="text-[#D7FE51] font-medium">Privacy Protected</p>
-                  <p className="text-white/50">Your card details are encrypted and only visible to you.</p>
+                  <p className="text-[#CFF6FF] font-medium">Privacy Protected</p>
+                  <p className="text-[#E9FBFF]/50">Your card details are encrypted and only visible to you.</p>
                 </div>
               </div>
             </motion.div>
@@ -468,7 +468,7 @@ function CreateCardWizard({
             <Button
               variant="ghost"
               onClick={() => setStep(step - 1)}
-              className="flex-1 h-12 rounded-xl text-white/70 hover:text-white hover:bg-white/5"
+              className="flex-1 h-12 rounded-xl text-[#E9FBFF]/70 hover:text-[#E9FBFF] hover:bg-white/5"
             >
               <ChevronLeft className="w-4 h-4 mr-2" />
               Back
@@ -477,7 +477,7 @@ function CreateCardWizard({
           <Button
             onClick={handleNext}
             disabled={isPending}
-            className={`${step === 1 ? "w-full" : "flex-1"} h-12 rounded-xl bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold`}
+            className={`${step === 1 ? "w-full" : "flex-1"} h-12 rounded-xl bg-[#CFF6FF] hover:bg-[#CFF6FF]/90 text-black font-semibold`}
           >
             {isPending ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -497,7 +497,7 @@ function CreateCardWizard({
 
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#E9FBFF]/50 hover:text-[#E9FBFF] hover:bg-white/10 transition-colors"
         >
           ×
         </button>
@@ -618,7 +618,7 @@ export default function CardsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-[#D7FE51]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#CFF6FF]" />
       </div>
     );
   }
@@ -630,19 +630,19 @@ export default function CardsPage() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D7FE51]/10 border border-[#D7FE51]/20 mb-3"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#CFF6FF]/10 border border-[#CFF6FF]/20 mb-3"
           >
-            <Lock className="w-3.5 h-3.5 text-[#D7FE51]" />
-            <span className="text-xs text-[#D7FE51] font-medium">Zero-Knowledge Protected</span>
+            <Lock className="w-3.5 h-3.5 text-[#CFF6FF]" />
+            <span className="text-xs text-[#CFF6FF] font-medium">Zero-Knowledge Protected</span>
           </motion.div>
-          <h1 className="text-3xl font-bold text-white">Virtual Cards</h1>
-          <p className="text-white/50 mt-1">Privacy-first payment cards linked to your crypto</p>
+          <h1 className="text-3xl font-bold text-[#E9FBFF]">Virtual Cards</h1>
+          <p className="text-[#E9FBFF]/50 mt-1">Privacy-first payment cards linked to your crypto</p>
         </div>
         {canCreateMore && (
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
               onClick={() => setCreateDialogOpen(true)}
-              className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-6 font-semibold"
+              className="bg-[#CFF6FF] hover:bg-[#CFF6FF]/90 text-black rounded-xl h-12 px-6 font-semibold"
             >
               <Plus className="w-5 h-5 mr-2" />
               Create Card
@@ -658,7 +658,7 @@ export default function CardsPage() {
       >
         {[
           { label: "Total Cards", value: cards.length, icon: CreditCard, max: "/2" },
-          { label: "Active", value: cards.filter(c => c.status === "active").length, icon: Zap, color: "#D7FE51" },
+          { label: "Active", value: cards.filter(c => c.status === "active").length, icon: Zap, color: "#CFF6FF" },
           { label: "Frozen", value: cards.filter(c => c.status === "frozen").length, icon: Snowflake, color: "#60A5FA" },
           { label: "Visa/MC", value: `${hasVisa ? 1 : 0}/${hasMastercard ? 1 : 0}`, icon: Wallet },
         ].map((stat, i) => (
@@ -667,15 +667,15 @@ export default function CardsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="bg-[#111] border border-white/10 rounded-2xl p-4"
+            className="bg-[#0F2A44] border border-white/10 rounded-2xl p-4"
           >
             <div className="flex items-center gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${stat.color ? `bg-[${stat.color}]/10` : "bg-white/5"}`}>
-                <stat.icon className={`w-5 h-5 ${stat.color ? `text-[${stat.color}]` : "text-white/50"}`} style={stat.color ? { color: stat.color } : {}} />
+                <stat.icon className={`w-5 h-5 ${stat.color ? `text-[${stat.color}]` : "text-[#E9FBFF]/50"}`} style={stat.color ? { color: stat.color } : {}} />
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">{stat.value}{stat.max || ""}</p>
-                <p className="text-xs text-white/40">{stat.label}</p>
+                <p className="text-2xl font-bold text-[#E9FBFF]">{stat.value}{stat.max || ""}</p>
+                <p className="text-xs text-[#E9FBFF]/40">{stat.label}</p>
               </div>
             </div>
           </motion.div>
@@ -686,20 +686,20 @@ export default function CardsPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-[#111] border border-white/10 rounded-3xl p-12"
+          className="bg-[#0F2A44] border border-white/10 rounded-3xl p-12"
         >
           <div className="flex flex-col items-center justify-center text-center max-w-md mx-auto">
-            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D7FE51]/20 to-[#D7FE51]/5 flex items-center justify-center mb-6">
-              <CreditCard className="w-12 h-12 text-[#D7FE51]" />
+            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#CFF6FF]/20 to-[#CFF6FF]/5 flex items-center justify-center mb-6">
+              <CreditCard className="w-12 h-12 text-[#CFF6FF]" />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-3">Your Card Vault is Empty</h3>
-            <p className="text-white/50 mb-8 leading-relaxed">
+            <h3 className="text-2xl font-bold text-[#E9FBFF] mb-3">Your Card Vault is Empty</h3>
+            <p className="text-[#E9FBFF]/50 mb-8 leading-relaxed">
               Create your first privacy-protected virtual card. Spend anywhere cards are accepted while keeping your crypto secure.
             </p>
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button 
                 onClick={() => setCreateDialogOpen(true)}
-                className="bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black rounded-xl h-12 px-8 font-semibold"
+                className="bg-[#CFF6FF] hover:bg-[#CFF6FF]/90 text-black rounded-xl h-12 px-8 font-semibold"
               >
                 <Sparkles className="w-5 h-5 mr-2" />
                 Create Your First Card
@@ -733,13 +733,13 @@ export default function CardsPage() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setCreateDialogOpen(true)}
-              className="aspect-[1.6/1] rounded-3xl border-2 border-dashed border-[#D7FE51]/20 flex flex-col items-center justify-center cursor-pointer hover:border-[#D7FE51]/40 hover:bg-[#D7FE51]/5 transition-all group"
+              className="aspect-[1.6/1] rounded-3xl border-2 border-dashed border-[#CFF6FF]/20 flex flex-col items-center justify-center cursor-pointer hover:border-[#CFF6FF]/40 hover:bg-[#CFF6FF]/5 transition-all group"
             >
-              <div className="w-16 h-16 rounded-2xl bg-[#D7FE51]/10 flex items-center justify-center mb-4 group-hover:bg-[#D7FE51]/20 transition-colors">
-                <Plus className="w-8 h-8 text-[#D7FE51]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#CFF6FF]/10 flex items-center justify-center mb-4 group-hover:bg-[#CFF6FF]/20 transition-colors">
+                <Plus className="w-8 h-8 text-[#CFF6FF]" />
               </div>
-              <p className="font-semibold text-white group-hover:text-[#D7FE51] transition-colors">Add Another Card</p>
-              <p className="text-sm text-white/40 mt-1">
+              <p className="font-semibold text-[#E9FBFF] group-hover:text-[#CFF6FF] transition-colors">Add Another Card</p>
+              <p className="text-sm text-[#E9FBFF]/40 mt-1">
                 {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"} available
               </p>
             </motion.button>

@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import neontapLogo from "@assets/Frame_1171275091_1768299715980.png";
+import ghosttapLogo from "@assets/Frame_1171275091_1768299715980.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -50,22 +50,22 @@ function MobileNav({ onClose }: { onClose: () => void }) {
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 lg:hidden"
     >
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[#0B1630]/80 backdrop-blur-sm" onClick={onClose} />
       <motion.div
         initial={{ x: -300 }}
         animate={{ x: 0 }}
         exit={{ x: -300 }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="absolute left-0 top-0 bottom-0 w-72 bg-[#0a0a0a] border-r border-white/10"
+        className="absolute left-0 top-0 bottom-0 w-72 bg-[#0F2A44] border-r border-white/10"
       >
         <div className="flex flex-col h-full">
           <div className="p-5 border-b border-white/10">
             <div className="flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2">
-                <img src={neontapLogo} alt="NeonTap" className="w-8 h-8" />
-                <span className="font-bold text-[#D7FE51]">NeonTap</span>
+                <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
+                <span className="font-bold text-[#CFF6FF]">GhostTap</span>
               </Link>
-              <Button variant="ghost" size="icon" onClick={onClose} className="text-white/50 hover:text-white">
+              <Button variant="ghost" size="icon" onClick={onClose} className="text-[#E9FBFF]/50 hover:text-[#E9FBFF]">
                 <X className="w-5 h-5" />
               </Button>
             </div>
@@ -82,8 +82,8 @@ function MobileNav({ onClose }: { onClose: () => void }) {
                     whileTap={{ scale: 0.98 }}
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                       isActive 
-                        ? "bg-[#D7FE51] text-black" 
-                        : "text-white/60 hover:bg-white/5 hover:text-white"
+                        ? "bg-[#CFF6FF] text-black" 
+                        : "text-[#E9FBFF]/60 hover:bg-white/5 hover:text-[#E9FBFF]"
                     }`}
                   >
                     <item.icon className={`w-5 h-5 ${isActive ? "text-black" : ""}`} />
@@ -96,17 +96,17 @@ function MobileNav({ onClose }: { onClose: () => void }) {
 
           <div className="p-4 border-t border-white/10">
             <div className="flex items-center gap-3 px-4 py-3 mb-3 rounded-xl bg-white/5">
-              <div className="w-10 h-10 rounded-full bg-[#D7FE51] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-[#CFF6FF] flex items-center justify-center">
                 <KeyRound className="w-5 h-5 text-black" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-[#D7FE51] truncate">{user?.zkId?.slice(0, 12)}...</p>
-                <p className="text-xs text-white/40">Basic Plan</p>
+                <p className="text-sm font-medium text-[#CFF6FF] truncate">{user?.zkId?.slice(0, 12)}...</p>
+                <p className="text-xs text-[#E9FBFF]/40">Basic Plan</p>
               </div>
             </div>
             <Button 
               variant="ghost" 
-              className="w-full justify-start gap-3 text-white/60 hover:text-[#D7FE51] hover:bg-[#D7FE51]/10"
+              className="w-full justify-start gap-3 text-[#E9FBFF]/60 hover:text-[#CFF6FF] hover:bg-[#CFF6FF]/10"
               onClick={() => logout()}
             >
               <LogOut className="w-5 h-5" />
@@ -125,7 +125,7 @@ function BottomNav() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden">
       <div className="mx-4 mb-4 pb-safe">
-        <div className="bg-[#111]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 shadow-2xl safe-area-bottom">
+        <div className="bg-[#0F2A44]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-2 shadow-2xl safe-area-bottom">
           <div className="flex items-center justify-between">
             {menuItems.slice(0, 5).map((item) => {
               const isActive = location === item.url || 
@@ -136,8 +136,8 @@ function BottomNav() {
                     whileTap={{ scale: 0.9 }}
                     className={`flex flex-col items-center gap-1 px-1 py-2 mx-0.5 rounded-xl transition-all ${
                       isActive 
-                        ? "bg-[#D7FE51] text-black" 
-                        : "text-white/40"
+                        ? "bg-[#CFF6FF] text-black" 
+                        : "text-[#E9FBFF]/40"
                     }`}
                   >
                     <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -159,16 +159,16 @@ function DesktopSidebar() {
   const zkIdShort = user?.zkId ? `${user.zkId.slice(0, 10)}...` : "User";
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 min-h-screen bg-[#0a0a0a] border-r border-white/10">
+    <aside className="hidden lg:flex flex-col w-64 min-h-screen bg-[#0F2A44] border-r border-white/10">
       <div className="p-5 border-b border-white/10">
         <Link href="/" className="flex items-center gap-2">
-          <img src={neontapLogo} alt="NeonTap" className="w-8 h-8" />
-          <span className="font-bold text-lg text-[#D7FE51]">NeonTap</span>
+          <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
+          <span className="font-bold text-lg text-[#CFF6FF]">GhostTap</span>
         </Link>
       </div>
 
-      <div className="mx-4 my-4 p-3 rounded-xl bg-[#D7FE51]/5 border border-[#D7FE51]/20">
-        <div className="flex items-center gap-2 text-[#D7FE51]">
+      <div className="mx-4 my-4 p-3 rounded-xl bg-[#CFF6FF]/5 border border-[#CFF6FF]/20">
+        <div className="flex items-center gap-2 text-[#CFF6FF]">
           <Shield className="w-4 h-4" />
           <span className="text-xs font-medium">Privacy Mode Active</span>
         </div>
@@ -185,8 +185,8 @@ function DesktopSidebar() {
                 whileTap={{ scale: 0.98 }}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                   isActive 
-                    ? "bg-[#D7FE51] text-black shadow-lg shadow-[#D7FE51]/20" 
-                    : "text-white/50 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#CFF6FF] text-black shadow-lg shadow-[#CFF6FF]/20" 
+                    : "text-[#E9FBFF]/50 hover:bg-white/5 hover:text-[#E9FBFF]"
                 }`}
               >
                 <item.icon className={`w-5 h-5 ${isActive ? "text-black" : ""}`} />
@@ -194,7 +194,7 @@ function DesktopSidebar() {
                 {isActive && (
                   <motion.div
                     layoutId="activeIndicator"
-                    className="ml-auto w-1.5 h-1.5 rounded-full bg-black"
+                    className="ml-auto w-1.5 h-1.5 rounded-full bg-[#0B1630]"
                   />
                 )}
               </motion.div>
@@ -208,27 +208,27 @@ function DesktopSidebar() {
           <DropdownMenuTrigger asChild>
             <Button 
               variant="ghost" 
-              className="w-full justify-start gap-3 px-3 py-6 hover:bg-white/5 text-white rounded-xl"
+              className="w-full justify-start gap-3 px-3 py-6 hover:bg-white/5 text-[#E9FBFF] rounded-xl"
             >
-              <Avatar className="w-10 h-10 border-2 border-[#D7FE51]">
-                <AvatarFallback className="bg-[#D7FE51] text-black">
+              <Avatar className="w-10 h-10 border-2 border-[#CFF6FF]">
+                <AvatarFallback className="bg-[#CFF6FF] text-black">
                   <KeyRound className="w-5 h-5" />
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 text-left min-w-0">
-                <p className="text-sm font-semibold truncate text-[#D7FE51]">{zkIdShort}</p>
-                <p className="text-xs text-white/40">Basic Plan</p>
+                <p className="text-sm font-semibold truncate text-[#CFF6FF]">{zkIdShort}</p>
+                <p className="text-xs text-[#E9FBFF]/40">Basic Plan</p>
               </div>
-              <ChevronDown className="w-4 h-4 text-white/40 flex-shrink-0" />
+              <ChevronDown className="w-4 h-4 text-[#E9FBFF]/40 flex-shrink-0" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-56 bg-[#111] border-white/10 rounded-xl">
+          <DropdownMenuContent align="start" className="w-56 bg-[#0F2A44] border-white/10 rounded-xl">
             <div className="px-3 py-2">
-              <p className="text-xs text-white/40 mb-1">ZK Identity</p>
-              <p className="font-mono text-[10px] text-[#D7FE51] break-all">{user?.zkId}</p>
+              <p className="text-xs text-[#E9FBFF]/40 mb-1">ZK Identity</p>
+              <p className="font-mono text-[10px] text-[#CFF6FF] break-all">{user?.zkId}</p>
             </div>
             <DropdownMenuSeparator className="bg-white/10" />
-            <DropdownMenuItem asChild className="text-white/60 hover:text-[#D7FE51] focus:bg-white/5 rounded-lg mx-1">
+            <DropdownMenuItem asChild className="text-[#E9FBFF]/60 hover:text-[#CFF6FF] focus:bg-white/5 rounded-lg mx-1">
               <Link href="/dashboard/settings">
                 <Settings className="w-4 h-4 mr-2" />
                 Account Settings
@@ -236,7 +236,7 @@ function DesktopSidebar() {
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-white/10" />
             <DropdownMenuItem 
-              className="text-[#D7FE51] focus:bg-[#D7FE51]/10 rounded-lg mx-1" 
+              className="text-[#CFF6FF] focus:bg-[#CFF6FF]/10 rounded-lg mx-1" 
               onClick={() => logout()}
             >
               <LogOut className="w-4 h-4 mr-2" />
@@ -258,21 +258,21 @@ function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }) {
   );
 
   return (
-    <header className="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-white/5">
+    <header className="sticky top-0 z-30 bg-[#0B1630]/80 backdrop-blur-xl border-b border-white/5">
       <div className="flex items-center justify-between h-16 px-4 md:px-6">
         <div className="flex items-center gap-4">
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={onMenuClick}
-            className="lg:hidden text-white/50 hover:text-white hover:bg-white/5"
+            className="lg:hidden text-[#E9FBFF]/50 hover:text-[#E9FBFF] hover:bg-white/5"
           >
             <Menu className="w-5 h-5" />
           </Button>
           
           <div className="lg:hidden flex items-center gap-2">
-            <img src={neontapLogo} alt="NeonTap" className="w-7 h-7" />
-            <span className="font-bold text-[#D7FE51]">NeonTap</span>
+            <img src={ghosttapLogo} alt="GhostTap" className="w-7 h-7" />
+            <span className="font-bold text-[#CFF6FF]">GhostTap</span>
           </div>
           
           <div className="hidden lg:flex items-center gap-3">
@@ -283,8 +283,8 @@ function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }) {
                 key={currentPage.title}
                 className="flex items-center gap-2"
               >
-                <currentPage.icon className="w-5 h-5 text-[#D7FE51]" />
-                <h1 className="text-lg font-semibold text-white">{currentPage.title}</h1>
+                <currentPage.icon className="w-5 h-5 text-[#CFF6FF]" />
+                <h1 className="text-lg font-semibold text-[#E9FBFF]">{currentPage.title}</h1>
               </motion.div>
             )}
           </div>
@@ -294,10 +294,10 @@ function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }) {
           <Button 
             variant="ghost" 
             size="icon" 
-            className="relative text-white/50 hover:text-white hover:bg-white/5"
+            className="relative text-[#E9FBFF]/50 hover:text-[#E9FBFF] hover:bg-white/5"
           >
             <Bell className="w-5 h-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#D7FE51]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#CFF6FF]" />
           </Button>
         </div>
       </div>
@@ -309,13 +309,13 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-black">
+    <div className="flex min-h-screen bg-[#0B1630]">
       <DesktopSidebar />
       
       <div className="flex-1 flex flex-col min-w-0">
         <DashboardHeader onMenuClick={() => setMobileNavOpen(true)} />
         
-        <main className="flex-1 overflow-auto p-4 md:p-6 pb-24 lg:pb-6 bg-[#050505]">
+        <main className="flex-1 overflow-auto p-4 md:p-6 pb-24 lg:pb-6 bg-[#0B1630]">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
