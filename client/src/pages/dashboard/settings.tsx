@@ -163,7 +163,7 @@ export default function SettingsPage() {
                     <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
                       <div className="relative">
                         <Avatar className="w-24 h-24 border-2 border-[#FF6940]/30">
-                          <AvatarFallback className="bg-gradient-to-br from-[#FF6940] to-[#a5c93f] text-black text-3xl">
+                          <AvatarFallback className="bg-gradient-to-br from-[#FF6940] to-[#E55A30] text-black text-3xl">
                             <KeyRound className="w-10 h-10" />
                           </AvatarFallback>
                         </Avatar>
@@ -340,7 +340,7 @@ export default function SettingsPage() {
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${(completedSteps / verificationLevels.length) * 100}%` }}
-                          className="h-full bg-gradient-to-r from-[#FF6940] to-[#a5c93f] rounded-full"
+                          className="h-full bg-gradient-to-r from-[#FF6940] to-[#E55A30] rounded-full"
                         />
                       </div>
                     </div>

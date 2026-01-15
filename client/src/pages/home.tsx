@@ -523,7 +523,7 @@ function PricingSection() {
                 <Button
                   className={`w-full ${
                     tier.popular
-                      ? "bg-[#FF6940] text-black hover:bg-[#c4eb48]"
+                      ? "bg-[#FF6940] text-black hover:bg-[#E55A30]"
                       : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
                   }`}
                 >
