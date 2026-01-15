@@ -6,6 +6,11 @@ packages = ["unzip"]
 [agent]
 expertMode = true
 
+[userenv]
+
+[userenv.shared]
+WALLET_ENCRYPTION_KEY = "3c63fdc83320503e83a75bd5dc30a658215522614e6ecde1aa3c79c40fc37cbb"
+
 [workflows]
 runButton = "Project"
 
@@ -33,13 +38,3 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[userenv]
-
-[userenv.shared]
-WALLET_ENCRYPTION_KEY = "229da03d3d6e9d005475261f70d46012eb902b18c636d5549eb1b33e5fa6a1fc"
-
-[deployment]
-deploymentTarget = "autoscale"
-build = ["npm", "run", "build"]
-run = ["node", "dist/index.cjs"]
