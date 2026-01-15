@@ -66,8 +66,8 @@ function Navigation() {
       <nav className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5">
-            <img src={swyftpayLogo} alt="NeonTap" className="w-8 h-8" />
-            <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
+            <img src={swyftpayLogo} alt="GhostTap" className="w-8 h-8" />
+            <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
@@ -75,7 +75,7 @@ function Navigation() {
               <a
                 key={item}
                 href={`#${item.toLowerCase().replace(/ /g, "-")}`}
-                className="text-sm text-white/60 hover:text-[#D7FE51] transition-colors"
+                className="text-sm text-white/60 hover:text-[#FF6940] transition-colors"
               >
                 {item}
               </a>
@@ -84,12 +84,12 @@ function Navigation() {
 
           <div className="hidden md:flex items-center gap-3">
             <Link href="/login">
-              <Button variant="ghost" size="sm" className="text-white/80 hover:text-[#D7FE51]">
+              <Button variant="ghost" size="sm" className="text-white/80 hover:text-[#FF6940]">
                 Sign In
               </Button>
             </Link>
             <Link href="/signup">
-              <Button size="sm" className="bg-[#D7FE51] text-black hover:bg-[#D7FE51]/90 font-medium px-5">
+              <Button size="sm" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-medium px-5">
                 Start Free
               </Button>
             </Link>
@@ -116,7 +116,7 @@ function Navigation() {
                 <a
                   key={item}
                   href={`#${item.toLowerCase().replace(/ /g, "-")}`}
-                  className="text-white/70 hover:text-[#D7FE51] py-3 px-4 rounded-xl hover:bg-white/5 transition-all"
+                  className="text-white/70 hover:text-[#FF6940] py-3 px-4 rounded-xl hover:bg-white/5 transition-all"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
@@ -127,7 +127,7 @@ function Navigation() {
                   <Button variant="outline" className="w-full border-white/20 text-white">Sign In</Button>
                 </Link>
                 <Link href="/signup" className="flex-1">
-                  <Button className="w-full bg-[#D7FE51] text-black">Start Free</Button>
+                  <Button className="w-full bg-[#FF6940] text-black">Start Free</Button>
                 </Link>
               </div>
             </div>
@@ -142,8 +142,8 @@ function HeroSection() {
   return (
     <section className="relative min-h-screen bg-black overflow-hidden flex items-center">
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#D7FE51]/20 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#D7FE51]/10 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#FF6940]/20 rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#FF6940]/10 rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20">
@@ -155,10 +155,10 @@ function HeroSection() {
         >
           <motion.div
             variants={fadeIn}
-            className="inline-flex items-center gap-2 bg-[#D7FE51]/10 border border-[#D7FE51]/30 rounded-full px-4 py-2 mb-8"
+            className="inline-flex items-center gap-2 bg-[#FF6940]/10 border border-[#FF6940]/30 rounded-full px-4 py-2 mb-8"
           >
-            <Sparkles className="w-4 h-4 text-[#D7FE51]" />
-            <span className="text-[#D7FE51] text-sm font-medium">Privacy-First Crypto Payments</span>
+            <Sparkles className="w-4 h-4 text-[#FF6940]" />
+            <span className="text-[#FF6940] text-sm font-medium">Privacy-First Crypto Payments</span>
           </motion.div>
 
           <motion.h1
@@ -167,7 +167,7 @@ function HeroSection() {
           >
             Your Crypto,
             <br />
-            <span className="text-[#D7FE51]">Your Rules.</span>
+            <span className="text-[#FF6940]">Your Rules.</span>
           </motion.h1>
 
           <motion.p
@@ -180,7 +180,7 @@ function HeroSection() {
 
           <motion.div variants={fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/signup">
-              <Button size="lg" className="bg-[#D7FE51] text-black hover:bg-[#D7FE51]/90 font-semibold px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#D7FE51]/25">
+              <Button size="lg" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-semibold px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#FF6940]/25">
                 Create Free Account
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -202,7 +202,7 @@ function HeroSection() {
               { value: "100%", label: "Self-Custody" },
             ].map((stat, i) => (
               <div key={i} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-[#D7FE51]">{stat.value}</div>
+                <div className="text-2xl md:text-3xl font-bold text-[#FF6940]">{stat.value}</div>
                 <div className="text-sm text-white/50 mt-1">{stat.label}</div>
               </div>
             ))}
@@ -222,14 +222,14 @@ function HeroSection() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-4 sm:p-6 border border-[#D7FE51]/30 overflow-hidden"
+                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-4 sm:p-6 border border-[#FF6940]/30 overflow-hidden"
               >
                 <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Wallet className="w-4 sm:w-5 h-4 sm:h-5 text-[#D7FE51] flex-shrink-0" />
+                    <Wallet className="w-4 sm:w-5 h-4 sm:h-5 text-[#FF6940] flex-shrink-0" />
                     <span className="text-white/60 text-xs sm:text-sm truncate">SOL Wallet</span>
                   </div>
-                  <div className="text-[10px] sm:text-xs text-[#D7FE51] bg-[#D7FE51]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</div>
+                  <div className="text-[10px] sm:text-xs text-[#FF6940] bg-[#FF6940]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</div>
                 </div>
                 <div className="text-xl sm:text-2xl font-bold text-white mb-1">2.847 SOL</div>
                 <div className="text-xs sm:text-sm text-white/40">≈ $403.21</div>
@@ -242,7 +242,7 @@ function HeroSection() {
               >
                 <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <CreditCard className="w-4 sm:w-5 h-4 sm:h-5 text-[#D7FE51] flex-shrink-0" />
+                    <CreditCard className="w-4 sm:w-5 h-4 sm:h-5 text-[#FF6940] flex-shrink-0" />
                     <span className="text-white/60 text-xs sm:text-sm truncate">Virtual Card</span>
                   </div>
                   <div className="text-[10px] sm:text-xs text-white/40 flex-shrink-0">VISA</div>
@@ -301,12 +301,12 @@ function FeaturesSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 rounded-full px-4 py-2 mb-6">
-            <Layers className="w-4 h-4 text-[#D7FE51]" />
-            <span className="text-[#D7FE51] text-sm font-medium">Built Different</span>
+          <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
+            <Layers className="w-4 h-4 text-[#FF6940]" />
+            <span className="text-[#FF6940] text-sm font-medium">Built Different</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Why NeonTap?
+            Why GhostTap?
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
             We reimagined crypto payments from the ground up. No compromises on privacy or control.
@@ -321,9 +321,9 @@ function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group p-6 bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-2xl border border-white/5 hover:border-[#D7FE51]/30 transition-all duration-300"
+              className="group p-6 bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-2xl border border-white/5 hover:border-[#FF6940]/30 transition-all duration-300"
             >
-              <div className="w-12 h-12 bg-[#D7FE51]/10 rounded-xl flex items-center justify-center text-[#D7FE51] mb-4 group-hover:bg-[#D7FE51] group-hover:text-black transition-all duration-300">
+              <div className="w-12 h-12 bg-[#FF6940]/10 rounded-xl flex items-center justify-center text-[#FF6940] mb-4 group-hover:bg-[#FF6940] group-hover:text-black transition-all duration-300">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
@@ -347,7 +347,7 @@ function HowItWorksSection() {
     {
       step: "02",
       title: "Fund Your Wallet",
-      description: "Send SOL or ETH to your personal NeonTap wallet. You control the keys. We just provide the interface.",
+      description: "Send SOL or ETH to your personal GhostTap wallet. You control the keys. We just provide the interface.",
       icon: <Wallet className="w-8 h-8" />,
     },
     {
@@ -373,9 +373,9 @@ function HowItWorksSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 rounded-full px-4 py-2 mb-6">
-            <Zap className="w-4 h-4 text-[#D7FE51]" />
-            <span className="text-[#D7FE51] text-sm font-medium">Simple Process</span>
+          <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
+            <Zap className="w-4 h-4 text-[#FF6940]" />
+            <span className="text-[#FF6940] text-sm font-medium">Simple Process</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             4 Steps to Freedom
@@ -386,7 +386,7 @@ function HowItWorksSection() {
         </motion.div>
 
         <div className="relative">
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#D7FE51]/20 to-transparent -translate-y-1/2" />
+          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#FF6940]/20 to-transparent -translate-y-1/2" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {steps.map((step, index) => (
@@ -398,10 +398,10 @@ function HowItWorksSection() {
                 transition={{ delay: index * 0.15 }}
                 className="relative"
               >
-                <div className="bg-gradient-to-br from-[#111] to-black rounded-2xl p-6 border border-white/5 hover:border-[#D7FE51]/20 transition-all h-full">
-                  <div className="text-6xl font-bold text-[#D7FE51]/10 absolute top-4 right-4">{step.step}</div>
+                <div className="bg-gradient-to-br from-[#111] to-black rounded-2xl p-6 border border-white/5 hover:border-[#FF6940]/20 transition-all h-full">
+                  <div className="text-6xl font-bold text-[#FF6940]/10 absolute top-4 right-4">{step.step}</div>
                   <div className="relative z-10">
-                    <div className="w-14 h-14 bg-[#D7FE51] rounded-xl flex items-center justify-center text-black mb-4">
+                    <div className="w-14 h-14 bg-[#FF6940] rounded-xl flex items-center justify-center text-black mb-4">
                       {step.icon}
                     </div>
                     <h3 className="text-xl font-semibold text-white mb-2">{step.title}</h3>
@@ -422,7 +422,7 @@ function PricingSection() {
     {
       name: "Starter",
       price: "Free",
-      description: "Perfect for trying out NeonTap",
+      description: "Perfect for trying out GhostTap",
       features: [
         "1 Virtual Card",
         "1 Crypto Wallet",
@@ -472,9 +472,9 @@ function PricingSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#D7FE51]/10 rounded-full px-4 py-2 mb-6">
-            <Sparkles className="w-4 h-4 text-[#D7FE51]" />
-            <span className="text-[#D7FE51] text-sm font-medium">Simple Pricing</span>
+          <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
+            <Sparkles className="w-4 h-4 text-[#FF6940]" />
+            <span className="text-[#FF6940] text-sm font-medium">Simple Pricing</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Choose Your Plan
@@ -494,19 +494,19 @@ function PricingSection() {
               transition={{ delay: index * 0.1 }}
               className={`relative p-6 rounded-2xl border ${
                 tier.popular
-                  ? "bg-gradient-to-br from-[#D7FE51]/10 to-transparent border-[#D7FE51]/30"
+                  ? "bg-gradient-to-br from-[#FF6940]/10 to-transparent border-[#FF6940]/30"
                   : "bg-[#0a0a0a] border-white/5"
               }`}
             >
               {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D7FE51] text-black text-xs font-semibold px-3 py-1 rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FF6940] text-black text-xs font-semibold px-3 py-1 rounded-full">
                   Most Popular
                 </div>
               )}
               <div className="text-center mb-6">
                 <h3 className="text-xl font-semibold text-white mb-2">{tier.name}</h3>
                 <div className="flex items-baseline justify-center gap-1">
-                  <span className="text-4xl font-bold text-[#D7FE51]">{tier.price}</span>
+                  <span className="text-4xl font-bold text-[#FF6940]">{tier.price}</span>
                   {tier.period && <span className="text-white/40">{tier.period}</span>}
                 </div>
                 <p className="text-white/50 text-sm mt-2">{tier.description}</p>
@@ -514,7 +514,7 @@ function PricingSection() {
               <ul className="space-y-3 mb-6">
                 {tier.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/70">
-                    <Check className="w-4 h-4 text-[#D7FE51]" />
+                    <Check className="w-4 h-4 text-[#FF6940]" />
                     {feature}
                   </li>
                 ))}
@@ -523,7 +523,7 @@ function PricingSection() {
                 <Button
                   className={`w-full ${
                     tier.popular
-                      ? "bg-[#D7FE51] text-black hover:bg-[#c4eb48]"
+                      ? "bg-[#FF6940] text-black hover:bg-[#c4eb48]"
                       : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
                   }`}
                 >
@@ -542,7 +542,7 @@ function FAQSection() {
   const faqs = [
     {
       q: "Do I need to verify my identity?",
-      a: "No. NeonTap uses zero-knowledge proofs for verification. You only need a password to create an account. No email, phone, or personal documents required.",
+      a: "No. GhostTap uses zero-knowledge proofs for verification. You only need a password to create an account. No email, phone, or personal documents required.",
     },
     {
       q: "Which cryptocurrencies are supported?",
@@ -562,7 +562,7 @@ function FAQSection() {
     },
     {
       q: "Can I use my card internationally?",
-      a: "Absolutely. NeonTap virtual cards work anywhere Visa and Mastercard are accepted online, worldwide.",
+      a: "Absolutely. GhostTap virtual cards work anywhere Visa and Mastercard are accepted online, worldwide.",
     },
   ];
 
@@ -579,7 +579,7 @@ function FAQSection() {
             Questions?
           </h2>
           <p className="text-lg text-white/50">
-            Everything you need to know about NeonTap.
+            Everything you need to know about GhostTap.
           </p>
         </motion.div>
 
@@ -593,9 +593,9 @@ function FAQSection() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="bg-[#0a0a0a] border border-white/5 rounded-xl px-6 data-[state=open]:border-[#D7FE51]/20"
+                className="bg-[#0a0a0a] border border-white/5 rounded-xl px-6 data-[state=open]:border-[#FF6940]/20"
               >
-                <AccordionTrigger className="text-white hover:text-[#D7FE51] text-left py-5">
+                <AccordionTrigger className="text-white hover:text-[#FF6940] text-left py-5">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-white/60 pb-5">
@@ -618,7 +618,7 @@ function CTASection() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative bg-gradient-to-br from-[#D7FE51]/20 via-[#D7FE51]/5 to-transparent rounded-3xl p-12 text-center border border-[#D7FE51]/20 overflow-hidden"
+          className="relative bg-gradient-to-br from-[#FF6940]/20 via-[#FF6940]/5 to-transparent rounded-3xl p-12 text-center border border-[#FF6940]/20 overflow-hidden"
         >
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNEN0ZFNTEiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
           
@@ -630,7 +630,7 @@ function CTASection() {
               Join thousands of users who've taken back control of their crypto spending.
             </p>
             <Link href="/signup">
-              <Button size="lg" className="bg-[#D7FE51] text-black hover:bg-[#D7FE51]/90 font-semibold px-8 sm:px-10 py-5 sm:py-6 text-base sm:text-lg rounded-xl w-auto max-w-xs sm:max-w-none">
+              <Button size="lg" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-semibold px-8 sm:px-10 py-5 sm:py-6 text-base sm:text-lg rounded-xl w-auto max-w-xs sm:max-w-none">
                 Create Your Account
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -667,8 +667,8 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <img src={swyftpayLogo} alt="NeonTap" className="w-8 h-8" />
-              <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
+              <img src={swyftpayLogo} alt="GhostTap" className="w-8 h-8" />
+              <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
             </div>
             <p className="text-white/50 mb-6 max-w-sm">
               The privacy-first way to spend crypto anywhere. Self-custody meets real-world payments.
@@ -690,7 +690,7 @@ function Footer() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="bg-[#D7FE51] text-black hover:bg-[#D7FE51]/90">
+                <Button type="submit" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90">
                   <Send className="w-4 h-4" />
                 </Button>
               </form>
@@ -702,7 +702,7 @@ function Footer() {
             <ul className="space-y-2">
               {["Features", "Pricing", "Security", "Roadmap"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/50 hover:text-[#D7FE51] text-sm transition-colors">{item}</a>
+                  <a href="#" className="text-white/50 hover:text-[#FF6940] text-sm transition-colors">{item}</a>
                 </li>
               ))}
             </ul>
@@ -713,7 +713,7 @@ function Footer() {
             <ul className="space-y-2">
               {["About", "Blog", "Careers", "Contact"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/50 hover:text-[#D7FE51] text-sm transition-colors">{item}</a>
+                  <a href="#" className="text-white/50 hover:text-[#FF6940] text-sm transition-colors">{item}</a>
                 </li>
               ))}
             </ul>
@@ -722,10 +722,10 @@ function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
           <div className="text-white/40 text-sm">
-            © 2026 NeonTap. All rights reserved.
+            © 2026 GhostTap. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://x.com/NeonTapApp" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#D7FE51] transition-colors">
+            <a href="https://x.com/GhostTapApp" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#FF6940] transition-colors">
               <Twitter className="w-5 h-5" />
             </a>
           </div>

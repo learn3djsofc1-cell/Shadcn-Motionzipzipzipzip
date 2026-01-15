@@ -80,7 +80,7 @@ export default function SignupPage() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
-                className="w-16 h-16 bg-[#D7FE51] rounded-2xl flex items-center justify-center mx-auto mb-6"
+                className="w-16 h-16 bg-[#FF6940] rounded-2xl flex items-center justify-center mx-auto mb-6"
               >
                 <CheckCircle2 className="w-8 h-8 text-black" />
               </motion.div>
@@ -90,10 +90,10 @@ export default function SignupPage() {
                 Save your ZK ID somewhere safe. It's your only way to access your account.
               </p>
 
-              <div className="bg-black/50 border border-[#D7FE51]/30 rounded-xl p-4 mb-6">
+              <div className="bg-black/50 border border-[#FF6940]/30 rounded-xl p-4 mb-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <Fingerprint className="w-4 h-4 text-[#D7FE51]" />
-                  <span className="text-xs font-medium text-[#D7FE51] uppercase tracking-wider">Your ZK ID</span>
+                  <Fingerprint className="w-4 h-4 text-[#FF6940]" />
+                  <span className="text-xs font-medium text-[#FF6940] uppercase tracking-wider">Your ZK ID</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <code className="flex-1 bg-black rounded-lg px-4 py-3 text-sm font-mono break-all text-left text-white/80 border border-white/10">
@@ -103,25 +103,25 @@ export default function SignupPage() {
                     variant="outline" 
                     size="icon"
                     onClick={copyZkId}
-                    className="border-[#D7FE51]/30 text-[#D7FE51] hover:bg-[#D7FE51]/10 h-11 w-11"
+                    className="border-[#FF6940]/30 text-[#FF6940] hover:bg-[#FF6940]/10 h-11 w-11"
                   >
                     {copied ? <CheckCircle2 className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </Button>
                 </div>
               </div>
 
-              <div className="bg-[#D7FE51]/5 border border-[#D7FE51]/20 rounded-xl p-4 mb-8 text-left">
+              <div className="bg-[#FF6940]/5 border border-[#FF6940]/20 rounded-xl p-4 mb-8 text-left">
                 <div className="flex gap-3">
-                  <Shield className="w-5 h-5 text-[#D7FE51] flex-shrink-0 mt-0.5" />
+                  <Shield className="w-5 h-5 text-[#FF6940] flex-shrink-0 mt-0.5" />
                   <p className="text-sm text-white/60">
-                    <strong className="text-[#D7FE51]">Important:</strong> We can't recover your ZK ID. 
+                    <strong className="text-[#FF6940]">Important:</strong> We can't recover your ZK ID. 
                     Write it down or store it in a password manager.
                   </p>
                 </div>
               </div>
 
               <Button 
-                className="w-full h-12 bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold rounded-xl" 
+                className="w-full h-12 bg-[#FF6940] hover:bg-[#FF6940]/90 text-black font-semibold rounded-xl" 
                 onClick={goToDashboard}
               >
                 Go to Dashboard
@@ -138,8 +138,8 @@ export default function SignupPage() {
     <div className="min-h-screen bg-black flex">
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#D7FE51]/20 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/3 w-[300px] h-[300px] bg-[#D7FE51]/10 rounded-full blur-[100px]" />
+          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#FF6940]/20 rounded-full blur-[120px]" />
+          <div className="absolute bottom-1/4 right-1/3 w-[300px] h-[300px] bg-[#FF6940]/10 rounded-full blur-[100px]" />
         </div>
 
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
@@ -149,14 +149,14 @@ export default function SignupPage() {
             transition={{ duration: 0.6 }}
           >
             <Link href="/" className="inline-flex items-center gap-2.5 mb-12">
-              <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
+              <img src={swyftpayLogo} alt="GhostTap" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
             </Link>
 
             <h1 className="text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
               Join the
               <br />
-              <span className="text-[#D7FE51]">Privacy Revolution.</span>
+              <span className="text-[#FF6940]">Privacy Revolution.</span>
             </h1>
 
             <p className="text-white/50 text-lg mb-10 max-w-md leading-relaxed">
@@ -176,8 +176,8 @@ export default function SignupPage() {
                   transition={{ delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
-                    <feature.icon className="w-5 h-5 text-[#D7FE51]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#FF6940]/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-[#FF6940]" />
                   </div>
                   <span className="text-white/70">{feature.text}</span>
                 </motion.div>
@@ -196,8 +196,8 @@ export default function SignupPage() {
         >
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6">
-              <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
+              <img src={swyftpayLogo} alt="GhostTap" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
             </Link>
           </div>
 
@@ -222,12 +222,12 @@ export default function SignupPage() {
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Create a strong password" 
-                              className="pl-11 pr-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D7FE51] focus:ring-[#D7FE51]/20 rounded-xl"
+                              className="pl-11 pr-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#FF6940] focus:ring-[#FF6940]/20 rounded-xl"
                               {...field} 
                             />
                             <button
                               type="button"
-                              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-[#D7FE51] transition-colors"
+                              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-[#FF6940] transition-colors"
                               onClick={() => setShowPassword(!showPassword)}
                             >
                               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -251,7 +251,7 @@ export default function SignupPage() {
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Confirm password" 
-                              className="pl-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D7FE51] focus:ring-[#D7FE51]/20 rounded-xl"
+                              className="pl-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#FF6940] focus:ring-[#FF6940]/20 rounded-xl"
                               {...field} 
                             />
                           </div>
@@ -263,7 +263,7 @@ export default function SignupPage() {
 
                   <Button 
                     type="submit" 
-                    className="w-full h-12 bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold rounded-xl" 
+                    className="w-full h-12 bg-[#FF6940] hover:bg-[#FF6940]/90 text-black font-semibold rounded-xl" 
                     disabled={isSigningUp}
                   >
                     {isSigningUp ? "Creating..." : "Generate My ZK ID"}
@@ -275,7 +275,7 @@ export default function SignupPage() {
               <div className="mt-6 text-center">
                 <p className="text-sm text-white/40">
                   Already have an account?{" "}
-                  <Link href="/login" className="text-[#D7FE51] font-medium hover:underline">
+                  <Link href="/login" className="text-[#FF6940] font-medium hover:underline">
                     Sign in
                   </Link>
                 </p>
@@ -284,7 +284,7 @@ export default function SignupPage() {
           </Card>
 
           <p className="text-center text-sm text-white/30 mt-6">
-            <Link href="/" className="hover:text-[#D7FE51] transition-colors">
+            <Link href="/" className="hover:text-[#FF6940] transition-colors">
               Back to home
             </Link>
           </p>
