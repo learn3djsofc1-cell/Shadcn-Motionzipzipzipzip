@@ -44,11 +44,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1630] flex">
+    <div className="min-h-screen bg-black flex">
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/3 w-[400px] h-[400px] bg-[#CFF6FF]/20 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#CFF6FF]/10 rounded-full blur-[100px]" />
+          <div className="absolute top-1/4 left-1/3 w-[400px] h-[400px] bg-[#D7FE51]/20 rounded-full blur-[120px]" />
+          <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#D7FE51]/10 rounded-full blur-[100px]" />
         </div>
 
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
@@ -58,17 +58,17 @@ export default function LoginPage() {
             transition={{ duration: 0.6 }}
           >
             <Link href="/" className="inline-flex items-center gap-2.5 mb-12">
-              <img src={swyftpayLogo} alt="GhostTap" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#CFF6FF]">GhostTap</span>
+              <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
             </Link>
 
-            <h1 className="text-4xl xl:text-5xl font-bold text-[#E9FBFF] mb-4 leading-tight">
+            <h1 className="text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
               Welcome Back
               <br />
-              <span className="text-[#CFF6FF]">to Privacy.</span>
+              <span className="text-[#D7FE51]">to Privacy.</span>
             </h1>
 
-            <p className="text-[#E9FBFF]/50 text-lg mb-10 max-w-md leading-relaxed">
+            <p className="text-white/50 text-lg mb-10 max-w-md leading-relaxed">
               Your self-custody wallet awaits. Access your virtual cards and crypto balance securely.
             </p>
 
@@ -85,10 +85,10 @@ export default function LoginPage() {
                   transition={{ delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#CFF6FF]/10 flex items-center justify-center">
-                    <feature.icon className="w-5 h-5 text-[#CFF6FF]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#D7FE51]/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-[#D7FE51]" />
                   </div>
-                  <span className="text-[#E9FBFF]/70">{feature.text}</span>
+                  <span className="text-white/70">{feature.text}</span>
                 </motion.div>
               ))}
             </div>
@@ -105,17 +105,17 @@ export default function LoginPage() {
         >
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6">
-              <img src={swyftpayLogo} alt="GhostTap" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#CFF6FF]">GhostTap</span>
+              <img src={swyftpayLogo} alt="NeonTap" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#D7FE51]">NeonTap</span>
             </Link>
           </div>
 
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2 text-[#E9FBFF]">Sign In</h1>
-            <p className="text-[#E9FBFF]/50">Enter your ZK ID to continue</p>
+            <h1 className="text-3xl font-bold mb-2 text-white">Sign In</h1>
+            <p className="text-white/50">Enter your ZK ID to continue</p>
           </div>
 
-          <Card className="bg-[#0F2A44] border border-white/10 shadow-2xl">
+          <Card className="bg-[#111] border border-white/10 shadow-2xl">
             <CardContent className="pt-8 pb-8 px-8">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
@@ -124,13 +124,13 @@ export default function LoginPage() {
                     name="zkId"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[#E9FBFF]/70">ZK ID</FormLabel>
+                        <FormLabel className="text-white/70">ZK ID</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#E9FBFF]/30" />
+                            <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
                             <Input 
                               placeholder="zk_xxxx..." 
-                              className="pl-11 h-12 bg-[#0B1630]/50 border-white/10 text-[#E9FBFF] placeholder:text-[#E9FBFF]/30 focus:border-[#CFF6FF] focus:ring-[#CFF6FF]/20 rounded-xl"
+                              className="pl-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D7FE51] focus:ring-[#D7FE51]/20 rounded-xl"
                               {...field} 
                             />
                           </div>
@@ -145,19 +145,19 @@ export default function LoginPage() {
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-[#E9FBFF]/70">Password</FormLabel>
+                        <FormLabel className="text-white/70">Password</FormLabel>
                         <FormControl>
                           <div className="relative">
-                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#E9FBFF]/30" />
+                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Enter password" 
-                              className="pl-11 pr-11 h-12 bg-[#0B1630]/50 border-white/10 text-[#E9FBFF] placeholder:text-[#E9FBFF]/30 focus:border-[#CFF6FF] focus:ring-[#CFF6FF]/20 rounded-xl"
+                              className="pl-11 pr-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D7FE51] focus:ring-[#D7FE51]/20 rounded-xl"
                               {...field} 
                             />
                             <button
                               type="button"
-                              className="absolute right-4 top-1/2 -translate-y-1/2 text-[#E9FBFF]/30 hover:text-[#CFF6FF] transition-colors"
+                              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-[#D7FE51] transition-colors"
                               onClick={() => setShowPassword(!showPassword)}
                             >
                               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -171,7 +171,7 @@ export default function LoginPage() {
 
                   <Button 
                     type="submit" 
-                    className="w-full h-12 bg-[#CFF6FF] hover:bg-[#CFF6FF]/90 text-black font-semibold rounded-xl" 
+                    className="w-full h-12 bg-[#D7FE51] hover:bg-[#D7FE51]/90 text-black font-semibold rounded-xl" 
                     disabled={isLoggingIn}
                   >
                     {isLoggingIn ? "Signing in..." : "Continue"}
@@ -181,9 +181,9 @@ export default function LoginPage() {
               </Form>
 
               <div className="mt-6 text-center">
-                <p className="text-sm text-[#E9FBFF]/40">
-                  New to GhostTap?{" "}
-                  <Link href="/signup" className="text-[#CFF6FF] font-medium hover:underline">
+                <p className="text-sm text-white/40">
+                  New to NeonTap?{" "}
+                  <Link href="/signup" className="text-[#D7FE51] font-medium hover:underline">
                     Create account
                   </Link>
                 </p>
@@ -191,8 +191,8 @@ export default function LoginPage() {
             </CardContent>
           </Card>
 
-          <p className="text-center text-sm text-[#E9FBFF]/30 mt-6">
-            <Link href="/" className="hover:text-[#CFF6FF] transition-colors">
+          <p className="text-center text-sm text-white/30 mt-6">
+            <Link href="/" className="hover:text-[#D7FE51] transition-colors">
               Back to home
             </Link>
           </p>

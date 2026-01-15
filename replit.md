@@ -1,8 +1,8 @@
-# GhostTap
+# NeonTap
 
 ## Overview
 
-GhostTap is a non-custodial service enabling instant conversion of cryptocurrency into virtual payment cards (Mastercard/partner rails). It focuses on sovereign spending by allowing users to retain custody of funds until issuance, offering high privacy through zero-knowledge (ZK) proofs, and providing instant fiat conversion via liquidity partners. The service aims for broad merchant acceptance and targets crypto holders, privacy-conscious users, freelancers, and travelers. Key capabilities include instant card issuance (under 60 seconds), high privacy without mandatory KYC for low-value cards, and a non-custodial design.
+NeonTap is a non-custodial service enabling instant conversion of cryptocurrency into virtual payment cards (Mastercard/partner rails). It focuses on sovereign spending by allowing users to retain custody of funds until issuance, offering high privacy through zero-knowledge (ZK) proofs, and providing instant fiat conversion via liquidity partners. The service aims for broad merchant acceptance and targets crypto holders, privacy-conscious users, freelancers, and travelers. Key capabilities include instant card issuance (under 60 seconds), high privacy without mandatory KYC for low-value cards, and a non-custodial design.
 
 ## User Preferences
 
