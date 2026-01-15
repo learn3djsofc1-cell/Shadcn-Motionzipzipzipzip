@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import ghosttapLogo from "@assets/Frame_1171275091_1768299715980.png";
+import ghosttapLogo from "@assets/ghosttap-logo.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [

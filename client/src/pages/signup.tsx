@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, Fingerprint } from "lucide-react";
 import { z } from "zod";
-import swyftpayLogo from "@assets/Frame_1171275091_1768299715980.png";
+import ghosttapLogo from "@assets/ghosttap-logo.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
@@ -149,7 +149,7 @@ export default function SignupPage() {
             transition={{ duration: 0.6 }}
           >
             <Link href="/" className="inline-flex items-center gap-2.5 mb-12">
-              <img src={swyftpayLogo} alt="GhostTap" className="w-10 h-10" />
+              <img src={ghosttapLogo} alt="GhostTap" className="w-10 h-10" />
               <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
             </Link>
 
@@ -196,7 +196,7 @@ export default function SignupPage() {
         >
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6">
-              <img src={swyftpayLogo} alt="GhostTap" className="w-10 h-10" />
+              <img src={ghosttapLogo} alt="GhostTap" className="w-10 h-10" />
               <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
             </Link>
           </div>

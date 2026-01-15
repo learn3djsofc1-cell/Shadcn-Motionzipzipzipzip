@@ -18,16 +18,15 @@ import {
   X,
   Zap,
   Wallet,
-  Eye,
-  EyeOff,
   Sparkles,
   Check,
-  ChevronRight,
   Layers,
   Fingerprint,
   RefreshCw,
-  Send,
   Twitter,
+  Ghost,
+  Eye,
+  Banknote,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -37,7 +36,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import swyftpayLogo from "@assets/Frame_1171275091_1768299715980.png";
+import ghosttapLogo from "@assets/ghosttap-logo.png";
 
 const fadeIn = {
   initial: { opacity: 0, y: 30 },
@@ -66,7 +65,7 @@ function Navigation() {
       <nav className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5">
-            <img src={swyftpayLogo} alt="GhostTap" className="w-8 h-8" />
+            <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
             <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
           </a>
 
@@ -90,7 +89,7 @@ function Navigation() {
             </Link>
             <Link href="/signup">
               <Button size="sm" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-medium px-5">
-                Start Free
+                Get Started
               </Button>
             </Link>
           </div>
@@ -127,7 +126,7 @@ function Navigation() {
                   <Button variant="outline" className="w-full border-white/20 text-white">Sign In</Button>
                 </Link>
                 <Link href="/signup" className="flex-1">
-                  <Button className="w-full bg-[#FF6940] text-black">Start Free</Button>
+                  <Button className="w-full bg-[#FF6940] text-black">Get Started</Button>
                 </Link>
               </div>
             </div>
@@ -157,37 +156,37 @@ function HeroSection() {
             variants={fadeIn}
             className="inline-flex items-center gap-2 bg-[#FF6940]/10 border border-[#FF6940]/30 rounded-full px-4 py-2 mb-8"
           >
-            <Sparkles className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Privacy-First Crypto Payments</span>
+            <Ghost className="w-4 h-4 text-[#FF6940]" />
+            <span className="text-[#FF6940] text-sm font-medium">Invisible Payments, Real Freedom</span>
           </motion.div>
 
           <motion.h1
             variants={fadeIn}
             className="text-5xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6"
           >
-            Your Crypto,
+            Spend Crypto.
             <br />
-            <span className="text-[#FF6940]">Your Rules.</span>
+            <span className="text-[#FF6940]">Stay Invisible.</span>
           </motion.h1>
 
           <motion.p
             variants={fadeIn}
             className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            Convert SOL & ETH into virtual cards instantly. No KYC required. 
-            Self-custody until the moment you spend. This is financial freedom.
+            Transform your SOL & ETH into virtual cards that work everywhere. 
+            No identity required. No traces left. Just pure financial privacy.
           </motion.p>
 
           <motion.div variants={fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/signup">
               <Button size="lg" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-semibold px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#FF6940]/25">
-                Create Free Account
+                Start Anonymous
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
             <a href="#how-it-works">
               <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/5 px-8 py-6 text-lg rounded-xl">
-                See How It Works
+                Learn More
               </Button>
             </a>
           </motion.div>
@@ -197,9 +196,9 @@ function HeroSection() {
             className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto"
           >
             {[
-              { value: "0%", label: "Card Fees" },
-              { value: "<60s", label: "Card Creation" },
-              { value: "100%", label: "Self-Custody" },
+              { value: "0%", label: "Hidden Fees" },
+              { value: "<60s", label: "Card Ready" },
+              { value: "100%", label: "Anonymous" },
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <div className="text-2xl md:text-3xl font-bold text-[#FF6940]">{stat.value}</div>
@@ -227,12 +226,12 @@ function HeroSection() {
                 <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <Wallet className="w-4 sm:w-5 h-4 sm:h-5 text-[#FF6940] flex-shrink-0" />
-                    <span className="text-white/60 text-xs sm:text-sm truncate">SOL Wallet</span>
+                    <span className="text-white/60 text-xs sm:text-sm truncate">Ghost Wallet</span>
                   </div>
-                  <div className="text-[10px] sm:text-xs text-[#FF6940] bg-[#FF6940]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Active</div>
+                  <div className="text-[10px] sm:text-xs text-[#FF6940] bg-[#FF6940]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Hidden</div>
                 </div>
-                <div className="text-xl sm:text-2xl font-bold text-white mb-1">2.847 SOL</div>
-                <div className="text-xs sm:text-sm text-white/40">≈ $403.21</div>
+                <div className="text-xl sm:text-2xl font-bold text-white mb-1">4.521 SOL</div>
+                <div className="text-xs sm:text-sm text-white/40">Untraceable Balance</div>
               </motion.div>
 
               <motion.div
@@ -243,12 +242,12 @@ function HeroSection() {
                 <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <CreditCard className="w-4 sm:w-5 h-4 sm:h-5 text-[#FF6940] flex-shrink-0" />
-                    <span className="text-white/60 text-xs sm:text-sm truncate">Virtual Card</span>
+                    <span className="text-white/60 text-xs sm:text-sm truncate">Ghost Card</span>
                   </div>
                   <div className="text-[10px] sm:text-xs text-white/40 flex-shrink-0">VISA</div>
                 </div>
-                <div className="text-base sm:text-lg font-mono text-white/80 mb-1">•••• 4242</div>
-                <div className="text-xs sm:text-sm text-white/40">Ready to spend</div>
+                <div className="text-base sm:text-lg font-mono text-white/80 mb-1">**** **** **** 7291</div>
+                <div className="text-xs sm:text-sm text-white/40">Ready for stealth spending</div>
               </motion.div>
             </div>
           </div>
@@ -261,34 +260,34 @@ function HeroSection() {
 function FeaturesSection() {
   const features = [
     {
-      icon: <Shield className="w-6 h-6" />,
-      title: "Zero-Knowledge Privacy",
-      description: "Your identity stays yours. We use ZK proofs so your transactions can't be traced back to you.",
+      icon: <Ghost className="w-6 h-6" />,
+      title: "Complete Anonymity",
+      description: "No KYC, no documents, no trace. Create accounts with just a password and disappear into the blockchain.",
     },
     {
       icon: <Wallet className="w-6 h-6" />,
-      title: "True Self-Custody",
-      description: "Your crypto stays in your wallet until you spend. No third-party holding your funds.",
+      title: "Self-Custody Always",
+      description: "Your keys, your coins. We never touch your crypto until the exact moment of purchase.",
     },
     {
       icon: <Zap className="w-6 h-6" />,
-      title: "Instant Card Creation",
-      description: "Generate virtual Visa or Mastercard in under 60 seconds. Use it anywhere cards are accepted.",
+      title: "Lightning Fast Cards",
+      description: "Generate virtual Visa or Mastercard in seconds. No waiting, no approval process, no questions.",
     },
     {
       icon: <Lock className="w-6 h-6" />,
-      title: "Military-Grade Security",
-      description: "AES-256 encryption protects your wallets. Your private keys are encrypted at rest.",
+      title: "Bank-Grade Encryption",
+      description: "AES-256 encryption shields your wallets. Your private keys remain encrypted and secure at all times.",
     },
     {
       icon: <GlobeIcon className="w-6 h-6" />,
-      title: "Global Acceptance",
-      description: "Shop online worldwide. Your virtual card works anywhere Visa and Mastercard are accepted.",
+      title: "Worldwide Acceptance",
+      description: "Shop anywhere online. Your ghost card works wherever Visa and Mastercard are accepted globally.",
     },
     {
       icon: <RefreshCw className="w-6 h-6" />,
-      title: "Real-Time Conversion",
-      description: "Live exchange rates with minimal spread. Convert only what you need, when you need it.",
+      title: "Live Rate Conversion",
+      description: "Real-time crypto-to-fiat conversion with transparent rates. No hidden markups or surprise fees.",
     },
   ];
 
@@ -303,13 +302,13 @@ function FeaturesSection() {
         >
           <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
             <Layers className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Built Different</span>
+            <span className="text-[#FF6940] text-sm font-medium">Engineered for Privacy</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Why GhostTap?
+            Why Go Ghost?
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
-            We reimagined crypto payments from the ground up. No compromises on privacy or control.
+            Built from scratch with one goal: make crypto spending completely private and effortless.
           </p>
         </motion.div>
 
@@ -340,27 +339,27 @@ function HowItWorksSection() {
   const steps = [
     {
       step: "01",
-      title: "Create Your ZK Identity",
-      description: "Sign up with just a password. No email, no phone, no personal info. Your ZK ID is your anonymous passport.",
+      title: "Create Ghost Identity",
+      description: "Just pick a password. No email, no phone, no selfies. Your anonymous ZK ID is generated instantly.",
       icon: <Fingerprint className="w-8 h-8" />,
     },
     {
       step: "02",
-      title: "Fund Your Wallet",
-      description: "Send SOL or ETH to your personal GhostTap wallet. You control the keys. We just provide the interface.",
+      title: "Load Your Wallet",
+      description: "Send SOL or ETH to your personal ghost wallet. Only you control the private keys.",
       icon: <Wallet className="w-8 h-8" />,
     },
     {
       step: "03",
-      title: "Generate Virtual Cards",
-      description: "Create Visa or Mastercard instantly. Link them to your crypto balance and start spending.",
+      title: "Summon a Card",
+      description: "Create virtual Visa or Mastercard with one tap. Linked to your crypto, ready in seconds.",
       icon: <CreditCard className="w-8 h-8" />,
     },
     {
       step: "04",
-      title: "Spend Anywhere",
-      description: "Use your virtual card for online purchases globally. Crypto is converted only when you pay.",
-      icon: <GlobeIcon className="w-8 h-8" />,
+      title: "Vanish While Spending",
+      description: "Shop online anywhere. Your crypto converts at checkout. No trail leads back to you.",
+      icon: <Ghost className="w-8 h-8" />,
     },
   ];
 
@@ -375,13 +374,13 @@ function HowItWorksSection() {
         >
           <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
             <Zap className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Simple Process</span>
+            <span className="text-[#FF6940] text-sm font-medium">Dead Simple</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            4 Steps to Freedom
+            Disappear in 4 Steps
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
-            From signup to spending in minutes. No bureaucracy, no waiting.
+            From zero to ghost mode in under 5 minutes. No paperwork, no verification calls.
           </p>
         </motion.div>
 
@@ -420,45 +419,45 @@ function HowItWorksSection() {
 function PricingSection() {
   const tiers = [
     {
-      name: "Starter",
+      name: "Ghost",
       price: "Free",
-      description: "Perfect for trying out GhostTap",
+      description: "Start your invisible journey",
       features: [
-        "1 Virtual Card",
+        "1 Ghost Card",
         "1 Crypto Wallet",
-        "$500/month limit",
-        "Basic support",
+        "$500/month spending",
+        "Community support",
       ],
-      cta: "Get Started",
+      cta: "Go Ghost",
       popular: false,
     },
     {
-      name: "Pro",
+      name: "Phantom",
       price: "$9.99",
       period: "/month",
-      description: "For serious crypto spenders",
+      description: "For serious privacy seekers",
       features: [
         "Unlimited Cards",
-        "All Crypto Wallets",
-        "$10,000/month limit",
+        "Multi-Chain Wallets",
+        "$10,000/month spending",
         "Priority support",
-        "Advanced analytics",
+        "Spending analytics",
       ],
-      cta: "Upgrade to Pro",
+      cta: "Become Phantom",
       popular: true,
     },
     {
-      name: "Enterprise",
+      name: "Specter",
       price: "Custom",
-      description: "For businesses & high volume",
+      description: "Enterprise-grade invisibility",
       features: [
-        "Everything in Pro",
-        "Unlimited limits",
+        "Everything in Phantom",
+        "No spending limits",
         "API access",
-        "Dedicated account manager",
-        "Custom integrations",
+        "Dedicated ghost manager",
+        "Custom solutions",
       ],
-      cta: "Contact Sales",
+      cta: "Contact Us",
       popular: false,
     },
   ];
@@ -473,14 +472,14 @@ function PricingSection() {
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
-            <Sparkles className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Simple Pricing</span>
+            <Banknote className="w-4 h-4 text-[#FF6940]" />
+            <span className="text-[#FF6940] text-sm font-medium">Transparent Pricing</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Choose Your Plan
+            Pick Your Shadow
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
-            Start free, upgrade when you need more power.
+            Start free, upgrade when you need more anonymity and power.
           </p>
         </motion.div>
 
@@ -541,28 +540,28 @@ function PricingSection() {
 function FAQSection() {
   const faqs = [
     {
-      q: "Do I need to verify my identity?",
-      a: "No. GhostTap uses zero-knowledge proofs for verification. You only need a password to create an account. No email, phone, or personal documents required.",
+      q: "Is GhostTap really anonymous?",
+      a: "Yes. We use zero-knowledge proofs for identity verification. You only need a password to create an account. No email, phone, ID, or selfies required. Ever.",
     },
     {
-      q: "Which cryptocurrencies are supported?",
-      a: "We currently support Solana (SOL) and Ethereum (ETH). More chains coming soon.",
+      q: "What crypto can I use?",
+      a: "Currently Solana (SOL) and Ethereum (ETH). More chains are being added regularly based on community requests.",
     },
     {
-      q: "How do virtual cards work?",
-      a: "Virtual cards are digital payment cards linked to your crypto balance. When you make a purchase, we convert the exact amount from your wallet at current market rates.",
+      q: "How do ghost cards work?",
+      a: "Ghost cards are virtual payment cards linked directly to your crypto wallet. When you buy something, we convert the exact amount needed at real-time rates. Simple.",
     },
     {
-      q: "Are my funds safe?",
-      a: "Yes. Your private keys are encrypted with AES-256 and stored securely. You maintain full custody of your crypto until you spend it.",
+      q: "Is my crypto safe?",
+      a: "Your private keys are encrypted with military-grade AES-256 encryption. You maintain complete custody of your funds until the moment you choose to spend.",
     },
     {
       q: "What are the fees?",
-      a: "Card creation is free. We charge a small conversion fee (1-2%) when you make purchases. No monthly fees for the Starter plan.",
+      a: "Ghost tier is completely free. Conversion fees are 1-2% when making purchases. No hidden charges, no monthly fees on the free plan.",
     },
     {
-      q: "Can I use my card internationally?",
-      a: "Absolutely. GhostTap virtual cards work anywhere Visa and Mastercard are accepted online, worldwide.",
+      q: "Where can I use my ghost card?",
+      a: "Anywhere online that accepts Visa or Mastercard. That's millions of merchants worldwide. Your card works just like any other virtual card.",
     },
   ];
 
@@ -576,10 +575,10 @@ function FAQSection() {
           className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Questions?
+            Got Questions?
           </h2>
           <p className="text-lg text-white/50">
-            Everything you need to know about GhostTap.
+            Everything you need to know about becoming a ghost.
           </p>
         </motion.div>
 
@@ -620,18 +619,18 @@ function CTASection() {
           viewport={{ once: true }}
           className="relative bg-gradient-to-br from-[#FF6940]/20 via-[#FF6940]/5 to-transparent rounded-3xl p-12 text-center border border-[#FF6940]/20 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNEN0ZFNTEiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
-          
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml,...')] opacity-50" />
           <div className="relative z-10">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Ready to Go Private?
+            <Ghost className="w-16 h-16 text-[#FF6940] mx-auto mb-6" />
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Ready to Disappear?
             </h2>
-            <p className="text-lg text-white/60 mb-8 max-w-xl mx-auto">
-              Join thousands of users who've taken back control of their crypto spending.
+            <p className="text-lg text-white/60 mb-8 max-w-lg mx-auto">
+              Join thousands who've already gone ghost. Create your anonymous account in under 60 seconds.
             </p>
             <Link href="/signup">
               <Button size="lg" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-semibold px-8 sm:px-10 py-5 sm:py-6 text-base sm:text-lg rounded-xl w-auto max-w-xs sm:max-w-none">
-                Create Your Account
+                Become a Ghost
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
@@ -642,22 +641,28 @@ function CTASection() {
   );
 }
 
+const newsletterSchema = z.object({
+  email: z.string().email("Please enter a valid email"),
+});
+
 function Footer() {
-  const newsletterSchema = z.object({ email: z.string().email() });
-  const form = useForm({ resolver: zodResolver(newsletterSchema), defaultValues: { email: "" } });
   const { toast } = useToast();
+  const form = useForm<z.infer<typeof newsletterSchema>>({
+    resolver: zodResolver(newsletterSchema),
+    defaultValues: { email: "" },
+  });
 
   const mutation = useMutation({
-    mutationFn: async (data: { email: string }) => {
-      const res = await apiRequest("POST", "/api/newsletter", data);
-      return res.json();
+    mutationFn: async (data: z.infer<typeof newsletterSchema>) => {
+      const response = await apiRequest("POST", "/api/newsletter", data);
+      return response.json();
     },
     onSuccess: () => {
-      toast({ title: "You're on the list!" });
+      toast({ title: "You're in!", description: "Welcome to the ghost network." });
       form.reset();
     },
     onError: () => {
-      toast({ title: "Something went wrong", variant: "destructive" });
+      toast({ title: "Already subscribed", description: "This email is already on our list.", variant: "destructive" });
     },
   });
 
@@ -665,13 +670,13 @@ function Footer() {
     <footer className="py-16 bg-[#050505] border-t border-white/5">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <img src={swyftpayLogo} alt="GhostTap" className="w-8 h-8" />
+          <div className="col-span-1 md:col-span-2">
+            <a href="#" className="flex items-center gap-2.5 mb-4">
+              <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
               <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
-            </div>
-            <p className="text-white/50 mb-6 max-w-sm">
-              The privacy-first way to spend crypto anywhere. Self-custody meets real-world payments.
+            </a>
+            <p className="text-white/40 mb-6 max-w-sm">
+              The privacy-first way to spend your crypto. No identity, no traces, just freedom.
             </p>
             <Form {...form}>
               <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="flex gap-2">
@@ -682,16 +687,16 @@ function Footer() {
                     <FormItem className="flex-1">
                       <FormControl>
                         <Input
+                          placeholder="Join the ghost network"
+                          className="bg-black/50 border-white/10 text-white placeholder:text-white/30 rounded-xl h-11"
                           {...field}
-                          placeholder="Enter your email"
-                          className="bg-white/5 border-white/10 text-white placeholder:text-white/30"
                         />
                       </FormControl>
                     </FormItem>
                   )}
                 />
                 <Button type="submit" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90">
-                  <Send className="w-4 h-4" />
+                  Subscribe
                 </Button>
               </form>
             </Form>
@@ -702,7 +707,7 @@ function Footer() {
             <ul className="space-y-2">
               {["Features", "Pricing", "Security", "Roadmap"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/50 hover:text-[#FF6940] text-sm transition-colors">{item}</a>
+                  <a href="#" className="text-white/40 hover:text-[#FF6940] transition-colors text-sm">{item}</a>
                 </li>
               ))}
             </ul>
@@ -713,17 +718,17 @@ function Footer() {
             <ul className="space-y-2">
               {["About", "Blog", "Careers", "Contact"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/50 hover:text-[#FF6940] text-sm transition-colors">{item}</a>
+                  <a href="#" className="text-white/40 hover:text-[#FF6940] transition-colors text-sm">{item}</a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
-          <div className="text-white/40 text-sm">
-            © 2026 GhostTap. All rights reserved.
-          </div>
+        <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
+          <p className="text-white/30 text-sm">
+            2026 GhostTap. All rights reserved.
+          </p>
           <div className="flex items-center gap-4">
             <a href="https://x.com/GhostTapApp" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#FF6940] transition-colors">
               <Twitter className="w-5 h-5" />
