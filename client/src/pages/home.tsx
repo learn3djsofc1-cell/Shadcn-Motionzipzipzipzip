@@ -206,6 +206,28 @@ function HeroSection() {
               </div>
             ))}
           </motion.div>
+
+          <motion.div
+            variants={fadeIn}
+            className="mt-10 flex flex-col items-center gap-2"
+          >
+            <span className="text-white/40 text-xs uppercase tracking-wider">Contract Address</span>
+            <div className="flex items-center gap-2 bg-black/50 border border-white/10 rounded-xl px-4 py-3">
+              <code className="text-[#FF6940] text-sm font-mono">BrwTd4K1ao1jyUdrYZCxcBRXgKn7f1b7kmrwvRXUrKK7</code>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText("BrwTd4K1ao1jyUdrYZCxcBRXgKn7f1b7kmrwvRXUrKK7");
+                }}
+                className="text-white/40 hover:text-[#FF6940] transition-colors p-1"
+                title="Copy CA"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+              </button>
+            </div>
+          </motion.div>
         </motion.div>
 
         <motion.div
