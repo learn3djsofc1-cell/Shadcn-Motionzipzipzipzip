@@ -354,7 +354,14 @@ function CreateCardWizard({
                         : "border-white/10 bg-white/5 hover:border-white/20"
                     }`}
                   >
-                    <Icon className={`w-12 h-8 mb-3 ${type === "visa" ? "text-white" : ""}`} />
+                    {type === "mastercard" ? (
+                      <div className="flex items-center mb-3">
+                        <div className="w-8 h-8 rounded-full bg-[#EB001B]" />
+                        <div className="w-8 h-8 rounded-full bg-[#F79E1B] -ml-3" />
+                      </div>
+                    ) : (
+                      <Icon className="w-12 h-8 mb-3 text-white" />
+                    )}
                     <p className="font-semibold text-white">{label}</p>
                     <p className="text-sm text-white/50">{wallet} Wallet</p>
                     {cardType === type && !disabled && (
@@ -429,7 +436,10 @@ function CreateCardWizard({
                   <span className="text-white/50">Card Type</span>
                   <div className="flex items-center gap-2">
                     {cardType === "mastercard" ? (
-                      <SiMastercard className="w-8 h-5" />
+                      <div className="flex items-center">
+                        <div className="w-5 h-5 rounded-full bg-[#EB001B]" />
+                        <div className="w-5 h-5 rounded-full bg-[#F79E1B] -ml-2" />
+                      </div>
                     ) : (
                       <SiVisa className="w-10 h-6 text-white" />
                     )}
