@@ -196,9 +196,10 @@ export default function TransactionsPage() {
         ))}
       </motion.div>
 
-      <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
+      <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden relative">
+        <GlowLine className="top-0" />
         <CardContent className="p-0">
-          <div className="p-6 border-b border-white/10">
+          <div className="p-6 border-b border-white/10 relative">
             <div className="flex flex-col lg:flex-row gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
@@ -269,7 +270,8 @@ export default function TransactionsPage() {
                 </div>
               </motion.div>
             ) : viewMode === "list" ? (
-              <div className="space-y-3">
+              <div className="space-y-3 relative">
+                <div className="absolute left-6 top-4 bottom-4 w-px bg-gradient-to-b from-[#D9FF9A]/20 via-[#D9FF9A]/10 to-transparent pointer-events-none hidden sm:block" />
                 <AnimatePresence>
                   {filteredTransactions.map((tx, index) => (
                     <motion.div
@@ -279,7 +281,7 @@ export default function TransactionsPage() {
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ delay: index * 0.05 }}
                       onClick={() => setSelectedTransaction(tx)}
-                      className="flex items-center justify-between p-4 rounded-2xl bg-white/5 hover:bg-white/[0.08] cursor-pointer transition-all border border-transparent hover:border-white/10"
+                      className="flex items-center justify-between p-4 rounded-2xl bg-white/5 hover:bg-white/[0.08] cursor-pointer transition-all border border-transparent hover:border-white/10 relative"
                     >
                       <div className="flex items-center gap-4">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${

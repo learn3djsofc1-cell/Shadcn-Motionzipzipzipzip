@@ -22,7 +22,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { GlowLine, PulsingRing, PulseRingBorder, StepProgressConnector, PageTransitionWrapper } from "@/components/ui/svg-animations";
+import { GlowLine, PulsingRing, PulseRingBorder, StepProgressConnector, DataFlowLines, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import {
@@ -243,19 +243,21 @@ export default function TopUpPage() {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleSelectCrypto(crypto)}
-                    className={`relative p-6 rounded-2xl border-2 transition-all text-left ${
+                    className={`relative p-6 rounded-2xl border-2 transition-all text-left overflow-hidden ${
                       isSelected
                         ? "border-[#D9FF9A] bg-[#D9FF9A]/5"
                         : "border-white/10 bg-[#111] hover:border-white/20"
                     }`}
                   >
+                    {isSelected && <GlowLine className="top-0" />}
                     <div className="flex items-start justify-between mb-4">
-                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${crypto.color}20` }}>
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center relative" style={{ backgroundColor: `${crypto.color}20` }}>
                         <img 
                           src={crypto.id === "SOL" ? "/solana-logo.png" : "/ethereum-logo.png"} 
                           alt={crypto.name} 
                           className="w-8 h-8 object-contain" 
                         />
+                        {isSelected && <PulseRingBorder borderRadius="rounded-2xl" duration={2} />}
                       </div>
                       {hasWallet && (
                         <Badge className="bg-[#D9FF9A]/10 text-[#D9FF9A] border-[#D9FF9A]/20">
@@ -351,15 +353,17 @@ export default function TopUpPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
+              <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden relative">
+                <GlowLine className="top-0" />
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${selectedCrypto.color}20` }}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center relative" style={{ backgroundColor: `${selectedCrypto.color}20` }}>
                       <img 
                         src={selectedCrypto.id === "SOL" ? "/solana-logo.png" : "/ethereum-logo.png"} 
                         alt={selectedCrypto.name} 
                         className="w-7 h-7 object-contain" 
                       />
+                      <PulseRingBorder borderRadius="rounded-xl" duration={2.5} />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-white">{selectedCrypto.name}</h3>
@@ -401,8 +405,9 @@ export default function TopUpPage() {
                 </CardContent>
               </Card>
 
-              <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden">
-                <CardContent className="p-6">
+              <Card className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden relative">
+                <DataFlowLines className="opacity-20" />
+                <CardContent className="p-6 relative z-10">
                   <div className="text-center">
                     <h3 className="text-lg font-bold text-white mb-4">Scan QR Code</h3>
                     <AnimatePresence mode="wait">

@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
-import { GlowLine, DataFlowLines, PulseRingBorder, AnimatedChipNFC, PageTransitionWrapper } from "@/components/ui/svg-animations";
+import { GlowLine, DataFlowLines, PulseRingBorder, AnimatedChipNFC, StepProgressConnector, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 
@@ -317,16 +317,7 @@ function CreateCardWizard({
         className="relative bg-[#111] border border-white/10 rounded-3xl p-6 w-full max-w-md shadow-2xl"
       >
         <div className="flex items-center justify-between mb-6 gap-4 pr-10">
-          <div className="flex items-center gap-2 flex-shrink-0">
-            {[1, 2, 3].map((s) => (
-              <div
-                key={s}
-                className={`h-1.5 rounded-full transition-all ${
-                  s === step ? "w-8 bg-[#D9FF9A]" : s < step ? "w-4 bg-[#D9FF9A]/50" : "w-4 bg-white/20"
-                }`}
-              />
-            ))}
-          </div>
+          <StepProgressConnector steps={3} currentStep={step} />
           <span className="text-white/40 text-sm whitespace-nowrap flex-shrink-0">Step {step}/3</span>
         </div>
 
