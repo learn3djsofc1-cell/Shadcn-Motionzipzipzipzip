@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /dashboard/
 
-Sitemap: https://nexafin.replit.app/sitemap.xml
+Sitemap: https://nexa-finance.org/sitemap.xml
