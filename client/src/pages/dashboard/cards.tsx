@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
+import { GlowLine, DataFlowLines, PulseRingBorder } from "@/components/ui/svg-animations";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 
@@ -686,11 +687,13 @@ export default function CardsPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-[#111] border border-white/10 rounded-3xl p-12"
+          className="bg-[#111] border border-white/10 rounded-3xl p-12 relative overflow-hidden"
         >
-          <div className="flex flex-col items-center justify-center text-center max-w-md mx-auto">
-            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6">
+          <DataFlowLines className="opacity-30" />
+          <div className="flex flex-col items-center justify-center text-center max-w-md mx-auto relative z-10">
+            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6 relative">
               <CreditCard className="w-12 h-12 text-[#D9FF9A]" />
+              <PulseRingBorder />
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Your Card Vault is Empty</h3>
             <p className="text-white/50 mb-8 leading-relaxed">

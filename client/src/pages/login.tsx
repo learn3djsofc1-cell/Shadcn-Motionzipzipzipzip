@@ -11,6 +11,7 @@ import { loginSchema } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield, Zap, CreditCard, Fingerprint } from "lucide-react";
+import { AnimatedHexGrid, FloatingOrb, ParticleField, PulsingRing, GlowLine, AnimatedShieldIcon } from "@/components/ui/svg-animations";
 import { z } from "zod";
 const nexafinLogo = "/nexafin-logo.png";
 
@@ -46,10 +47,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-black flex">
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <AnimatedHexGrid opacity={0.04} />
+        <ParticleField count={20} className="opacity-30" />
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/3 w-[400px] h-[400px] bg-[#D9FF9A]/20 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#D9FF9A]/10 rounded-full blur-[100px]" />
+          <FloatingOrb className="bg-[#D9FF9A]/20 blur-[120px]" size={400} delay={0} />
+          <FloatingOrb className="bg-[#D9FF9A]/10 blur-[100px] bottom-1/4 right-1/4" size={300} delay={2} />
         </div>
+        <PulsingRing size={300} className="top-10 right-10 opacity-20" delay={0} />
+        <PulsingRing size={200} className="bottom-20 left-10 opacity-15" delay={1.5} />
 
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
           <motion.div
@@ -115,7 +120,8 @@ export default function LoginPage() {
             <p className="text-white/50">Enter your ZK ID to continue</p>
           </div>
 
-          <Card className="bg-[#111] border border-white/10 shadow-2xl">
+          <Card className="bg-[#111] border border-white/10 shadow-2xl relative overflow-hidden">
+            <GlowLine className="top-0" />
             <CardContent className="pt-8 pb-8 px-8">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">

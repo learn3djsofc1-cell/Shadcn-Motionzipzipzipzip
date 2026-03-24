@@ -24,6 +24,7 @@ import {
   AlertTriangle,
   Loader2,
 } from "lucide-react";
+import { GlowLine, useMotionSafe } from "@/components/ui/svg-animations";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -79,6 +80,7 @@ export default function SettingsPage() {
   const [showZkId, setShowZkId] = useState(false);
   const { toast } = useToast();
   const { user } = useAuth();
+  const motionSafe = useMotionSafe();
 
   const handleSaveProfile = () => {
     toast({ title: "Profile updated successfully" });
@@ -346,7 +348,14 @@ export default function SettingsPage() {
                     </div>
                     
                     <div className="relative">
-                      <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-white/10" />
+                      <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-white/10">
+                        <motion.div
+                          className="w-full bg-gradient-to-b from-[#D9FF9A] to-[#D9FF9A]/30"
+                          initial={motionSafe ? { height: 0 } : false}
+                          animate={{ height: `${(completedSteps / verificationLevels.length) * 100}%` }}
+                          transition={motionSafe ? { duration: 1, delay: 0.5, ease: "easeOut" } : { duration: 0 }}
+                        />
+                      </div>
                       <div className="space-y-4">
                         {verificationLevels.map((level, index) => (
                           <motion.div
@@ -412,7 +421,8 @@ export default function SettingsPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border border-[#D9FF9A]/20 bg-[#D9FF9A]/5 rounded-2xl">
+                <Card className="border border-[#D9FF9A]/20 bg-[#D9FF9A]/5 rounded-2xl relative overflow-hidden">
+                  <GlowLine className="top-0" />
                   <CardContent className="p-5">
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl bg-[#D9FF9A] flex items-center justify-center flex-shrink-0">

@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { GlowLine } from "@/components/ui/svg-animations";
 import { Button } from "@/components/ui/button";
 import {
   LayoutDashboard,
@@ -203,7 +204,8 @@ function DesktopSidebar() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-white/10">
+      <div className="p-4 border-t border-white/10 relative">
+        <GlowLine className="top-0" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button 

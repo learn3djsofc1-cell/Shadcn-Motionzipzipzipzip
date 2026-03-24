@@ -19,7 +19,21 @@ The frontend is built with React 18 and TypeScript, utilizing Wouter for routing
 - **Card Backgrounds**: Dark gray (#111111) with white/10 borders
 - **Text**: White with opacity variations (100%, 80%, 70%, 60%, 50%, 40%)
 
-Auth pages (Login/Signup) feature solid black backgrounds with dark card containers. The dashboard uses dark sidebar navigation with lime-green accents. Virtual cards use dark gradients with lime-green highlights.
+Auth pages (Login/Signup) feature solid black backgrounds with dark card containers, animated SVG backgrounds (hex grids, particle fields, network nodes, pulsing rings), and GlowLine accents on form cards. The dashboard uses dark sidebar navigation with lime-green accents. Virtual cards use dark gradients with lime-green highlights. Dashboard pages feature contextual animated SVG motifs (data flow lines, network nodes, pulse ring borders) for visual polish.
+
+**Shared SVG Animation Library** (`client/src/components/ui/svg-animations.tsx`):
+- `AnimatedHexGrid` — Animated hexagonal grid pattern background
+- `FloatingOrb` — Floating gradient orb with drift animation
+- `AnimatedShieldIcon` — Draw-on SVG shield with checkmark
+- `AnimatedCircuitLines` — Circuit board line pattern
+- `ParticleField` — Scattered animated particle dots
+- `PulsingRing` — Concentric pulsing rings
+- `DataFlowLines` — Horizontal data flow lines with node dots
+- `NetworkNodes` — Connected node graph visualization
+- `GlowLine` — Sweeping gradient glow line
+- `PulseRingBorder` — Pulsing border ring for icons
+- `PageTransitionWrapper` — Smooth page entry animation
+- `useMotionSafe` — Hook for prefers-reduced-motion support (all animations respect this)
 
 **Brand Assets**:
 - Logo: `attached_assets/Frame_1_1774329303899.png` (imported as `nexafinLogo`)

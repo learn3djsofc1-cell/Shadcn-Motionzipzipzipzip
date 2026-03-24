@@ -11,6 +11,7 @@ import { signupSchema } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, Fingerprint } from "lucide-react";
+import { AnimatedHexGrid, FloatingOrb, ParticleField, PulsingRing, GlowLine, NetworkNodes } from "@/components/ui/svg-animations";
 import { z } from "zod";
 const nexafinLogo = "/nexafin-logo.png";
 
@@ -137,10 +138,15 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen bg-black flex">
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <AnimatedHexGrid opacity={0.04} />
+        <ParticleField count={18} className="opacity-25" />
+        <NetworkNodes className="opacity-60" />
         <div className="absolute inset-0">
-          <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-[#D9FF9A]/20 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/3 w-[300px] h-[300px] bg-[#D9FF9A]/10 rounded-full blur-[100px]" />
+          <FloatingOrb className="bg-[#D9FF9A]/20 blur-[120px] top-1/3 left-1/4" size={400} delay={0} />
+          <FloatingOrb className="bg-[#D9FF9A]/10 blur-[100px] bottom-1/4 right-1/3" size={300} delay={2.5} />
         </div>
+        <PulsingRing size={250} className="top-16 left-16 opacity-15" delay={0.5} />
+        <PulsingRing size={180} className="bottom-24 right-12 opacity-20" delay={2} />
 
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
           <motion.div
@@ -206,7 +212,8 @@ export default function SignupPage() {
             <p className="text-white/50">Set a password to generate your ZK ID</p>
           </div>
 
-          <Card className="bg-[#111] border border-white/10 shadow-2xl">
+          <Card className="bg-[#111] border border-white/10 shadow-2xl relative overflow-hidden">
+            <GlowLine className="top-0" />
             <CardContent className="pt-8 pb-8 px-8">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">

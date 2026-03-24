@@ -27,6 +27,7 @@ import {
   Sparkles,
   Lock,
 } from "lucide-react";
+import { DataFlowLines, GlowLine, PulseRingBorder } from "@/components/ui/svg-animations";
 
 interface Transaction {
   id: string;
@@ -248,10 +249,12 @@ export default function TransactionsPage() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center justify-center py-16 text-center"
+                className="flex flex-col items-center justify-center py-16 text-center relative"
               >
-                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6">
+                <DataFlowLines className="opacity-40" />
+                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6 relative">
                   <CreditCard className="w-12 h-12 text-[#D9FF9A]" />
+                  <PulseRingBorder />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-3">Your Ledger Awaits</h3>
                 <p className="text-white/50 max-w-md mb-8 leading-relaxed">

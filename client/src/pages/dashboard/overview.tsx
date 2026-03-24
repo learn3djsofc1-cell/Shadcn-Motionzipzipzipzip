@@ -20,6 +20,7 @@ import {
   Lock,
   Globe,
 } from "lucide-react";
+import { NetworkNodes, GlowLine, DataFlowLines } from "@/components/ui/svg-animations";
 import { useState } from "react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -94,6 +95,8 @@ export default function DashboardOverview() {
       {isNewUser ? (
         <motion.div {...fadeIn}>
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-white/10 p-6 sm:p-10">
+            <DataFlowLines />
+            <GlowLine className="top-0" />
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9FF9A]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#D9FF9A]/5 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2" />
             
@@ -128,6 +131,8 @@ export default function DashboardOverview() {
       ) : (
         <motion.div {...fadeIn}>
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-[#D9FF9A]/20 p-6 sm:p-8">
+            <NetworkNodes className="opacity-40" />
+            <GlowLine className="top-0" />
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#D9FF9A]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             
             <div className="relative z-10">

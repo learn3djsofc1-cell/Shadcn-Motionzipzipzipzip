@@ -22,6 +22,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { GlowLine, PulsingRing, PulseRingBorder } from "@/components/ui/svg-animations";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import {
@@ -307,10 +308,12 @@ export default function TopUpPage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="max-w-2xl mx-auto"
               >
-                <Card className="border border-[#D9FF9A]/20 bg-[#D9FF9A]/5 rounded-2xl">
+                <Card className="border border-[#D9FF9A]/20 bg-[#D9FF9A]/5 rounded-2xl relative overflow-hidden">
+                  <GlowLine className="top-0" />
                   <CardContent className="p-6 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-[#D9FF9A]/10 flex items-center justify-center mx-auto mb-4">
+                    <div className="w-16 h-16 rounded-2xl bg-[#D9FF9A]/10 flex items-center justify-center mx-auto mb-4 relative">
                       <Wallet className="w-8 h-8 text-[#D9FF9A]" />
+                      <PulseRingBorder borderRadius="rounded-2xl" duration={2.5} />
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Create {selectedCrypto.symbol} Wallet</h3>
                     <p className="text-white/50 mb-6">
