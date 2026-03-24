@@ -26,7 +26,7 @@ Auth pages (Login/Signup) feature solid black backgrounds with dark card contain
 - **Frontend**: React 18, TypeScript, Wouter, TanStack React Query, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod.
 - **Backend**: Node.js with Express, TypeScript (ESM), esbuild for production, Vite for development.
 - **API Style**: REST endpoints under `/api/*`.
-- **Data Storage**: Drizzle ORM with PostgreSQL dialect. Currently uses in-memory storage (`MemStorage`) with an interface ready for PostgreSQL migration. Drizzle Kit manages database migrations.
+- **Data Storage**: Drizzle ORM with PostgreSQL dialect. Uses `DatabaseStorage` backed by PostgreSQL. Drizzle Kit manages database schema (`npx drizzle-kit push`). Tables: `users`, `wallets`, `virtual_cards`, `newsletter_subscribers`.
 - **ZK ID Authentication**: Users sign up with a password, and a unique ZK ID is generated. Login requires ZK ID and password. Session storage uses PostgreSQL with `express-session` and `connect-pg-simple`. Passwords are hashed with `bcryptjs`.
 - **Virtual Cards**: Supports Visa (linked to SOL wallet) and Mastercard (linked to ETH wallet) with real-time balance display.
 

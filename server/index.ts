@@ -20,6 +20,14 @@ if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET environment variable must be set");
 }
 
+if (!process.env.WALLET_ENCRYPTION_KEY) {
+  throw new Error("WALLET_ENCRYPTION_KEY environment variable must be set");
+}
+
+if (!/^[a-f0-9]{64}$/i.test(process.env.WALLET_ENCRYPTION_KEY)) {
+  throw new Error("WALLET_ENCRYPTION_KEY must be a 64-character hexadecimal string");
+}
+
 app.use(
   session({
     store: new PgSession({
@@ -82,7 +90,35 @@ app.use((req, res, next) => {
     if (path.startsWith("/api")) {
       let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
       if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
+        const sanitized = { ...capturedJsonResponse };
+        const sensitiveKeys = ["privateKey", "fullNumber", "cvv", "password", "encryptedPrivateKey", "qrCode"];
+        for (const key of sensitiveKeys) {
+          if (key in sanitized) sanitized[key] = "[REDACTED]";
+        }
+        if (sanitized.card) {
+          const cardCopy = { ...sanitized.card };
+          for (const key of sensitiveKeys) {
+            if (key in cardCopy) cardCopy[key] = "[REDACTED]";
+          }
+          sanitized.card = cardCopy;
+        }
+        if (sanitized.cards && Array.isArray(sanitized.cards)) {
+          sanitized.cards = sanitized.cards.map((c: any) => {
+            const cc = { ...c };
+            for (const key of sensitiveKeys) {
+              if (key in cc) cc[key] = "[REDACTED]";
+            }
+            return cc;
+          });
+        }
+        if (sanitized.wallet) {
+          const walletCopy = { ...sanitized.wallet };
+          for (const key of sensitiveKeys) {
+            if (key in walletCopy) walletCopy[key] = "[REDACTED]";
+          }
+          sanitized.wallet = walletCopy;
+        }
+        logLine += ` :: ${JSON.stringify(sanitized)}`;
       }
 
       log(logLine);
@@ -99,8 +135,8 @@ app.use((req, res, next) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
+    console.error("Unhandled error:", err);
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
