@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import nexafinLogo from "@assets/Frame_1_1774329303899.png";
+const nexafinLogo = "/nexafin-logo.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [

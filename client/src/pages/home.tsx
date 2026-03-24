@@ -35,7 +35,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import nexafinLogo from "@assets/Frame_1_1774329303899.png";
+const nexafinLogo = "/nexafin-logo.png";
 
 const fadeIn = {
   initial: { opacity: 0, y: 30 },
@@ -46,6 +46,179 @@ const fadeIn = {
 const stagger = {
   animate: { transition: { staggerChildren: 0.1 } },
 };
+
+function AnimatedHexGrid() {
+  return (
+    <svg className="absolute inset-0 w-full h-full opacity-[0.04] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="hexgrid" width="56" height="100" patternUnits="userSpaceOnUse" patternTransform="scale(2)">
+          <motion.path
+            d="M28 0L56 16.7V50L28 66.7L0 50V16.7Z"
+            fill="none"
+            stroke="#D9FF9A"
+            strokeWidth="0.5"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 3, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" }}
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hexgrid)" />
+    </svg>
+  );
+}
+
+function FloatingOrb({ className, delay = 0, size = 120 }: { className?: string; delay?: number; size?: number }) {
+  return (
+    <motion.div
+      className={`absolute rounded-full pointer-events-none ${className}`}
+      style={{ width: size, height: size }}
+      animate={{
+        y: [0, -20, 0, 15, 0],
+        x: [0, 10, 0, -10, 0],
+        scale: [1, 1.05, 1, 0.97, 1],
+      }}
+      transition={{
+        duration: 8,
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay,
+      }}
+    />
+  );
+}
+
+function AnimatedShield() {
+  return (
+    <motion.svg
+      width="48"
+      height="48"
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="text-[#D9FF9A]"
+    >
+      <motion.path
+        d="M24 4L6 12V22C6 33.1 13.7 43.5 24 46C34.3 43.5 42 33.1 42 22V12L24 4Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        fill="none"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 2, ease: "easeInOut" }}
+      />
+      <motion.path
+        d="M17 24L22 29L31 20"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+        initial={{ pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 1.5 }}
+      />
+    </motion.svg>
+  );
+}
+
+function AnimatedCircuitLines() {
+  return (
+    <svg className="absolute bottom-0 left-0 w-full h-32 opacity-[0.06] pointer-events-none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <motion.line
+        x1="0" y1="80" x2="100%" y2="80"
+        stroke="#D9FF9A"
+        strokeWidth="1"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+      />
+      <motion.line
+        x1="20%" y1="40" x2="80%" y2="40"
+        stroke="#D9FF9A"
+        strokeWidth="0.5"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.5, delay: 0.3, ease: "easeOut" }}
+      />
+      <motion.circle
+        cx="20%" cy="80" r="4"
+        fill="#D9FF9A"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.8 }}
+      />
+      <motion.circle
+        cx="50%" cy="80" r="4"
+        fill="#D9FF9A"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 1 }}
+      />
+      <motion.circle
+        cx="80%" cy="80" r="4"
+        fill="#D9FF9A"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 1.2 }}
+      />
+      <motion.line
+        x1="20%" y1="80" x2="20%" y2="40"
+        stroke="#D9FF9A"
+        strokeWidth="0.5"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 1.5 }}
+      />
+      <motion.line
+        x1="80%" y1="80" x2="80%" y2="40"
+        stroke="#D9FF9A"
+        strokeWidth="0.5"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 1.7 }}
+      />
+    </svg>
+  );
+}
+
+function SectionDivider() {
+  return (
+    <div className="relative h-24 overflow-hidden">
+      <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1200 100">
+        <motion.path
+          d="M0 50 Q300 10, 600 50 T1200 50"
+          stroke="#D9FF9A"
+          strokeWidth="1"
+          fill="none"
+          opacity="0.15"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 2, ease: "easeOut" }}
+        />
+        <motion.path
+          d="M0 60 Q300 90, 600 60 T1200 60"
+          stroke="#D9FF9A"
+          strokeWidth="0.5"
+          fill="none"
+          opacity="0.08"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 2, delay: 0.5, ease: "easeOut" }}
+        />
+      </svg>
+    </div>
+  );
+}
 
 function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -139,9 +312,11 @@ function Navigation() {
 function HeroSection() {
   return (
     <section className="relative min-h-screen bg-black overflow-hidden flex items-center">
+      <AnimatedHexGrid />
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#D9FF9A]/20 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#D9FF9A]/10 rounded-full blur-[120px]" />
+        <FloatingOrb className="bg-[#D9FF9A]/20 blur-[150px] top-1/4 left-1/4" size={500} delay={0} />
+        <FloatingOrb className="bg-[#D9FF9A]/10 blur-[120px] bottom-1/4 right-1/4" size={400} delay={2} />
+        <FloatingOrb className="bg-[#D9FF9A]/5 blur-[100px] top-1/2 right-1/3" size={200} delay={4} />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20">
@@ -153,9 +328,9 @@ function HeroSection() {
         >
           <motion.div
             variants={fadeIn}
-            className="inline-flex items-center gap-2 bg-[#D9FF9A]/10 border border-[#D9FF9A]/30 rounded-full px-4 py-2 mb-8"
+            className="inline-flex items-center gap-3 bg-[#D9FF9A]/10 border border-[#D9FF9A]/30 rounded-full px-5 py-2.5 mb-8"
           >
-            <Shield className="w-4 h-4 text-[#D9FF9A]" />
+            <AnimatedShield />
             <span className="text-[#D9FF9A] text-sm font-medium">Privacy-First Finance, Powered by ZK</span>
           </motion.div>
 
@@ -291,7 +466,8 @@ function FeaturesSection() {
   ];
 
   return (
-    <section id="features" className="py-24 bg-black">
+    <section id="features" className="relative py-24 bg-black">
+      <AnimatedCircuitLines />
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -744,10 +920,15 @@ export default function Home() {
     <div className="min-h-screen bg-black">
       <Navigation />
       <HeroSection />
+      <SectionDivider />
       <FeaturesSection />
+      <SectionDivider />
       <HowItWorksSection />
+      <SectionDivider />
       <PricingSection />
+      <SectionDivider />
       <FAQSection />
+      <SectionDivider />
       <CTASection />
       <Footer />
     </div>

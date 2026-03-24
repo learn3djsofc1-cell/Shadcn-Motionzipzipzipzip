@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, ArrowRight, Eye, EyeOff, CheckCircle2, Copy, Shield, Sparkles, Zap, Fingerprint } from "lucide-react";
 import { z } from "zod";
-import nexafinLogo from "@assets/Frame_1_1774329303899.png";
+const nexafinLogo = "/nexafin-logo.png";
 
 const formSchema = signupSchema.extend({
   confirmPassword: z.string(),
