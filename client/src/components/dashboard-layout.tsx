@@ -162,8 +162,9 @@ function DesktopSidebar() {
 
   return (
     <aside className="hidden lg:flex flex-col w-64 min-h-screen bg-[#0a0a0a] border-r border-white/10">
-      <div className="p-5 border-b border-white/10">
-        <Link href="/" className="flex items-center gap-2">
+      <div className="p-5 border-b border-white/10 relative overflow-hidden">
+        <GlowLine className="bottom-0" />
+        <Link href="/" className="flex items-center gap-2 relative z-10">
           <img src={nexafinLogo} alt="Nexa.Fin" className="w-8 h-8" />
           <span className="font-bold text-lg text-[#D9FF9A]">Nexa.Fin</span>
         </Link>

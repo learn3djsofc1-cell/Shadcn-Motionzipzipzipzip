@@ -201,33 +201,20 @@ export default function TopUpPage() {
         <p className="text-white/50 mt-1">Add crypto to your privacy-protected wallet</p>
       </div>
 
-      <div className="flex items-center justify-center gap-2 sm:gap-4 mb-8">
-        {steps.map((s, i) => (
-          <div key={s.num} className="flex items-center">
-            <motion.div
+      <div className="flex flex-col items-center gap-3 mb-8">
+        <StepProgressConnector steps={3} currentStep={step} />
+        <div className="flex items-center justify-center gap-8 sm:gap-16">
+          {steps.map((s) => (
+            <motion.span
+              key={s.num}
               initial={false}
-              animate={{
-                backgroundColor: step >= s.num ? "#D9FF9A" : "rgba(255,255,255,0.1)",
-                scale: step === s.num ? 1.1 : 1,
-              }}
-              className="flex items-center gap-2 px-4 py-2 rounded-full"
+              animate={{ color: step >= s.num ? "#D9FF9A" : "rgba(255,255,255,0.4)" }}
+              className="text-xs sm:text-sm font-medium"
             >
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${
-                step >= s.num ? "bg-black text-[#D9FF9A]" : "bg-white/10 text-white/50"
-              }`}>
-                {step > s.num ? <CheckCircle2 className="w-4 h-4" /> : s.num}
-              </span>
-              <span className={`text-sm font-medium hidden sm:block ${
-                step >= s.num ? "text-black" : "text-white/50"
-              }`}>
-                {s.label}
-              </span>
-            </motion.div>
-            {i < steps.length - 1 && (
-              <div className={`w-8 sm:w-12 h-0.5 mx-2 ${step > s.num ? "bg-[#D9FF9A]" : "bg-white/10"}`} />
-            )}
-          </div>
-        ))}
+              {s.label}
+            </motion.span>
+          ))}
+        </div>
       </div>
 
       <AnimatePresence mode="wait">

@@ -108,8 +108,12 @@ export default function LoginPage() {
           transition={{ duration: 0.5 }}
           className="w-full max-w-md"
         >
-          <div className="text-center mb-8 lg:hidden">
-            <Link href="/" className="inline-flex items-center gap-2 mb-6">
+          <div className="text-center mb-8 lg:hidden relative">
+            <div className="absolute inset-0 -m-6 overflow-hidden pointer-events-none">
+              <AnimatedHexGrid opacity={0.03} />
+              <PulsingRing size={120} className="top-0 right-0 opacity-15" delay={0} />
+            </div>
+            <Link href="/" className="inline-flex items-center gap-2 mb-6 relative z-10">
               <img src={nexafinLogo} alt="Nexa.Fin" className="w-10 h-10" />
               <span className="text-xl font-bold text-[#D9FF9A]">Nexa.Fin</span>
             </Link>

@@ -146,6 +146,8 @@ function Card3D({
               )}
             </div>
 
+            <AnimatedChipNFC className="my-1" />
+
             <div className="space-y-4">
               <div>
                 <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Card Number</p>
