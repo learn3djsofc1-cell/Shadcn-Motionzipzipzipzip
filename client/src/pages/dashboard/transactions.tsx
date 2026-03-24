@@ -27,7 +27,7 @@ import {
   Sparkles,
   Lock,
 } from "lucide-react";
-import { DataFlowLines, GlowLine, PulseRingBorder } from "@/components/ui/svg-animations";
+import { DataFlowLines, GlowLine, PulseRingBorder, PageTransitionWrapper } from "@/components/ui/svg-animations";
 
 interface Transaction {
   id: string;
@@ -121,7 +121,7 @@ export default function TransactionsPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
+    <PageTransitionWrapper className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <motion.div
@@ -252,6 +252,8 @@ export default function TransactionsPage() {
                 className="flex flex-col items-center justify-center py-16 text-center relative"
               >
                 <DataFlowLines className="opacity-40" />
+                <div className="absolute left-8 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-[#D9FF9A]/20 to-transparent pointer-events-none" />
+                <div className="absolute right-8 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-[#D9FF9A]/20 to-transparent pointer-events-none" />
                 <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6 relative">
                   <CreditCard className="w-12 h-12 text-[#D9FF9A]" />
                   <PulseRingBorder />
@@ -423,6 +425,6 @@ export default function TransactionsPage() {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </PageTransitionWrapper>
   );
 }

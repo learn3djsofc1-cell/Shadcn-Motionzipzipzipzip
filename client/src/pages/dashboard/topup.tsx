@@ -22,7 +22,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { GlowLine, PulsingRing, PulseRingBorder } from "@/components/ui/svg-animations";
+import { GlowLine, PulsingRing, PulseRingBorder, StepProgressConnector, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import {
@@ -187,7 +187,7 @@ export default function TopUpPage() {
   ];
 
   return (
-    <div className="space-y-8 max-w-4xl mx-auto">
+    <PageTransitionWrapper className="space-y-8 max-w-4xl mx-auto">
       <div>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -690,6 +690,6 @@ export default function TopUpPage() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </PageTransitionWrapper>
   );
 }

@@ -32,7 +32,11 @@ Auth pages (Login/Signup) feature solid black backgrounds with dark card contain
 - `NetworkNodes` — Connected node graph visualization
 - `GlowLine` — Sweeping gradient glow line
 - `PulseRingBorder` — Pulsing border ring for icons
-- `PageTransitionWrapper` — Smooth page entry animation
+- `AnimatedChipNFC` — Card chip with animated NFC waves
+- `StepProgressConnector` — Animated step dots with progress connectors
+- `AnimatedVerificationBadge` — Shield badge with draw-on check animation
+- `MobileNavIndicator` — Animated active indicator for mobile nav
+- `PageTransitionWrapper` — Smooth page entry animation (wraps all dashboard pages)
 - `useMotionSafe` — Hook for prefers-reduced-motion support (all animations respect this)
 
 **Brand Assets**:

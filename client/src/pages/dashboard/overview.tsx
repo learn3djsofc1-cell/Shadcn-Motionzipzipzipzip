@@ -20,7 +20,7 @@ import {
   Lock,
   Globe,
 } from "lucide-react";
-import { NetworkNodes, GlowLine, DataFlowLines } from "@/components/ui/svg-animations";
+import { NetworkNodes, GlowLine, DataFlowLines, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { useState } from "react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -91,7 +91,7 @@ export default function DashboardOverview() {
   const cards = cardsData?.cards ?? [];
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
+    <PageTransitionWrapper className="space-y-6 max-w-6xl mx-auto">
       {isNewUser ? (
         <motion.div {...fadeIn}>
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#111] to-[#0a0a0a] border border-white/10 p-6 sm:p-10">
@@ -456,6 +456,6 @@ export default function DashboardOverview() {
           ))}
         </div>
       </motion.div>
-    </div>
+    </PageTransitionWrapper>
   );
 }

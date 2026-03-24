@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
-import { GlowLine, DataFlowLines, PulseRingBorder } from "@/components/ui/svg-animations";
+import { GlowLine, DataFlowLines, PulseRingBorder, AnimatedChipNFC, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 
@@ -625,7 +625,7 @@ export default function CardsPage() {
   }
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
+    <PageTransitionWrapper className="space-y-8 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <motion.div
@@ -695,6 +695,7 @@ export default function CardsPage() {
               <CreditCard className="w-12 h-12 text-[#D9FF9A]" />
               <PulseRingBorder />
             </div>
+            <AnimatedChipNFC className="mb-4" />
             <h3 className="text-2xl font-bold text-white mb-3">Your Card Vault is Empty</h3>
             <p className="text-white/50 mb-8 leading-relaxed">
               Create your first privacy-protected virtual card. Spend anywhere cards are accepted while keeping your crypto secure.
@@ -760,6 +761,6 @@ export default function CardsPage() {
           isPending={createCardMutation.isPending}
         />
       </AnimatePresence>
-    </div>
+    </PageTransitionWrapper>
   );
 }

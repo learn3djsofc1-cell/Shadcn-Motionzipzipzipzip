@@ -24,7 +24,7 @@ import {
   AlertTriangle,
   Loader2,
 } from "lucide-react";
-import { GlowLine, useMotionSafe } from "@/components/ui/svg-animations";
+import { GlowLine, useMotionSafe, AnimatedVerificationBadge, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -105,7 +105,7 @@ export default function SettingsPage() {
   const completedSteps = verificationLevels.filter(l => l.completed).length;
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
+    <PageTransitionWrapper className="space-y-8 max-w-6xl mx-auto">
       <div>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -324,9 +324,12 @@ export default function SettingsPage() {
                 <Card className="border border-white/10 bg-[#111] rounded-2xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-6">
-                      <div>
-                        <h3 className="text-xl font-bold text-white">Verification Ladder</h3>
-                        <p className="text-white/50 text-sm">Unlock higher spending limits</p>
+                      <div className="flex items-center gap-4">
+                        <AnimatedVerificationBadge className="flex-shrink-0" />
+                        <div>
+                          <h3 className="text-xl font-bold text-white">Verification Ladder</h3>
+                          <p className="text-white/50 text-sm">Unlock higher spending limits</p>
+                        </div>
                       </div>
                       <Badge className="bg-[#D9FF9A] text-black font-semibold px-3 py-1">
                         {currentLevel?.name} Tier
@@ -489,6 +492,6 @@ export default function SettingsPage() {
           </AnimatePresence>
         </div>
       </div>
-    </div>
+    </PageTransitionWrapper>
   );
 }

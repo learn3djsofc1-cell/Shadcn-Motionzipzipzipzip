@@ -96,10 +96,10 @@ export function AnimatedShieldIcon({ size = 20, className = "" }: { size?: numbe
 export function AnimatedCircuitLines({ className = "" }: { className?: string }) {
   const animate = useMotionSafe();
   const animProps = animate
-    ? { initial: { pathLength: 0 } as any, whileInView: { pathLength: 1 } as any, viewport: { once: true } }
+    ? { initial: { pathLength: 0 }, whileInView: { pathLength: 1 }, viewport: { once: true } }
     : {};
   const scaleProps = animate
-    ? { initial: { scale: 0 } as any, whileInView: { scale: 1 } as any, viewport: { once: true } }
+    ? { initial: { scale: 0 }, whileInView: { scale: 1 }, viewport: { once: true } }
     : {};
 
   return (
@@ -301,6 +301,145 @@ export function PulseRingBorder({
       className={`absolute inset-0 ${borderRadius} border-2 border-[#D9FF9A]/20 pointer-events-none ${className}`}
       animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0, 0.5] }}
       transition={{ duration, repeat: Infinity, ease: "easeInOut" }}
+    />
+  );
+}
+
+export function AnimatedChipNFC({ className = "" }: { className?: string }) {
+  const animate = useMotionSafe();
+  return (
+    <svg
+      className={`pointer-events-none ${className}`}
+      width="48"
+      height="36"
+      viewBox="0 0 48 36"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect x="2" y="6" width="20" height="16" rx="3" stroke={BRAND} strokeWidth="1.5" fill={`${BRAND}20`} />
+      <line x1="8" y1="6" x2="8" y2="22" stroke={BRAND} strokeWidth="0.5" opacity={0.4} />
+      <line x1="14" y1="6" x2="14" y2="22" stroke={BRAND} strokeWidth="0.5" opacity={0.4} />
+      <line x1="2" y1="14" x2="22" y2="14" stroke={BRAND} strokeWidth="0.5" opacity={0.4} />
+      {[0, 1, 2].map((i) => (
+        <motion.path
+          key={i}
+          d={`M ${30 + i * 5} ${18 - i * 4} C ${34 + i * 5} ${14 - i * 4} ${34 + i * 5} ${22 + i * 4} ${30 + i * 5} ${18 + i * 4}`}
+          stroke={BRAND}
+          strokeWidth="1.5"
+          fill="none"
+          strokeLinecap="round"
+          initial={animate ? { pathLength: 0, opacity: 0 } : undefined}
+          animate={animate ? { pathLength: 1, opacity: [0, 0.8, 0.4] } : { pathLength: 1, opacity: 0.4 }}
+          transition={animate ? { duration: 1, delay: 0.3 + i * 0.2, repeat: Infinity, repeatDelay: 2 } : { duration: 0 }}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export function StepProgressConnector({
+  steps,
+  currentStep,
+  className = "",
+}: {
+  steps: number;
+  currentStep: number;
+  className?: string;
+}) {
+  const animate = useMotionSafe();
+  return (
+    <div className={`flex items-center gap-0 ${className}`}>
+      {Array.from({ length: steps }).map((_, i) => (
+        <div key={i} className="flex items-center">
+          <motion.div
+            className={`w-3 h-3 rounded-full border-2 flex-shrink-0 ${
+              i < currentStep
+                ? "bg-[#D9FF9A] border-[#D9FF9A]"
+                : i === currentStep
+                ? "border-[#D9FF9A] bg-transparent"
+                : "border-white/20 bg-transparent"
+            }`}
+            initial={animate ? { scale: 0 } : false}
+            animate={{ scale: 1 }}
+            transition={animate ? { delay: i * 0.15, type: "spring" } : { duration: 0 }}
+          />
+          {i < steps - 1 && (
+            <div className="w-8 h-0.5 bg-white/10 relative overflow-hidden">
+              <motion.div
+                className="absolute inset-0 bg-[#D9FF9A]"
+                initial={animate ? { scaleX: 0 } : false}
+                animate={{ scaleX: i < currentStep ? 1 : 0 }}
+                style={{ transformOrigin: "left" }}
+                transition={animate ? { delay: i * 0.15 + 0.1, duration: 0.4 } : { duration: 0 }}
+              />
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function AnimatedVerificationBadge({ className = "" }: { className?: string }) {
+  const animate = useMotionSafe();
+  return (
+    <motion.svg
+      className={`pointer-events-none ${className}`}
+      width="56"
+      height="56"
+      viewBox="0 0 56 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      initial={animate ? { scale: 0.8, opacity: 0 } : false}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={animate ? { type: "spring", stiffness: 200, damping: 15 } : { duration: 0 }}
+    >
+      <motion.path
+        d="M28 4L8 14V28C8 40 16.8 50.4 28 52C39.2 50.4 48 40 48 28V14L28 4Z"
+        stroke={BRAND}
+        strokeWidth="2"
+        fill={`${BRAND}10`}
+        initial={animate ? { pathLength: 0 } : undefined}
+        animate={{ pathLength: 1 }}
+        transition={animate ? { duration: 1.2, ease: "easeOut" } : { duration: 0 }}
+      />
+      <motion.path
+        d="M20 28L26 34L38 22"
+        stroke={BRAND}
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={animate ? { pathLength: 0 } : undefined}
+        animate={{ pathLength: 1 }}
+        transition={animate ? { duration: 0.6, delay: 0.8, ease: "easeOut" } : { duration: 0 }}
+      />
+      {animate && (
+        <motion.circle
+          cx="28"
+          cy="28"
+          r="26"
+          stroke={BRAND}
+          strokeWidth="1"
+          fill="none"
+          opacity={0.2}
+          animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0, 0.2] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        />
+      )}
+    </motion.svg>
+  );
+}
+
+export function MobileNavIndicator({ className = "" }: { className?: string }) {
+  const animate = useMotionSafe();
+  return (
+    <motion.div
+      className={`h-0.5 bg-[#D9FF9A] rounded-full ${className}`}
+      layoutId="mobile-nav-indicator"
+      initial={animate ? { opacity: 0, scaleX: 0 } : false}
+      animate={{ opacity: 1, scaleX: 1 }}
+      transition={animate ? { type: "spring", stiffness: 300, damping: 25 } : { duration: 0 }}
     />
   );
 }

@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { GlowLine } from "@/components/ui/svg-animations";
+import { GlowLine, MobileNavIndicator, PageTransitionWrapper } from "@/components/ui/svg-animations";
 import { Button } from "@/components/ui/button";
 import {
   LayoutDashboard,
@@ -81,7 +81,7 @@ function MobileNav({ onClose }: { onClose: () => void }) {
                   <motion.div
                     onClick={onClose}
                     whileTap={{ scale: 0.98 }}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all relative ${
                       isActive 
                         ? "bg-[#D9FF9A] text-black" 
                         : "text-white/60 hover:bg-white/5 hover:text-white"
@@ -89,6 +89,7 @@ function MobileNav({ onClose }: { onClose: () => void }) {
                   >
                     <item.icon className={`w-5 h-5 ${isActive ? "text-black" : ""}`} />
                     <span className="font-medium">{item.title}</span>
+                    {isActive && <MobileNavIndicator className="absolute bottom-0 left-4 right-4" />}
                   </motion.div>
                 </Link>
               );
