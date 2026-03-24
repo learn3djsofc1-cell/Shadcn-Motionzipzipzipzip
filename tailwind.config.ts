@@ -75,6 +75,12 @@ export default {
           foreground: "hsl(var(--sidebar-accent-foreground) / <alpha-value>)",
           border: "var(--sidebar-accent-border)"
         },
+        nexa: {
+          lime: "#D9FF9A",
+          "lime-hover": "#C4E888",
+          "lime-dark": "#B8E070",
+          "lime-muted": "rgba(217, 255, 154, 0.1)",
+        },
         status: {
           online: "rgb(34 197 94)",
           away: "rgb(245 158 11)",
