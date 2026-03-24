@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { GlowLine, MobileNavIndicator, PageTransitionWrapper } from "@/components/ui/svg-animations";
+import { GlowLine, MobileNavIndicator } from "@/components/ui/svg-animations";
 import { Button } from "@/components/ui/button";
 import {
   LayoutDashboard,
