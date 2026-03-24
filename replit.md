@@ -1,8 +1,8 @@
-# NeonTap
+# Nexa.Fin
 
 ## Overview
 
-NeonTap is a non-custodial service enabling instant conversion of cryptocurrency into virtual payment cards (Mastercard/partner rails). It focuses on sovereign spending by allowing users to retain custody of funds until issuance, offering high privacy through zero-knowledge (ZK) proofs, and providing instant fiat conversion via liquidity partners. The service aims for broad merchant acceptance and targets crypto holders, privacy-conscious users, freelancers, and travelers. Key capabilities include instant card issuance (under 60 seconds), high privacy without mandatory KYC for low-value cards, and a non-custodial design.
+Nexa.Fin is a privacy-first crypto-to-virtual-card platform enabling instant conversion of cryptocurrency (SOL & ETH) into virtual Visa/Mastercard payment cards. It features zero-knowledge (ZK) identity verification, non-custodial wallet design, and AES-256 encryption for maximum financial privacy without traditional KYC.
 
 ## User Preferences
 
@@ -11,16 +11,20 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### UI/UX Decisions
-The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and TanStack React Query for state management. Styling is handled by Tailwind CSS with shadcn/ui for components, and Framer Motion for animations. Forms use React Hook Form with Zod validation. The typography uses Chakra Petch font for a tech-forward aesthetic. 
+The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and TanStack React Query for state management. Styling is handled by Tailwind CSS with shadcn/ui for components, and Framer Motion for animations. Forms use React Hook Form with Zod validation. Typography uses Inter font.
 
 **Dark Mode Theme**: The application uses a dark theme with:
 - **Primary Background**: Black (#000000)
-- **Primary Accent**: Red (#F81819)
-- **Secondary Accent Shades**: #E01617, #C91415
+- **Primary Accent**: Lime-green (#D9FF9A) — HSL: 77 100% 80%
 - **Card Backgrounds**: Dark gray (#111111) with white/10 borders
-- **Text**: White with opacity variations (100%, 80%, 70%, 60%)
+- **Text**: White with opacity variations (100%, 80%, 70%, 60%, 50%, 40%)
 
-Auth pages (Login/Signup) feature solid black backgrounds with dark card containers. The dashboard uses dark sidebar navigation with red accents. Virtual cards use dark gradients with red highlights.
+Auth pages (Login/Signup) feature solid black backgrounds with dark card containers. The dashboard uses dark sidebar navigation with lime-green accents. Virtual cards use dark gradients with lime-green highlights.
+
+**Brand Assets**:
+- Logo: `attached_assets/Frame_1_1774329303899.png` (imported as `nexafinLogo`)
+- Favicon: `client/public/favicon.png`
+- X/Twitter: https://x.com/NexaFinBank
 
 ### Technical Implementations
 - **Frontend**: React 18, TypeScript, Wouter, TanStack React Query, Tailwind CSS, shadcn/ui, Framer Motion, React Hook Form, Zod.
@@ -29,23 +33,20 @@ Auth pages (Login/Signup) feature solid black backgrounds with dark card contain
 - **Data Storage**: Drizzle ORM with PostgreSQL dialect. Uses `DatabaseStorage` backed by PostgreSQL. Drizzle Kit manages database schema (`npx drizzle-kit push`). Tables: `users`, `wallets`, `virtual_cards`, `newsletter_subscribers`.
 - **ZK ID Authentication**: Users sign up with a password, and a unique ZK ID is generated. Login requires ZK ID and password. Session storage uses PostgreSQL with `express-session` and `connect-pg-simple`. Passwords are hashed with `bcryptjs`.
 - **Virtual Cards**: Supports Visa (linked to SOL wallet) and Mastercard (linked to ETH wallet) with real-time balance display.
+- **Security**: Log sanitization for sensitive fields (privateKey, fullNumber, CVV), fail-fast WALLET_ENCRYPTION_KEY validation at startup, AES-256 wallet encryption.
 
 ### Feature Specifications
-- **Core User Flow**: Choose amount & currency, select payment method (SOL, ETH, USDC), send payment to smart contract, ZK proof + fiat conversion, instant card delivery.
+- **Core User Flow**: Choose amount & currency, select payment method (SOL, ETH), send payment, ZK proof + fiat conversion, instant card delivery.
 - **Privacy Model**: Non-custodial, ZK proofs for fund provenance without revealing identity, ephemeral card reveal in encrypted sessions, minimal metadata retention.
-- **Product Variants**:
-    - **Free Privacy Card**: No KYC, up to $500, single issuance, non-reloadable.
-    - **Pro Card**: Light KYC, $500–$5,000, repeatable, optional account.
-    - **Business / High Volume**: Full KYC, high limits, reloadable virtual cards.
-    - **One-time Disposable**: No KYC, varying limits, short TTL.
-- **Monetization**: Spread/conversion fee, issuance fee, subscription tiers, revenue share with issuing partners, value-added services.
-- **Dashboard Features**: Balance display, quick actions, stats, recent activity, virtual card gallery (create, freeze/unfreeze, CVV reveal), filterable transaction table, multi-crypto top-up, profile management, 2FA, password change, verification levels.
+- **Product Tiers**:
+    - **Starter** (Free): 1 virtual card, 1 wallet, $500/month limit.
+    - **Pro** ($9.99/mo): Unlimited cards, multi-chain wallets, $10,000/month limit.
+    - **Enterprise** (Custom): No limits, API access, dedicated account manager.
+- **Dashboard Features**: Balance display, quick actions, stats, virtual card gallery (create, freeze/unfreeze, CVV reveal), transaction table, multi-crypto top-up, profile management, verification levels.
 
 ### System Design Choices
-- **Modules**: Client (web/mobile), Gateway Smart Contracts (cross-chain fund locking), ZK Service (prover/verifier), Fiat Settlement Layer (off-chain partners), Card Issuance Engine, Encryption & Key Management, Monitoring & Risk Engine.
-- **Data Flow**: User → Smart Contract (lock) → ZK proof → Settlement Partner → Card Issuer → User (encrypted card).
-- **Security**: Non-custodial design, auditable ZK protocols, end-to-end encryption for card details, AES-256 for temporary server storage.
 - **Project Structure**: `client/` for frontend, `server/` for backend, `shared/` for common types/schemas, `attached_assets/` for static content.
+- **Security**: Non-custodial design, auditable ZK protocols, end-to-end encryption for card details, AES-256 for wallet keys.
 
 ## External Dependencies
 

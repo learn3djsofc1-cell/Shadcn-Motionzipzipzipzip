@@ -24,7 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import ghosttapLogo from "@assets/ghosttap-logo.png";
+import nexafinLogo from "@assets/Frame_1_1774329303899.png";
 import { useAuth } from "@/hooks/use-auth";
 
 const menuItems = [
@@ -62,8 +62,8 @@ function MobileNav({ onClose }: { onClose: () => void }) {
           <div className="p-5 border-b border-white/10">
             <div className="flex items-center justify-between">
               <Link href="/" className="flex items-center gap-2">
-                <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
-                <span className="font-bold text-[#FF6940]">GhostTap</span>
+                <img src={nexafinLogo} alt="Nexa.Fin" className="w-8 h-8" />
+                <span className="font-bold text-[#D9FF9A]">Nexa.Fin</span>
               </Link>
               <Button variant="ghost" size="icon" onClick={onClose} className="text-white/50 hover:text-white">
                 <X className="w-5 h-5" />
@@ -82,7 +82,7 @@ function MobileNav({ onClose }: { onClose: () => void }) {
                     whileTap={{ scale: 0.98 }}
                     className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                       isActive 
-                        ? "bg-[#FF6940] text-black" 
+                        ? "bg-[#D9FF9A] text-black" 
                         : "text-white/60 hover:bg-white/5 hover:text-white"
                     }`}
                   >
@@ -96,17 +96,17 @@ function MobileNav({ onClose }: { onClose: () => void }) {
 
           <div className="p-4 border-t border-white/10">
             <div className="flex items-center gap-3 px-4 py-3 mb-3 rounded-xl bg-white/5">
-              <div className="w-10 h-10 rounded-full bg-[#FF6940] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-[#D9FF9A] flex items-center justify-center">
                 <KeyRound className="w-5 h-5 text-black" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-[#FF6940] truncate">{user?.zkId?.slice(0, 12)}...</p>
+                <p className="text-sm font-medium text-[#D9FF9A] truncate">{user?.zkId?.slice(0, 12)}...</p>
                 <p className="text-xs text-white/40">Basic Plan</p>
               </div>
             </div>
             <Button 
               variant="ghost" 
-              className="w-full justify-start gap-3 text-white/60 hover:text-[#FF6940] hover:bg-[#FF6940]/10"
+              className="w-full justify-start gap-3 text-white/60 hover:text-[#D9FF9A] hover:bg-[#D9FF9A]/10"
               onClick={() => logout()}
             >
               <LogOut className="w-5 h-5" />
@@ -136,7 +136,7 @@ function BottomNav() {
                     whileTap={{ scale: 0.9 }}
                     className={`flex flex-col items-center gap-1 px-1 py-2 mx-0.5 rounded-xl transition-all ${
                       isActive 
-                        ? "bg-[#FF6940] text-black" 
+                        ? "bg-[#D9FF9A] text-black" 
                         : "text-white/40"
                     }`}
                   >
@@ -162,13 +162,13 @@ function DesktopSidebar() {
     <aside className="hidden lg:flex flex-col w-64 min-h-screen bg-[#0a0a0a] border-r border-white/10">
       <div className="p-5 border-b border-white/10">
         <Link href="/" className="flex items-center gap-2">
-          <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
-          <span className="font-bold text-lg text-[#FF6940]">GhostTap</span>
+          <img src={nexafinLogo} alt="Nexa.Fin" className="w-8 h-8" />
+          <span className="font-bold text-lg text-[#D9FF9A]">Nexa.Fin</span>
         </Link>
       </div>
 
-      <div className="mx-4 my-4 p-3 rounded-xl bg-[#FF6940]/5 border border-[#FF6940]/20">
-        <div className="flex items-center gap-2 text-[#FF6940]">
+      <div className="mx-4 my-4 p-3 rounded-xl bg-[#D9FF9A]/5 border border-[#D9FF9A]/20">
+        <div className="flex items-center gap-2 text-[#D9FF9A]">
           <Shield className="w-4 h-4" />
           <span className="text-xs font-medium">Privacy Mode Active</span>
         </div>
@@ -185,7 +185,7 @@ function DesktopSidebar() {
                 whileTap={{ scale: 0.98 }}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
                   isActive 
-                    ? "bg-[#FF6940] text-black shadow-lg shadow-[#FF6940]/20" 
+                    ? "bg-[#D9FF9A] text-black shadow-lg shadow-[#D9FF9A]/20" 
                     : "text-white/50 hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -210,13 +210,13 @@ function DesktopSidebar() {
               variant="ghost" 
               className="w-full justify-start gap-3 px-3 py-6 hover:bg-white/5 text-white rounded-xl"
             >
-              <Avatar className="w-10 h-10 border-2 border-[#FF6940]">
-                <AvatarFallback className="bg-[#FF6940] text-black">
+              <Avatar className="w-10 h-10 border-2 border-[#D9FF9A]">
+                <AvatarFallback className="bg-[#D9FF9A] text-black">
                   <KeyRound className="w-5 h-5" />
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 text-left min-w-0">
-                <p className="text-sm font-semibold truncate text-[#FF6940]">{zkIdShort}</p>
+                <p className="text-sm font-semibold truncate text-[#D9FF9A]">{zkIdShort}</p>
                 <p className="text-xs text-white/40">Basic Plan</p>
               </div>
               <ChevronDown className="w-4 h-4 text-white/40 flex-shrink-0" />
@@ -225,10 +225,10 @@ function DesktopSidebar() {
           <DropdownMenuContent align="start" className="w-56 bg-[#111] border-white/10 rounded-xl">
             <div className="px-3 py-2">
               <p className="text-xs text-white/40 mb-1">ZK Identity</p>
-              <p className="font-mono text-[10px] text-[#FF6940] break-all">{user?.zkId}</p>
+              <p className="font-mono text-[10px] text-[#D9FF9A] break-all">{user?.zkId}</p>
             </div>
             <DropdownMenuSeparator className="bg-white/10" />
-            <DropdownMenuItem asChild className="text-white/60 hover:text-[#FF6940] focus:bg-white/5 rounded-lg mx-1">
+            <DropdownMenuItem asChild className="text-white/60 hover:text-[#D9FF9A] focus:bg-white/5 rounded-lg mx-1">
               <Link href="/dashboard/settings">
                 <Settings className="w-4 h-4 mr-2" />
                 Account Settings
@@ -236,7 +236,7 @@ function DesktopSidebar() {
             </DropdownMenuItem>
             <DropdownMenuSeparator className="bg-white/10" />
             <DropdownMenuItem 
-              className="text-[#FF6940] focus:bg-[#FF6940]/10 rounded-lg mx-1" 
+              className="text-[#D9FF9A] focus:bg-[#D9FF9A]/10 rounded-lg mx-1" 
               onClick={() => logout()}
             >
               <LogOut className="w-4 h-4 mr-2" />
@@ -271,8 +271,8 @@ function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }) {
           </Button>
           
           <div className="lg:hidden flex items-center gap-2">
-            <img src={ghosttapLogo} alt="GhostTap" className="w-7 h-7" />
-            <span className="font-bold text-[#FF6940]">GhostTap</span>
+            <img src={nexafinLogo} alt="Nexa.Fin" className="w-7 h-7" />
+            <span className="font-bold text-[#D9FF9A]">Nexa.Fin</span>
           </div>
           
           <div className="hidden lg:flex items-center gap-3">
@@ -283,7 +283,7 @@ function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }) {
                 key={currentPage.title}
                 className="flex items-center gap-2"
               >
-                <currentPage.icon className="w-5 h-5 text-[#FF6940]" />
+                <currentPage.icon className="w-5 h-5 text-[#D9FF9A]" />
                 <h1 className="text-lg font-semibold text-white">{currentPage.title}</h1>
               </motion.div>
             )}
@@ -297,7 +297,7 @@ function DashboardHeader({ onMenuClick }: { onMenuClick: () => void }) {
             className="relative text-white/50 hover:text-white hover:bg-white/5"
           >
             <Bell className="w-5 h-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FF6940]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#D9FF9A]" />
           </Button>
         </div>
       </div>

@@ -88,7 +88,7 @@ export default function TransactionsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "completed":
-        return "bg-[#FF6940]/10 text-[#FF6940] border-[#FF6940]/20";
+        return "bg-[#D9FF9A]/10 text-[#D9FF9A] border-[#D9FF9A]/20";
       case "pending":
         return "bg-yellow-500/10 text-yellow-500 border-yellow-500/20";
       case "failed":
@@ -126,10 +126,10 @@ export default function TransactionsPage() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6940]/10 border border-[#FF6940]/20 mb-3"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D9FF9A]/10 border border-[#D9FF9A]/20 mb-3"
           >
-            <Shield className="w-3.5 h-3.5 text-[#FF6940]" />
-            <span className="text-xs text-[#FF6940] font-medium">Privacy-Protected Audit Log</span>
+            <Shield className="w-3.5 h-3.5 text-[#D9FF9A]" />
+            <span className="text-xs text-[#D9FF9A] font-medium">Privacy-Protected Audit Log</span>
           </motion.div>
           <h1 className="text-3xl font-bold text-white">Transactions</h1>
           <p className="text-white/50 mt-1">Your complete transaction history</p>
@@ -139,7 +139,7 @@ export default function TransactionsPage() {
             <button
               onClick={() => setViewMode("list")}
               className={`px-3 py-2 rounded-lg transition-all ${
-                viewMode === "list" ? "bg-[#FF6940] text-black" : "text-white/50 hover:text-white"
+                viewMode === "list" ? "bg-[#D9FF9A] text-black" : "text-white/50 hover:text-white"
               }`}
             >
               <LayoutList className="w-4 h-4" />
@@ -147,7 +147,7 @@ export default function TransactionsPage() {
             <button
               onClick={() => setViewMode("timeline")}
               className={`px-3 py-2 rounded-lg transition-all ${
-                viewMode === "timeline" ? "bg-[#FF6940] text-black" : "text-white/50 hover:text-white"
+                viewMode === "timeline" ? "bg-[#D9FF9A] text-black" : "text-white/50 hover:text-white"
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -156,7 +156,7 @@ export default function TransactionsPage() {
           <Button 
             variant="outline" 
             disabled={transactions.length === 0} 
-            className="rounded-xl border-white/10 text-white hover:bg-[#FF6940]/10 hover:text-[#FF6940] hover:border-[#FF6940]/30"
+            className="rounded-xl border-white/10 text-white hover:bg-[#D9FF9A]/10 hover:text-[#D9FF9A] hover:border-[#D9FF9A]/30"
           >
             <Download className="w-4 h-4 mr-2" />
             Export
@@ -171,9 +171,9 @@ export default function TransactionsPage() {
       >
         {[
           { label: "Total", value: stats.total, icon: CreditCard },
-          { label: "Completed", value: stats.completed, icon: CheckCircle2, color: "#FF6940" },
+          { label: "Completed", value: stats.completed, icon: CheckCircle2, color: "#D9FF9A" },
           { label: "Pending", value: stats.pending, icon: Clock, color: "#EAB308" },
-          { label: "Volume", value: `$${stats.volume.toFixed(0)}`, icon: Sparkles, color: "#FF6940" },
+          { label: "Volume", value: `$${stats.volume.toFixed(0)}`, icon: Sparkles, color: "#D9FF9A" },
         ].map((stat, i) => (
           <motion.div
             key={stat.label}
@@ -203,7 +203,7 @@ export default function TransactionsPage() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
                 <Input
                   placeholder="Search transactions..."
-                  className="pl-12 h-12 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#FF6940]/50"
+                  className="pl-12 h-12 rounded-xl bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D9FF9A]/50"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -217,8 +217,8 @@ export default function TransactionsPage() {
                     onClick={() => setTypeFilter(filter.value)}
                     className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                       typeFilter === filter.value
-                        ? "bg-[#FF6940] text-black"
-                        : "bg-white/5 text-white/60 border border-white/10 hover:border-[#FF6940]/30"
+                        ? "bg-[#D9FF9A] text-black"
+                        : "bg-white/5 text-white/60 border border-white/10 hover:border-[#D9FF9A]/30"
                     }`}
                   >
                     {filter.label}
@@ -250,17 +250,17 @@ export default function TransactionsPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center justify-center py-16 text-center"
               >
-                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FF6940]/20 to-[#FF6940]/5 flex items-center justify-center mb-6">
-                  <CreditCard className="w-12 h-12 text-[#FF6940]" />
+                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6">
+                  <CreditCard className="w-12 h-12 text-[#D9FF9A]" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-3">Your Ledger Awaits</h3>
                 <p className="text-white/50 max-w-md mb-8 leading-relaxed">
                   Every transaction you make is recorded here with full privacy protection. Your spending history, 
                   fully encrypted and only visible to you.
                 </p>
-                <div className="flex items-center gap-3 px-4 py-3 bg-[#FF6940]/5 border border-[#FF6940]/20 rounded-xl">
-                  <Lock className="w-5 h-5 text-[#FF6940]" />
-                  <span className="text-sm text-[#FF6940]">Zero-knowledge transaction audit trail</span>
+                <div className="flex items-center gap-3 px-4 py-3 bg-[#D9FF9A]/5 border border-[#D9FF9A]/20 rounded-xl">
+                  <Lock className="w-5 h-5 text-[#D9FF9A]" />
+                  <span className="text-sm text-[#D9FF9A]">Zero-knowledge transaction audit trail</span>
                 </div>
               </motion.div>
             ) : viewMode === "list" ? (
@@ -278,7 +278,7 @@ export default function TransactionsPage() {
                     >
                       <div className="flex items-center gap-4">
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                          tx.type === "payment" ? "bg-[#FF6940]/10 text-[#FF6940]" :
+                          tx.type === "payment" ? "bg-[#D9FF9A]/10 text-[#D9FF9A]" :
                           tx.type === "topup" ? "bg-emerald-500/10 text-emerald-500" : 
                           "bg-blue-500/10 text-blue-500"
                         }`}>
@@ -300,7 +300,7 @@ export default function TransactionsPage() {
                           <span className="ml-1.5">{tx.status}</span>
                         </Badge>
                         <p className={`font-bold text-lg ${
-                          tx.type === "payment" ? "text-white" : "text-[#FF6940]"
+                          tx.type === "payment" ? "text-white" : "text-[#D9FF9A]"
                         }`}>
                           {tx.type === "payment" ? "-" : "+"}${Math.abs(tx.amount).toFixed(2)}
                         </p>
@@ -312,7 +312,7 @@ export default function TransactionsPage() {
               </div>
             ) : (
               <div className="relative pl-8">
-                <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#FF6940] via-[#FF6940]/50 to-transparent" />
+                <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#D9FF9A] via-[#D9FF9A]/50 to-transparent" />
                 <AnimatePresence>
                   {filteredTransactions.map((tx, index) => (
                     <motion.div
@@ -323,7 +323,7 @@ export default function TransactionsPage() {
                       transition={{ delay: index * 0.1 }}
                       className="relative mb-6 last:mb-0"
                     >
-                      <div className="absolute -left-5 top-4 w-4 h-4 rounded-full bg-[#FF6940] border-4 border-[#111]" />
+                      <div className="absolute -left-5 top-4 w-4 h-4 rounded-full bg-[#D9FF9A] border-4 border-[#111]" />
                       <div 
                         onClick={() => setSelectedTransaction(tx)}
                         className="bg-white/5 rounded-2xl p-5 cursor-pointer hover:bg-white/[0.08] transition-all border border-transparent hover:border-white/10"
@@ -344,7 +344,7 @@ export default function TransactionsPage() {
                             <span>•••• {tx.cardLast4}</span>
                           </div>
                           <p className={`font-bold text-xl ${
-                            tx.type === "payment" ? "text-white" : "text-[#FF6940]"
+                            tx.type === "payment" ? "text-white" : "text-[#D9FF9A]"
                           }`}>
                             {tx.type === "payment" ? "-" : "+"}${Math.abs(tx.amount).toFixed(2)}
                           </p>
@@ -368,7 +368,7 @@ export default function TransactionsPage() {
             <div className="space-y-6 py-4">
               <div className="flex items-center gap-4">
                 <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${
-                  selectedTransaction.type === "payment" ? "bg-[#FF6940]/10 text-[#FF6940]" :
+                  selectedTransaction.type === "payment" ? "bg-[#D9FF9A]/10 text-[#D9FF9A]" :
                   selectedTransaction.type === "topup" ? "bg-emerald-500/10 text-emerald-500" : 
                   "bg-blue-500/10 text-blue-500"
                 }`}>
@@ -382,7 +382,7 @@ export default function TransactionsPage() {
 
               <div className="text-center py-4 border-y border-white/10">
                 <p className={`text-4xl font-bold ${
-                  selectedTransaction.type === "payment" ? "text-white" : "text-[#FF6940]"
+                  selectedTransaction.type === "payment" ? "text-white" : "text-[#D9FF9A]"
                 }`}>
                   {selectedTransaction.type === "payment" ? "-" : "+"}
                   ${Math.abs(selectedTransaction.amount).toFixed(2)}
@@ -414,7 +414,7 @@ export default function TransactionsPage() {
 
               <div className="p-4 rounded-xl bg-white/5">
                 <p className="text-white/40 text-sm mb-1">Transaction ID</p>
-                <p className="font-mono text-sm text-[#FF6940]">{selectedTransaction.id}</p>
+                <p className="font-mono text-sm text-[#D9FF9A]">{selectedTransaction.id}</p>
               </div>
             </div>
           )}

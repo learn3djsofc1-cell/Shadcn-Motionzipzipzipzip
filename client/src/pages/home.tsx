@@ -24,7 +24,6 @@ import {
   Fingerprint,
   RefreshCw,
   Twitter,
-  Ghost,
   Eye,
   Banknote,
 } from "lucide-react";
@@ -36,7 +35,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import ghosttapLogo from "@assets/ghosttap-logo.png";
+import nexafinLogo from "@assets/Frame_1_1774329303899.png";
 
 const fadeIn = {
   initial: { opacity: 0, y: 30 },
@@ -65,8 +64,8 @@ function Navigation() {
       <nav className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5">
-            <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
-            <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
+            <img src={nexafinLogo} alt="Nexa.Fin" className="w-8 h-8" />
+            <span className="text-xl font-bold text-[#D9FF9A]">Nexa.Fin</span>
           </a>
 
           <div className="hidden md:flex items-center gap-8">
@@ -74,7 +73,7 @@ function Navigation() {
               <a
                 key={item}
                 href={`#${item.toLowerCase().replace(/ /g, "-")}`}
-                className="text-sm text-white/60 hover:text-[#FF6940] transition-colors"
+                className="text-sm text-white/60 hover:text-[#D9FF9A] transition-colors"
               >
                 {item}
               </a>
@@ -83,12 +82,12 @@ function Navigation() {
 
           <div className="hidden md:flex items-center gap-3">
             <Link href="/login">
-              <Button variant="ghost" size="sm" className="text-white/80 hover:text-[#FF6940]">
+              <Button variant="ghost" size="sm" className="text-white/80 hover:text-[#D9FF9A]">
                 Sign In
               </Button>
             </Link>
             <Link href="/signup">
-              <Button size="sm" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-medium px-5">
+              <Button size="sm" className="bg-[#D9FF9A] text-black hover:bg-[#D9FF9A]/90 font-medium px-5">
                 Get Started
               </Button>
             </Link>
@@ -115,7 +114,7 @@ function Navigation() {
                 <a
                   key={item}
                   href={`#${item.toLowerCase().replace(/ /g, "-")}`}
-                  className="text-white/70 hover:text-[#FF6940] py-3 px-4 rounded-xl hover:bg-white/5 transition-all"
+                  className="text-white/70 hover:text-[#D9FF9A] py-3 px-4 rounded-xl hover:bg-white/5 transition-all"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item}
@@ -126,7 +125,7 @@ function Navigation() {
                   <Button variant="outline" className="w-full border-white/20 text-white">Sign In</Button>
                 </Link>
                 <Link href="/signup" className="flex-1">
-                  <Button className="w-full bg-[#FF6940] text-black">Get Started</Button>
+                  <Button className="w-full bg-[#D9FF9A] text-black">Get Started</Button>
                 </Link>
               </div>
             </div>
@@ -141,8 +140,8 @@ function HeroSection() {
   return (
     <section className="relative min-h-screen bg-black overflow-hidden flex items-center">
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#FF6940]/20 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#FF6940]/10 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#D9FF9A]/20 rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#D9FF9A]/10 rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20">
@@ -154,33 +153,33 @@ function HeroSection() {
         >
           <motion.div
             variants={fadeIn}
-            className="inline-flex items-center gap-2 bg-[#FF6940]/10 border border-[#FF6940]/30 rounded-full px-4 py-2 mb-8"
+            className="inline-flex items-center gap-2 bg-[#D9FF9A]/10 border border-[#D9FF9A]/30 rounded-full px-4 py-2 mb-8"
           >
-            <Ghost className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Invisible Payments, Real Freedom</span>
+            <Shield className="w-4 h-4 text-[#D9FF9A]" />
+            <span className="text-[#D9FF9A] text-sm font-medium">Privacy-First Finance, Powered by ZK</span>
           </motion.div>
 
           <motion.h1
             variants={fadeIn}
             className="text-5xl sm:text-6xl md:text-7xl font-bold text-white leading-tight mb-6"
           >
-            Spend Crypto.
+            Your Crypto.
             <br />
-            <span className="text-[#FF6940]">Stay Invisible.</span>
+            <span className="text-[#D9FF9A]">Your Privacy.</span>
           </motion.h1>
 
           <motion.p
             variants={fadeIn}
             className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            Transform your SOL & ETH into virtual cards that work everywhere. 
-            No identity required. No traces left. Just pure financial privacy.
+            Convert your SOL & ETH into virtual Visa and Mastercard payment cards. 
+            Zero-knowledge identity verification. No KYC. True financial privacy.
           </motion.p>
 
           <motion.div variants={fadeIn} className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/signup">
-              <Button size="lg" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-semibold px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#FF6940]/25">
-                Start Anonymous
+              <Button size="lg" className="bg-[#D9FF9A] text-black hover:bg-[#D9FF9A]/90 font-semibold px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#D9FF9A]/25">
+                Get Started
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
@@ -198,10 +197,10 @@ function HeroSection() {
             {[
               { value: "0%", label: "Hidden Fees" },
               { value: "<60s", label: "Card Ready" },
-              { value: "100%", label: "Anonymous" },
+              { value: "100%", label: "Private" },
             ].map((stat, i) => (
               <div key={i} className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-[#FF6940]">{stat.value}</div>
+                <div className="text-2xl md:text-3xl font-bold text-[#D9FF9A]">{stat.value}</div>
                 <div className="text-sm text-white/50 mt-1">{stat.label}</div>
               </div>
             ))}
@@ -221,17 +220,17 @@ function HeroSection() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-4 sm:p-6 border border-[#FF6940]/30 overflow-hidden"
+                className="bg-gradient-to-br from-black to-[#111] rounded-2xl p-4 sm:p-6 border border-[#D9FF9A]/30 overflow-hidden"
               >
                 <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Wallet className="w-4 sm:w-5 h-4 sm:h-5 text-[#FF6940] flex-shrink-0" />
-                    <span className="text-white/60 text-xs sm:text-sm truncate">Ghost Wallet</span>
+                    <Wallet className="w-4 sm:w-5 h-4 sm:h-5 text-[#D9FF9A] flex-shrink-0" />
+                    <span className="text-white/60 text-xs sm:text-sm truncate">Nexa Wallet</span>
                   </div>
-                  <div className="text-[10px] sm:text-xs text-[#FF6940] bg-[#FF6940]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Hidden</div>
+                  <div className="text-[10px] sm:text-xs text-[#D9FF9A] bg-[#D9FF9A]/10 px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0">Secure</div>
                 </div>
                 <div className="text-xl sm:text-2xl font-bold text-white mb-1">4.521 SOL</div>
-                <div className="text-xs sm:text-sm text-white/40">Untraceable Balance</div>
+                <div className="text-xs sm:text-sm text-white/40">Privacy-Protected Balance</div>
               </motion.div>
 
               <motion.div
@@ -241,13 +240,13 @@ function HeroSection() {
               >
                 <div className="flex items-center justify-between mb-4 sm:mb-6 gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <CreditCard className="w-4 sm:w-5 h-4 sm:h-5 text-[#FF6940] flex-shrink-0" />
-                    <span className="text-white/60 text-xs sm:text-sm truncate">Ghost Card</span>
+                    <CreditCard className="w-4 sm:w-5 h-4 sm:h-5 text-[#D9FF9A] flex-shrink-0" />
+                    <span className="text-white/60 text-xs sm:text-sm truncate">Nexa Card</span>
                   </div>
                   <div className="text-[10px] sm:text-xs text-white/40 flex-shrink-0">VISA</div>
                 </div>
                 <div className="text-base sm:text-lg font-mono text-white/80 mb-1">**** **** **** 7291</div>
-                <div className="text-xs sm:text-sm text-white/40">Ready for stealth spending</div>
+                <div className="text-xs sm:text-sm text-white/40">Ready to spend anywhere</div>
               </motion.div>
             </div>
           </div>
@@ -260,9 +259,9 @@ function HeroSection() {
 function FeaturesSection() {
   const features = [
     {
-      icon: <Ghost className="w-6 h-6" />,
-      title: "Complete Anonymity",
-      description: "No KYC, no documents, no trace. Create accounts with just a password and disappear into the blockchain.",
+      icon: <Fingerprint className="w-6 h-6" />,
+      title: "Zero-Knowledge Identity",
+      description: "No KYC, no documents, no personal data. Verify your identity with ZK proofs and maintain full privacy.",
     },
     {
       icon: <Wallet className="w-6 h-6" />,
@@ -282,7 +281,7 @@ function FeaturesSection() {
     {
       icon: <GlobeIcon className="w-6 h-6" />,
       title: "Worldwide Acceptance",
-      description: "Shop anywhere online. Your ghost card works wherever Visa and Mastercard are accepted globally.",
+      description: "Shop anywhere online. Your Nexa card works wherever Visa and Mastercard are accepted globally.",
     },
     {
       icon: <RefreshCw className="w-6 h-6" />,
@@ -300,12 +299,12 @@ function FeaturesSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
-            <Layers className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Engineered for Privacy</span>
+          <div className="inline-flex items-center gap-2 bg-[#D9FF9A]/10 rounded-full px-4 py-2 mb-6">
+            <Layers className="w-4 h-4 text-[#D9FF9A]" />
+            <span className="text-[#D9FF9A] text-sm font-medium">Engineered for Privacy</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Why Go Ghost?
+            Why Nexa.Fin?
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
             Built from scratch with one goal: make crypto spending completely private and effortless.
@@ -320,9 +319,9 @@ function FeaturesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group p-6 bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-2xl border border-white/5 hover:border-[#FF6940]/30 transition-all duration-300"
+              className="group p-6 bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-2xl border border-white/5 hover:border-[#D9FF9A]/30 transition-all duration-300"
             >
-              <div className="w-12 h-12 bg-[#FF6940]/10 rounded-xl flex items-center justify-center text-[#FF6940] mb-4 group-hover:bg-[#FF6940] group-hover:text-black transition-all duration-300">
+              <div className="w-12 h-12 bg-[#D9FF9A]/10 rounded-xl flex items-center justify-center text-[#D9FF9A] mb-4 group-hover:bg-[#D9FF9A] group-hover:text-black transition-all duration-300">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
@@ -339,27 +338,27 @@ function HowItWorksSection() {
   const steps = [
     {
       step: "01",
-      title: "Create Ghost Identity",
-      description: "Just pick a password. No email, no phone, no selfies. Your anonymous ZK ID is generated instantly.",
+      title: "Create Your Identity",
+      description: "Just pick a password. No email, no phone, no selfies. Your private ZK ID is generated instantly.",
       icon: <Fingerprint className="w-8 h-8" />,
     },
     {
       step: "02",
       title: "Load Your Wallet",
-      description: "Send SOL or ETH to your personal ghost wallet. Only you control the private keys.",
+      description: "Send SOL or ETH to your personal Nexa wallet. Only you control the private keys.",
       icon: <Wallet className="w-8 h-8" />,
     },
     {
       step: "03",
-      title: "Summon a Card",
+      title: "Generate a Card",
       description: "Create virtual Visa or Mastercard with one tap. Linked to your crypto, ready in seconds.",
       icon: <CreditCard className="w-8 h-8" />,
     },
     {
       step: "04",
-      title: "Vanish While Spending",
-      description: "Shop online anywhere. Your crypto converts at checkout. No trail leads back to you.",
-      icon: <Ghost className="w-8 h-8" />,
+      title: "Spend Privately",
+      description: "Shop online anywhere. Your crypto converts at checkout. Your privacy stays intact.",
+      icon: <Shield className="w-8 h-8" />,
     },
   ];
 
@@ -372,20 +371,20 @@ function HowItWorksSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
-            <Zap className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Dead Simple</span>
+          <div className="inline-flex items-center gap-2 bg-[#D9FF9A]/10 rounded-full px-4 py-2 mb-6">
+            <Zap className="w-4 h-4 text-[#D9FF9A]" />
+            <span className="text-[#D9FF9A] text-sm font-medium">Simple & Fast</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Disappear in 4 Steps
+            Ready in 4 Steps
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
-            From zero to ghost mode in under 5 minutes. No paperwork, no verification calls.
+            From zero to spending in under 5 minutes. No paperwork, no verification calls.
           </p>
         </motion.div>
 
         <div className="relative">
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#FF6940]/20 to-transparent -translate-y-1/2" />
+          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#D9FF9A]/20 to-transparent -translate-y-1/2" />
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {steps.map((step, index) => (
@@ -397,10 +396,10 @@ function HowItWorksSection() {
                 transition={{ delay: index * 0.15 }}
                 className="relative"
               >
-                <div className="bg-gradient-to-br from-[#111] to-black rounded-2xl p-6 border border-white/5 hover:border-[#FF6940]/20 transition-all h-full">
-                  <div className="text-6xl font-bold text-[#FF6940]/10 absolute top-4 right-4">{step.step}</div>
+                <div className="bg-gradient-to-br from-[#111] to-black rounded-2xl p-6 border border-white/5 hover:border-[#D9FF9A]/20 transition-all h-full">
+                  <div className="text-6xl font-bold text-[#D9FF9A]/10 absolute top-4 right-4">{step.step}</div>
                   <div className="relative z-10">
-                    <div className="w-14 h-14 bg-[#FF6940] rounded-xl flex items-center justify-center text-black mb-4">
+                    <div className="w-14 h-14 bg-[#D9FF9A] rounded-xl flex items-center justify-center text-black mb-4">
                       {step.icon}
                     </div>
                     <h3 className="text-xl font-semibold text-white mb-2">{step.title}</h3>
@@ -419,20 +418,20 @@ function HowItWorksSection() {
 function PricingSection() {
   const tiers = [
     {
-      name: "Ghost",
+      name: "Starter",
       price: "Free",
-      description: "Start your invisible journey",
+      description: "Start your privacy journey",
       features: [
-        "1 Ghost Card",
+        "1 Virtual Card",
         "1 Crypto Wallet",
         "$500/month spending",
         "Community support",
       ],
-      cta: "Go Ghost",
+      cta: "Get Started",
       popular: false,
     },
     {
-      name: "Phantom",
+      name: "Pro",
       price: "$9.99",
       period: "/month",
       description: "For serious privacy seekers",
@@ -443,18 +442,18 @@ function PricingSection() {
         "Priority support",
         "Spending analytics",
       ],
-      cta: "Become Phantom",
+      cta: "Go Pro",
       popular: true,
     },
     {
-      name: "Specter",
+      name: "Enterprise",
       price: "Custom",
-      description: "Enterprise-grade invisibility",
+      description: "Enterprise-grade privacy",
       features: [
-        "Everything in Phantom",
+        "Everything in Pro",
         "No spending limits",
         "API access",
-        "Dedicated ghost manager",
+        "Dedicated account manager",
         "Custom solutions",
       ],
       cta: "Contact Us",
@@ -471,15 +470,15 @@ function PricingSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 bg-[#FF6940]/10 rounded-full px-4 py-2 mb-6">
-            <Banknote className="w-4 h-4 text-[#FF6940]" />
-            <span className="text-[#FF6940] text-sm font-medium">Transparent Pricing</span>
+          <div className="inline-flex items-center gap-2 bg-[#D9FF9A]/10 rounded-full px-4 py-2 mb-6">
+            <Banknote className="w-4 h-4 text-[#D9FF9A]" />
+            <span className="text-[#D9FF9A] text-sm font-medium">Transparent Pricing</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Pick Your Shadow
+            Choose Your Plan
           </h2>
           <p className="text-lg text-white/50 max-w-2xl mx-auto">
-            Start free, upgrade when you need more anonymity and power.
+            Start free, upgrade when you need more privacy and power.
           </p>
         </motion.div>
 
@@ -493,19 +492,19 @@ function PricingSection() {
               transition={{ delay: index * 0.1 }}
               className={`relative p-6 rounded-2xl border ${
                 tier.popular
-                  ? "bg-gradient-to-br from-[#FF6940]/10 to-transparent border-[#FF6940]/30"
+                  ? "bg-gradient-to-br from-[#D9FF9A]/10 to-transparent border-[#D9FF9A]/30"
                   : "bg-[#0a0a0a] border-white/5"
               }`}
             >
               {tier.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#FF6940] text-black text-xs font-semibold px-3 py-1 rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#D9FF9A] text-black text-xs font-semibold px-3 py-1 rounded-full">
                   Most Popular
                 </div>
               )}
               <div className="text-center mb-6">
                 <h3 className="text-xl font-semibold text-white mb-2">{tier.name}</h3>
                 <div className="flex items-baseline justify-center gap-1">
-                  <span className="text-4xl font-bold text-[#FF6940]">{tier.price}</span>
+                  <span className="text-4xl font-bold text-[#D9FF9A]">{tier.price}</span>
                   {tier.period && <span className="text-white/40">{tier.period}</span>}
                 </div>
                 <p className="text-white/50 text-sm mt-2">{tier.description}</p>
@@ -513,7 +512,7 @@ function PricingSection() {
               <ul className="space-y-3 mb-6">
                 {tier.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/70">
-                    <Check className="w-4 h-4 text-[#FF6940]" />
+                    <Check className="w-4 h-4 text-[#D9FF9A]" />
                     {feature}
                   </li>
                 ))}
@@ -522,7 +521,7 @@ function PricingSection() {
                 <Button
                   className={`w-full ${
                     tier.popular
-                      ? "bg-[#FF6940] text-black hover:bg-[#E55A30]"
+                      ? "bg-[#D9FF9A] text-black hover:bg-[#D9FF9A]/90"
                       : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
                   }`}
                 >
@@ -540,16 +539,16 @@ function PricingSection() {
 function FAQSection() {
   const faqs = [
     {
-      q: "Is GhostTap really anonymous?",
-      a: "Yes. We use zero-knowledge proofs for identity verification. You only need a password to create an account. No email, phone, ID, or selfies required. Ever.",
+      q: "How does Nexa.Fin protect my privacy?",
+      a: "We use zero-knowledge proofs for identity verification. You only need a password to create an account. No email, phone, ID, or selfies required. Ever.",
     },
     {
       q: "What crypto can I use?",
       a: "Currently Solana (SOL) and Ethereum (ETH). More chains are being added regularly based on community requests.",
     },
     {
-      q: "How do ghost cards work?",
-      a: "Ghost cards are virtual payment cards linked directly to your crypto wallet. When you buy something, we convert the exact amount needed at real-time rates. Simple.",
+      q: "How do virtual cards work?",
+      a: "Nexa cards are virtual payment cards linked directly to your crypto wallet. When you buy something, we convert the exact amount needed at real-time rates. Simple.",
     },
     {
       q: "Is my crypto safe?",
@@ -557,10 +556,10 @@ function FAQSection() {
     },
     {
       q: "What are the fees?",
-      a: "Ghost tier is completely free. Conversion fees are 1-2% when making purchases. No hidden charges, no monthly fees on the free plan.",
+      a: "The Starter tier is completely free. Conversion fees are 1-2% when making purchases. No hidden charges, no monthly fees on the free plan.",
     },
     {
-      q: "Where can I use my ghost card?",
+      q: "Where can I use my Nexa card?",
       a: "Anywhere online that accepts Visa or Mastercard. That's millions of merchants worldwide. Your card works just like any other virtual card.",
     },
   ];
@@ -578,7 +577,7 @@ function FAQSection() {
             Got Questions?
           </h2>
           <p className="text-lg text-white/50">
-            Everything you need to know about becoming a ghost.
+            Everything you need to know about Nexa.Fin.
           </p>
         </motion.div>
 
@@ -592,9 +591,9 @@ function FAQSection() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="bg-[#0a0a0a] border border-white/5 rounded-xl px-6 data-[state=open]:border-[#FF6940]/20"
+                className="bg-[#0a0a0a] border border-white/5 rounded-xl px-6 data-[state=open]:border-[#D9FF9A]/20"
               >
-                <AccordionTrigger className="text-white hover:text-[#FF6940] text-left py-5">
+                <AccordionTrigger className="text-white hover:text-[#D9FF9A] text-left py-5">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-white/60 pb-5">
@@ -617,20 +616,20 @@ function CTASection() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative bg-gradient-to-br from-[#FF6940]/20 via-[#FF6940]/5 to-transparent rounded-3xl p-12 text-center border border-[#FF6940]/20 overflow-hidden"
+          className="relative bg-gradient-to-br from-[#D9FF9A]/20 via-[#D9FF9A]/5 to-transparent rounded-3xl p-12 text-center border border-[#D9FF9A]/20 overflow-hidden"
         >
           <div className="absolute inset-0 bg-[url('data:image/svg+xml,...')] opacity-50" />
           <div className="relative z-10">
-            <Ghost className="w-16 h-16 text-[#FF6940] mx-auto mb-6" />
+            <Shield className="w-16 h-16 text-[#D9FF9A] mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Ready to Disappear?
+              Ready to Take Control?
             </h2>
             <p className="text-lg text-white/60 mb-8 max-w-lg mx-auto">
-              Join thousands who've already gone ghost. Create your anonymous account in under 60 seconds.
+              Join thousands who already trust Nexa.Fin. Create your private account in under 60 seconds.
             </p>
             <Link href="/signup">
-              <Button size="lg" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90 font-semibold px-8 sm:px-10 py-5 sm:py-6 text-base sm:text-lg rounded-xl w-auto max-w-xs sm:max-w-none">
-                Become a Ghost
+              <Button size="lg" className="bg-[#D9FF9A] text-black hover:bg-[#D9FF9A]/90 font-semibold px-8 sm:px-10 py-5 sm:py-6 text-base sm:text-lg rounded-xl w-auto max-w-xs sm:max-w-none">
+                Get Started
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
@@ -658,7 +657,7 @@ function Footer() {
       return response.json();
     },
     onSuccess: () => {
-      toast({ title: "You're in!", description: "Welcome to the ghost network." });
+      toast({ title: "You're in!", description: "Welcome to the Nexa.Fin network." });
       form.reset();
     },
     onError: () => {
@@ -672,11 +671,11 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <a href="#" className="flex items-center gap-2.5 mb-4">
-              <img src={ghosttapLogo} alt="GhostTap" className="w-8 h-8" />
-              <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
+              <img src={nexafinLogo} alt="Nexa.Fin" className="w-8 h-8" />
+              <span className="text-xl font-bold text-[#D9FF9A]">Nexa.Fin</span>
             </a>
             <p className="text-white/40 mb-6 max-w-sm">
-              The privacy-first way to spend your crypto. No identity, no traces, just freedom.
+              The privacy-first way to spend your crypto. Zero-knowledge identity, self-custody, true freedom.
             </p>
             <Form {...form}>
               <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="flex gap-2">
@@ -687,7 +686,7 @@ function Footer() {
                     <FormItem className="flex-1">
                       <FormControl>
                         <Input
-                          placeholder="Join the ghost network"
+                          placeholder="Join the Nexa.Fin network"
                           className="bg-black/50 border-white/10 text-white placeholder:text-white/30 rounded-xl h-11"
                           {...field}
                         />
@@ -695,7 +694,7 @@ function Footer() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="bg-[#FF6940] text-black hover:bg-[#FF6940]/90">
+                <Button type="submit" className="bg-[#D9FF9A] text-black hover:bg-[#D9FF9A]/90">
                   Subscribe
                 </Button>
               </form>
@@ -707,7 +706,7 @@ function Footer() {
             <ul className="space-y-2">
               {["Features", "Pricing", "Security", "Roadmap"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/40 hover:text-[#FF6940] transition-colors text-sm">{item}</a>
+                  <a href="#" className="text-white/40 hover:text-[#D9FF9A] transition-colors text-sm">{item}</a>
                 </li>
               ))}
             </ul>
@@ -718,7 +717,7 @@ function Footer() {
             <ul className="space-y-2">
               {["About", "Blog", "Careers", "Contact"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/40 hover:text-[#FF6940] transition-colors text-sm">{item}</a>
+                  <a href="#" className="text-white/40 hover:text-[#D9FF9A] transition-colors text-sm">{item}</a>
                 </li>
               ))}
             </ul>
@@ -727,10 +726,10 @@ function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
           <p className="text-white/30 text-sm">
-            2026 GhostTap. All rights reserved.
+            2026 Nexa.Fin. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a href="https://x.com/GhostTapApp" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#FF6940] transition-colors">
+            <a href="https://x.com/NexaFinBank" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-[#D9FF9A] transition-colors">
               <Twitter className="w-5 h-5" />
             </a>
           </div>

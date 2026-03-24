@@ -107,10 +107,10 @@ function Card3D({
           isFrozen 
             ? "bg-gradient-to-br from-zinc-700 via-zinc-800 to-zinc-900"
             : "bg-gradient-to-br from-[#111] via-[#0a0a0a] to-black"
-        } border ${isFrozen ? "border-zinc-600" : "border-[#FF6940]/30"} shadow-2xl`}>
+        } border ${isFrozen ? "border-zinc-600" : "border-[#D9FF9A]/30"} shadow-2xl`}>
           <div className="absolute inset-0 opacity-20">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF6940]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#FF6940]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#D9FF9A]/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#D9FF9A]/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
           </div>
           
           <div className="relative z-10 h-full flex flex-col justify-between">
@@ -123,7 +123,7 @@ function Card3D({
                       animate={{ scale: 1, rotate: 0 }}
                       exit={{ scale: 0, rotate: 180 }}
                     >
-                      <Badge className="bg-black/50 text-[#FF6940] backdrop-blur-sm border border-[#FF6940]/30">
+                      <Badge className="bg-black/50 text-[#D9FF9A] backdrop-blur-sm border border-[#D9FF9A]/30">
                         <Snowflake className="w-3 h-3 mr-1 animate-pulse" />
                         Frozen
                       </Badge>
@@ -159,10 +159,10 @@ function Card3D({
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
-                      className="w-7 h-7 rounded-full bg-[#FF6940]/10 flex items-center justify-center hover:bg-[#FF6940]/20 transition-colors"
+                      className="w-7 h-7 rounded-full bg-[#D9FF9A]/10 flex items-center justify-center hover:bg-[#D9FF9A]/20 transition-colors"
                       onClick={(e) => { e.stopPropagation(); onCopy(card.fullNumber, "Card number"); }}
                     >
-                      <Copy className="w-3.5 h-3.5 text-[#FF6940]" />
+                      <Copy className="w-3.5 h-3.5 text-[#D9FF9A]" />
                     </motion.button>
                   )}
                 </div>
@@ -183,17 +183,17 @@ function Card3D({
                       <motion.button
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
-                        className="w-6 h-6 rounded-full bg-[#FF6940]/10 flex items-center justify-center"
+                        className="w-6 h-6 rounded-full bg-[#D9FF9A]/10 flex items-center justify-center"
                         onClick={(e) => { e.stopPropagation(); onCopy(card.cvv, "CVV"); }}
                       >
-                        <Copy className="w-3 h-3 text-[#FF6940]" />
+                        <Copy className="w-3 h-3 text-[#D9FF9A]" />
                       </motion.button>
                     )}
                   </div>
                 </div>
                 <div className="ml-auto text-right">
                   <p className="text-white/40 text-xs mb-1 uppercase tracking-wider">Available</p>
-                  <p className="font-semibold text-[#FF6940]">
+                  <p className="font-semibold text-[#D9FF9A]">
                     {isLoadingBalance ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
@@ -217,7 +217,7 @@ function Card3D({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onToggleDetails}
-            className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#FF6940]/10 hover:border-[#FF6940]/30 transition-all"
+            className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#D9FF9A]/10 hover:border-[#D9FF9A]/30 transition-all"
           >
             {showDetails ? <EyeOff className="w-4 h-4 text-white/70" /> : <Eye className="w-4 h-4 text-white/70" />}
           </motion.button>
@@ -228,8 +228,8 @@ function Card3D({
             disabled={isUpdating}
             className={`h-10 w-10 rounded-xl flex items-center justify-center transition-all ${
               isFrozen 
-                ? "bg-[#FF6940] text-black" 
-                : "bg-white/5 border border-white/10 hover:bg-[#FF6940]/10 hover:border-[#FF6940]/30"
+                ? "bg-[#D9FF9A] text-black" 
+                : "bg-white/5 border border-white/10 hover:bg-[#D9FF9A]/10 hover:border-[#D9FF9A]/30"
             }`}
           >
             {isUpdating ? (
@@ -319,7 +319,7 @@ function CreateCardWizard({
               <div
                 key={s}
                 className={`h-1.5 rounded-full transition-all ${
-                  s === step ? "w-8 bg-[#FF6940]" : s < step ? "w-4 bg-[#FF6940]/50" : "w-4 bg-white/20"
+                  s === step ? "w-8 bg-[#D9FF9A]" : s < step ? "w-4 bg-[#D9FF9A]/50" : "w-4 bg-white/20"
                 }`}
               />
             ))}
@@ -354,7 +354,7 @@ function CreateCardWizard({
                     onClick={() => setCardType(type)}
                     className={`relative p-5 rounded-2xl border-2 transition-all text-left ${
                       cardType === type && !disabled
-                        ? "border-[#FF6940] bg-[#FF6940]/5"
+                        ? "border-[#D9FF9A] bg-[#D9FF9A]/5"
                         : disabled
                         ? "border-white/5 bg-white/5 opacity-40 cursor-not-allowed"
                         : "border-white/10 bg-white/5 hover:border-white/20"
@@ -369,7 +369,7 @@ function CreateCardWizard({
                         animate={{ scale: 1 }}
                         className="absolute top-3 right-3"
                       >
-                        <CheckCircle2 className="w-5 h-5 text-[#FF6940]" />
+                        <CheckCircle2 className="w-5 h-5 text-[#D9FF9A]" />
                       </motion.div>
                     )}
                     {disabled && (
@@ -407,7 +407,7 @@ function CreateCardWizard({
                     <button
                       key={suggestion}
                       onClick={() => setCardName(suggestion)}
-                      className="px-3 py-1.5 rounded-lg bg-white/5 text-white/60 text-sm hover:bg-[#FF6940]/10 hover:text-[#FF6940] transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-white/5 text-white/60 text-sm hover:bg-[#D9FF9A]/10 hover:text-[#D9FF9A] transition-colors"
                     >
                       {suggestion}
                     </button>
@@ -448,14 +448,14 @@ function CreateCardWizard({
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-white/50">Linked Wallet</span>
-                  <span className="text-[#FF6940] font-medium">{cardType === "visa" ? "SOL" : "ETH"}</span>
+                  <span className="text-[#D9FF9A] font-medium">{cardType === "visa" ? "SOL" : "ETH"}</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-4 bg-[#FF6940]/5 border border-[#FF6940]/20 rounded-xl">
-                <Shield className="w-5 h-5 text-[#FF6940] flex-shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 bg-[#D9FF9A]/5 border border-[#D9FF9A]/20 rounded-xl">
+                <Shield className="w-5 h-5 text-[#D9FF9A] flex-shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  <p className="text-[#FF6940] font-medium">Privacy Protected</p>
+                  <p className="text-[#D9FF9A] font-medium">Privacy Protected</p>
                   <p className="text-white/50">Your card details are encrypted and only visible to you.</p>
                 </div>
               </div>
@@ -477,7 +477,7 @@ function CreateCardWizard({
           <Button
             onClick={handleNext}
             disabled={isPending}
-            className={`${step === 1 ? "w-full" : "flex-1"} h-12 rounded-xl bg-[#FF6940] hover:bg-[#FF6940]/90 text-black font-semibold`}
+            className={`${step === 1 ? "w-full" : "flex-1"} h-12 rounded-xl bg-[#D9FF9A] hover:bg-[#D9FF9A]/90 text-black font-semibold`}
           >
             {isPending ? (
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -618,7 +618,7 @@ export default function CardsPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 animate-spin text-[#FF6940]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#D9FF9A]" />
       </div>
     );
   }
@@ -630,10 +630,10 @@ export default function CardsPage() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6940]/10 border border-[#FF6940]/20 mb-3"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D9FF9A]/10 border border-[#D9FF9A]/20 mb-3"
           >
-            <Lock className="w-3.5 h-3.5 text-[#FF6940]" />
-            <span className="text-xs text-[#FF6940] font-medium">Zero-Knowledge Protected</span>
+            <Lock className="w-3.5 h-3.5 text-[#D9FF9A]" />
+            <span className="text-xs text-[#D9FF9A] font-medium">Zero-Knowledge Protected</span>
           </motion.div>
           <h1 className="text-3xl font-bold text-white">Virtual Cards</h1>
           <p className="text-white/50 mt-1">Privacy-first payment cards linked to your crypto</p>
@@ -642,7 +642,7 @@ export default function CardsPage() {
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Button 
               onClick={() => setCreateDialogOpen(true)}
-              className="bg-[#FF6940] hover:bg-[#FF6940]/90 text-black rounded-xl h-12 px-6 font-semibold"
+              className="bg-[#D9FF9A] hover:bg-[#D9FF9A]/90 text-black rounded-xl h-12 px-6 font-semibold"
             >
               <Plus className="w-5 h-5 mr-2" />
               Create Card
@@ -658,7 +658,7 @@ export default function CardsPage() {
       >
         {[
           { label: "Total Cards", value: cards.length, icon: CreditCard, max: "/2" },
-          { label: "Active", value: cards.filter(c => c.status === "active").length, icon: Zap, color: "#FF6940" },
+          { label: "Active", value: cards.filter(c => c.status === "active").length, icon: Zap, color: "#D9FF9A" },
           { label: "Frozen", value: cards.filter(c => c.status === "frozen").length, icon: Snowflake, color: "#60A5FA" },
           { label: "Visa/MC", value: `${hasVisa ? 1 : 0}/${hasMastercard ? 1 : 0}`, icon: Wallet },
         ].map((stat, i) => (
@@ -689,8 +689,8 @@ export default function CardsPage() {
           className="bg-[#111] border border-white/10 rounded-3xl p-12"
         >
           <div className="flex flex-col items-center justify-center text-center max-w-md mx-auto">
-            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#FF6940]/20 to-[#FF6940]/5 flex items-center justify-center mb-6">
-              <CreditCard className="w-12 h-12 text-[#FF6940]" />
+            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#D9FF9A]/20 to-[#D9FF9A]/5 flex items-center justify-center mb-6">
+              <CreditCard className="w-12 h-12 text-[#D9FF9A]" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Your Card Vault is Empty</h3>
             <p className="text-white/50 mb-8 leading-relaxed">
@@ -699,7 +699,7 @@ export default function CardsPage() {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button 
                 onClick={() => setCreateDialogOpen(true)}
-                className="bg-[#FF6940] hover:bg-[#FF6940]/90 text-black rounded-xl h-12 px-8 font-semibold"
+                className="bg-[#D9FF9A] hover:bg-[#D9FF9A]/90 text-black rounded-xl h-12 px-8 font-semibold"
               >
                 <Sparkles className="w-5 h-5 mr-2" />
                 Create Your First Card
@@ -733,12 +733,12 @@ export default function CardsPage() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setCreateDialogOpen(true)}
-              className="aspect-[1.6/1] rounded-3xl border-2 border-dashed border-[#FF6940]/20 flex flex-col items-center justify-center cursor-pointer hover:border-[#FF6940]/40 hover:bg-[#FF6940]/5 transition-all group"
+              className="aspect-[1.6/1] rounded-3xl border-2 border-dashed border-[#D9FF9A]/20 flex flex-col items-center justify-center cursor-pointer hover:border-[#D9FF9A]/40 hover:bg-[#D9FF9A]/5 transition-all group"
             >
-              <div className="w-16 h-16 rounded-2xl bg-[#FF6940]/10 flex items-center justify-center mb-4 group-hover:bg-[#FF6940]/20 transition-colors">
-                <Plus className="w-8 h-8 text-[#FF6940]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#D9FF9A]/10 flex items-center justify-center mb-4 group-hover:bg-[#D9FF9A]/20 transition-colors">
+                <Plus className="w-8 h-8 text-[#D9FF9A]" />
               </div>
-              <p className="font-semibold text-white group-hover:text-[#FF6940] transition-colors">Add Another Card</p>
+              <p className="font-semibold text-white group-hover:text-[#D9FF9A] transition-colors">Add Another Card</p>
               <p className="text-sm text-white/40 mt-1">
                 {!hasVisa ? "Visa (SOL)" : "Mastercard (ETH)"} available
               </p>

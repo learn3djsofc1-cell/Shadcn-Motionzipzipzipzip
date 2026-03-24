@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { KeyRound, Lock, ArrowRight, Eye, EyeOff, Shield, Zap, CreditCard, Fingerprint } from "lucide-react";
 import { z } from "zod";
-import ghosttapLogo from "@assets/ghosttap-logo.png";
+import nexafinLogo from "@assets/Frame_1_1774329303899.png";
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
@@ -47,8 +47,8 @@ export default function LoginPage() {
     <div className="min-h-screen bg-black flex">
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/3 w-[400px] h-[400px] bg-[#FF6940]/20 rounded-full blur-[120px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#FF6940]/10 rounded-full blur-[100px]" />
+          <div className="absolute top-1/4 left-1/3 w-[400px] h-[400px] bg-[#D9FF9A]/20 rounded-full blur-[120px]" />
+          <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#D9FF9A]/10 rounded-full blur-[100px]" />
         </div>
 
         <div className="relative z-10 flex flex-col justify-center px-12 xl:px-16">
@@ -58,14 +58,14 @@ export default function LoginPage() {
             transition={{ duration: 0.6 }}
           >
             <Link href="/" className="inline-flex items-center gap-2.5 mb-12">
-              <img src={ghosttapLogo} alt="GhostTap" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
+              <img src={nexafinLogo} alt="Nexa.Fin" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#D9FF9A]">Nexa.Fin</span>
             </Link>
 
             <h1 className="text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
               Welcome Back
               <br />
-              <span className="text-[#FF6940]">to Privacy.</span>
+              <span className="text-[#D9FF9A]">to Privacy.</span>
             </h1>
 
             <p className="text-white/50 text-lg mb-10 max-w-md leading-relaxed">
@@ -85,8 +85,8 @@ export default function LoginPage() {
                   transition={{ delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#FF6940]/10 flex items-center justify-center">
-                    <feature.icon className="w-5 h-5 text-[#FF6940]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#D9FF9A]/10 flex items-center justify-center">
+                    <feature.icon className="w-5 h-5 text-[#D9FF9A]" />
                   </div>
                   <span className="text-white/70">{feature.text}</span>
                 </motion.div>
@@ -105,8 +105,8 @@ export default function LoginPage() {
         >
           <div className="text-center mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 mb-6">
-              <img src={ghosttapLogo} alt="GhostTap" className="w-10 h-10" />
-              <span className="text-xl font-bold text-[#FF6940]">GhostTap</span>
+              <img src={nexafinLogo} alt="Nexa.Fin" className="w-10 h-10" />
+              <span className="text-xl font-bold text-[#D9FF9A]">Nexa.Fin</span>
             </Link>
           </div>
 
@@ -130,7 +130,7 @@ export default function LoginPage() {
                             <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
                             <Input 
                               placeholder="zk_xxxx..." 
-                              className="pl-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#FF6940] focus:ring-[#FF6940]/20 rounded-xl"
+                              className="pl-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D9FF9A] focus:ring-[#D9FF9A]/20 rounded-xl"
                               {...field} 
                             />
                           </div>
@@ -152,12 +152,12 @@ export default function LoginPage() {
                             <Input 
                               type={showPassword ? "text" : "password"}
                               placeholder="Enter password" 
-                              className="pl-11 pr-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#FF6940] focus:ring-[#FF6940]/20 rounded-xl"
+                              className="pl-11 pr-11 h-12 bg-black/50 border-white/10 text-white placeholder:text-white/30 focus:border-[#D9FF9A] focus:ring-[#D9FF9A]/20 rounded-xl"
                               {...field} 
                             />
                             <button
                               type="button"
-                              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-[#FF6940] transition-colors"
+                              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30 hover:text-[#D9FF9A] transition-colors"
                               onClick={() => setShowPassword(!showPassword)}
                             >
                               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -171,7 +171,7 @@ export default function LoginPage() {
 
                   <Button 
                     type="submit" 
-                    className="w-full h-12 bg-[#FF6940] hover:bg-[#FF6940]/90 text-black font-semibold rounded-xl" 
+                    className="w-full h-12 bg-[#D9FF9A] hover:bg-[#D9FF9A]/90 text-black font-semibold rounded-xl" 
                     disabled={isLoggingIn}
                   >
                     {isLoggingIn ? "Signing in..." : "Continue"}
@@ -182,8 +182,8 @@ export default function LoginPage() {
 
               <div className="mt-6 text-center">
                 <p className="text-sm text-white/40">
-                  New to GhostTap?{" "}
-                  <Link href="/signup" className="text-[#FF6940] font-medium hover:underline">
+                  New to Nexa.Fin?{" "}
+                  <Link href="/signup" className="text-[#D9FF9A] font-medium hover:underline">
                     Create account
                   </Link>
                 </p>
@@ -192,7 +192,7 @@ export default function LoginPage() {
           </Card>
 
           <p className="text-center text-sm text-white/30 mt-6">
-            <Link href="/" className="hover:text-[#FF6940] transition-colors">
+            <Link href="/" className="hover:text-[#D9FF9A] transition-colors">
               Back to home
             </Link>
           </p>

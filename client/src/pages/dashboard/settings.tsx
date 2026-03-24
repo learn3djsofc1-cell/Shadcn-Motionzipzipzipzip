@@ -108,10 +108,10 @@ export default function SettingsPage() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6940]/10 border border-[#FF6940]/20 mb-3"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D9FF9A]/10 border border-[#D9FF9A]/20 mb-3"
         >
-          <Lock className="w-3.5 h-3.5 text-[#FF6940]" />
-          <span className="text-xs text-[#FF6940] font-medium">Privacy Settings</span>
+          <Lock className="w-3.5 h-3.5 text-[#D9FF9A]" />
+          <span className="text-xs text-[#D9FF9A] font-medium">Privacy Settings</span>
         </motion.div>
         <h1 className="text-3xl font-bold text-white">Settings</h1>
         <p className="text-white/50 mt-1">Manage your account and preferences</p>
@@ -128,7 +128,7 @@ export default function SettingsPage() {
                   onClick={() => setActiveSection(item.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all ${
                     activeSection === item.id
-                      ? "bg-[#FF6940] text-black"
+                      ? "bg-[#D9FF9A] text-black"
                       : "text-white/70 hover:bg-white/5"
                   }`}
                 >
@@ -162,12 +162,12 @@ export default function SettingsPage() {
                     
                     <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
                       <div className="relative">
-                        <Avatar className="w-24 h-24 border-2 border-[#FF6940]/30">
-                          <AvatarFallback className="bg-gradient-to-br from-[#FF6940] to-[#E55A30] text-black text-3xl">
+                        <Avatar className="w-24 h-24 border-2 border-[#D9FF9A]/30">
+                          <AvatarFallback className="bg-gradient-to-br from-[#D9FF9A] to-[#B8E070] text-black text-3xl">
                             <KeyRound className="w-10 h-10" />
                           </AvatarFallback>
                         </Avatar>
-                        <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#FF6940] flex items-center justify-center">
+                        <div className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[#D9FF9A] flex items-center justify-center">
                           <CheckCircle2 className="w-4 h-4 text-black" />
                         </div>
                       </div>
@@ -175,7 +175,7 @@ export default function SettingsPage() {
                         <div>
                           <p className="text-white/50 text-sm mb-2">Your ZK ID</p>
                           <div className="flex items-center gap-2">
-                            <div className="flex-1 font-mono text-sm text-[#FF6940] bg-black/50 px-4 py-3 rounded-xl break-all">
+                            <div className="flex-1 font-mono text-sm text-[#D9FF9A] bg-black/50 px-4 py-3 rounded-xl break-all">
                               {showZkId ? (user?.zkId || "Not logged in") : "••••••••••••••••••••••••••••••••"}
                             </div>
                             <button
@@ -210,7 +210,7 @@ export default function SettingsPage() {
 
                     <Button 
                       onClick={handleSaveProfile}
-                      className="bg-[#FF6940] hover:bg-[#FF6940]/90 text-black rounded-xl h-11 px-6 font-semibold"
+                      className="bg-[#D9FF9A] hover:bg-[#D9FF9A]/90 text-black rounded-xl h-11 px-6 font-semibold"
                     >
                       Save Changes
                     </Button>
@@ -236,16 +236,16 @@ export default function SettingsPage() {
                         whileHover={{ scale: 1.02 }}
                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer ${
                           twoFactorEnabled 
-                            ? "border-[#FF6940] bg-[#FF6940]/5" 
+                            ? "border-[#D9FF9A] bg-[#D9FF9A]/5" 
                             : "border-white/10 bg-white/5 hover:border-white/20"
                         }`}
                         onClick={handleEnable2FA}
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                            twoFactorEnabled ? "bg-[#FF6940]/20" : "bg-white/10"
+                            twoFactorEnabled ? "bg-[#D9FF9A]/20" : "bg-white/10"
                           }`}>
-                            <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#FF6940]" : "text-white/50"}`} />
+                            <Smartphone className={`w-6 h-6 ${twoFactorEnabled ? "text-[#D9FF9A]" : "text-white/50"}`} />
                           </div>
                           <Switch checked={twoFactorEnabled} />
                         </div>
@@ -272,15 +272,15 @@ export default function SettingsPage() {
 
                     <div className="p-4 rounded-xl bg-white/5 flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-[#FF6940]/10 flex items-center justify-center">
-                          <Globe className="w-5 h-5 text-[#FF6940]" />
+                        <div className="w-10 h-10 rounded-xl bg-[#D9FF9A]/10 flex items-center justify-center">
+                          <Globe className="w-5 h-5 text-[#D9FF9A]" />
                         </div>
                         <div>
                           <p className="font-medium text-white">Current Device</p>
                           <p className="text-sm text-white/40">Browser session</p>
                         </div>
                       </div>
-                      <Badge className="bg-[#FF6940]/10 text-[#FF6940] border border-[#FF6940]/20">Active</Badge>
+                      <Badge className="bg-[#D9FF9A]/10 text-[#D9FF9A] border border-[#D9FF9A]/20">Active</Badge>
                     </div>
                   </CardContent>
                 </Card>
@@ -302,7 +302,7 @@ export default function SettingsPage() {
                         <Label className="text-white/70">Confirm Password</Label>
                         <Input type="password" className="h-12 rounded-xl bg-black/50 border-white/10 text-white" />
                       </div>
-                      <Button variant="outline" className="rounded-xl border-white/10 text-white hover:bg-[#FF6940]/10 hover:text-[#FF6940] hover:border-[#FF6940]/30">
+                      <Button variant="outline" className="rounded-xl border-white/10 text-white hover:bg-[#D9FF9A]/10 hover:text-[#D9FF9A] hover:border-[#D9FF9A]/30">
                         Update Password
                       </Button>
                     </div>
@@ -326,7 +326,7 @@ export default function SettingsPage() {
                         <h3 className="text-xl font-bold text-white">Verification Ladder</h3>
                         <p className="text-white/50 text-sm">Unlock higher spending limits</p>
                       </div>
-                      <Badge className="bg-[#FF6940] text-black font-semibold px-3 py-1">
+                      <Badge className="bg-[#D9FF9A] text-black font-semibold px-3 py-1">
                         {currentLevel?.name} Tier
                       </Badge>
                     </div>
@@ -334,13 +334,13 @@ export default function SettingsPage() {
                     <div className="mb-8">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-white/50 text-sm">Progress</span>
-                        <span className="text-[#FF6940] font-medium">{completedSteps}/{verificationLevels.length}</span>
+                        <span className="text-[#D9FF9A] font-medium">{completedSteps}/{verificationLevels.length}</span>
                       </div>
                       <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${(completedSteps / verificationLevels.length) * 100}%` }}
-                          className="h-full bg-gradient-to-r from-[#FF6940] to-[#E55A30] rounded-full"
+                          className="h-full bg-gradient-to-r from-[#D9FF9A] to-[#B8E070] rounded-full"
                         />
                       </div>
                     </div>
@@ -356,14 +356,14 @@ export default function SettingsPage() {
                             transition={{ delay: index * 0.1 }}
                             className={`relative pl-14 p-5 rounded-2xl transition-all ${
                               level.current 
-                                ? "bg-[#FF6940]/5 border-2 border-[#FF6940]" 
+                                ? "bg-[#D9FF9A]/5 border-2 border-[#D9FF9A]" 
                                 : level.completed 
-                                ? "bg-[#FF6940]/5 border border-[#FF6940]/30"
+                                ? "bg-[#D9FF9A]/5 border border-[#D9FF9A]/30"
                                 : "bg-white/5 border border-white/10"
                             }`}
                           >
                             <div className={`absolute left-4 top-6 w-5 h-5 rounded-full flex items-center justify-center ${
-                              level.completed ? "bg-[#FF6940]" : "bg-white/20"
+                              level.completed ? "bg-[#D9FF9A]" : "bg-white/20"
                             }`}>
                               {level.completed ? (
                                 <CheckCircle2 className="w-3 h-3 text-black" />
@@ -376,17 +376,17 @@ export default function SettingsPage() {
                               <div>
                                 <div className="flex items-center gap-2 mb-1">
                                   <h4 className="font-bold text-white">{level.name}</h4>
-                                  {level.current && <Badge className="bg-[#FF6940] text-black text-xs">Current</Badge>}
+                                  {level.current && <Badge className="bg-[#D9FF9A] text-black text-xs">Current</Badge>}
                                 </div>
                                 <p className="text-sm text-white/50 mb-2">{level.description}</p>
-                                <p className="text-[#FF6940] font-semibold">{level.limit}</p>
+                                <p className="text-[#D9FF9A] font-semibold">{level.limit}</p>
                                 <div className="mt-3 flex flex-wrap gap-2">
                                   {level.requirements.map((req, i) => (
                                     <span
                                       key={i}
                                       className={`text-xs px-2.5 py-1 rounded-lg ${
                                         level.completed 
-                                          ? "bg-[#FF6940]/20 text-[#FF6940]" 
+                                          ? "bg-[#D9FF9A]/20 text-[#D9FF9A]" 
                                           : "bg-white/10 text-white/50"
                                       }`}
                                     >
@@ -398,7 +398,7 @@ export default function SettingsPage() {
                               </div>
                               {!level.completed && (
                                 <Button 
-                                  className="bg-[#FF6940] hover:bg-[#FF6940]/90 text-black rounded-xl font-semibold"
+                                  className="bg-[#D9FF9A] hover:bg-[#D9FF9A]/90 text-black rounded-xl font-semibold"
                                 >
                                   Upgrade
                                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -412,14 +412,14 @@ export default function SettingsPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border border-[#FF6940]/20 bg-[#FF6940]/5 rounded-2xl">
+                <Card className="border border-[#D9FF9A]/20 bg-[#D9FF9A]/5 rounded-2xl">
                   <CardContent className="p-5">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#FF6940] flex items-center justify-center flex-shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#D9FF9A] flex items-center justify-center flex-shrink-0">
                         <Shield className="w-6 h-6 text-black" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-[#FF6940] mb-1">Zero-Knowledge Verification</h3>
+                        <h3 className="font-bold text-[#D9FF9A] mb-1">Zero-Knowledge Verification</h3>
                         <p className="text-sm text-white/50">
                           We use selective disclosure - you prove what's needed without revealing full documents. Your privacy is protected at every step.
                         </p>
@@ -459,9 +459,9 @@ export default function SettingsPage() {
                         >
                           <div className="flex items-center gap-4">
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                              item.state ? "bg-[#FF6940]/10" : "bg-white/5"
+                              item.state ? "bg-[#D9FF9A]/10" : "bg-white/5"
                             }`}>
-                              <item.icon className={`w-5 h-5 ${item.state ? "text-[#FF6940]" : "text-white/40"}`} />
+                              <item.icon className={`w-5 h-5 ${item.state ? "text-[#D9FF9A]" : "text-white/40"}`} />
                             </div>
                             <div>
                               <p className="font-medium text-white">{item.label}</p>

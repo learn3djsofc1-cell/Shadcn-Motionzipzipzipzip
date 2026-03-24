@@ -23,7 +23,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black">
-        <Loader2 className="w-8 h-8 animate-spin text-[#FF6940]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#D9FF9A]" />
       </div>
     );
   }
