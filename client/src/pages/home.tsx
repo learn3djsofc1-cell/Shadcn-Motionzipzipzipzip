@@ -20,6 +20,7 @@ import {
   Wallet,
   Sparkles,
   Check,
+  Copy,
   Layers,
   Fingerprint,
   RefreshCw,
@@ -27,7 +28,7 @@ import {
   Eye,
   Banknote,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -36,6 +37,44 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 const nexafinLogo = "/nexafin-logo.png";
+
+const CONTRACT_ADDRESS = "zSq3scCwygxH4Uv9hq23H1wVinKL6mwAnjWxs9Fpump";
+
+function ContractAddress() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(CONTRACT_ADDRESS).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  }, []);
+
+  const truncated = `${CONTRACT_ADDRESS.slice(0, 6)}...${CONTRACT_ADDRESS.slice(-6)}`;
+
+  return (
+    <motion.div
+      variants={fadeIn}
+      className="mt-8 flex justify-center"
+    >
+      <button
+        onClick={handleCopy}
+        className="group flex items-center gap-2 sm:gap-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D9FF9A]/30 rounded-full px-4 py-2.5 sm:px-5 sm:py-3 transition-all duration-200"
+      >
+        <span className="text-[10px] sm:text-xs font-medium text-white/40 uppercase tracking-wider">CA</span>
+        <span className="hidden sm:inline text-sm font-mono text-white/70 group-hover:text-white transition-colors">{CONTRACT_ADDRESS}</span>
+        <span className="sm:hidden text-sm font-mono text-white/70">{truncated}</span>
+        <span className={`flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full transition-all duration-200 ${copied ? "bg-[#D9FF9A]/20" : "bg-white/10 group-hover:bg-[#D9FF9A]/10"}`}>
+          {copied ? (
+            <Check className="w-3.5 h-3.5 text-[#D9FF9A]" />
+          ) : (
+            <Copy className="w-3.5 h-3.5 text-white/60 group-hover:text-[#D9FF9A] transition-colors" />
+          )}
+        </span>
+      </button>
+    </motion.div>
+  );
+}
 
 const fadeIn = {
   initial: { opacity: 0, y: 30 },
@@ -364,6 +403,8 @@ function HeroSection() {
               </Button>
             </a>
           </motion.div>
+
+          <ContractAddress />
 
           <motion.div
             variants={fadeIn}
